@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Calendar, DoorOpen } from 'lucide-react';
 import { formatMonth, formatVnd } from '@/lib/utils/format';
+import { LandlordLockedBadge } from '@/features/moderation/components/landlord-locked-badge';
 import { InvoiceStatusBadge } from '../invoice-status-badge';
 import type { TenantInvoiceListItemDto } from '../../types/invoices.dto';
 
@@ -21,7 +22,10 @@ export const TenantInvoiceListMobileRow = ({ invoice }: TenantInvoiceListMobileR
             <span className="truncate">{invoice.roomName}</span>
           </div>
         </div>
-        <InvoiceStatusBadge status={invoice.invoiceStatus} />
+        <div className="flex flex-col items-end gap-1">
+          <InvoiceStatusBadge status={invoice.invoiceStatus} />
+          {invoice.landlordLocked && <LandlordLockedBadge />}
+        </div>
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t border-rentify-divider pt-2 text-xs">

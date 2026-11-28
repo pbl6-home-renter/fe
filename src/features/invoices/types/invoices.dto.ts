@@ -61,6 +61,7 @@ export interface InvoiceListItemDto extends BaseEntity {
 }
 
 export interface InvoiceDetailDto extends InvoiceListItemDto {
+  landlordLocked?: boolean;
   rentAmount: string;
   breakdown: InvoiceLineDto[];
   otherFees: InvoiceOtherFeeDto[];
@@ -148,6 +149,7 @@ export type TenantInvoiceListParams = ListParams<TenantInvoiceListFilter>;
 
 export interface TenantInvoiceListItemDto {
   id: string;
+  landlordLocked?: boolean;
   code: string;
   contractId: string;
   roomName: string;
