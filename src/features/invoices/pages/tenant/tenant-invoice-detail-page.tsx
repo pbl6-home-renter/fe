@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Divider } from '@/components/ui/divider';
 import { ROUTES } from '@/config/routes.config';
 import { formatDateTime, formatMonth, formatVnd } from '@/lib/utils/format';
+import { LandlordLockedBadge } from '@/features/moderation/components/landlord-locked-badge';
 import { InvoiceBreakdownCard } from '../../components/invoice-breakdown-card';
 import { InvoiceOtherFeesCard } from '../../components/invoice-other-fees-card';
 import { InvoicePaymentCard } from '../../components/invoice-payment-card';
@@ -55,6 +56,7 @@ export const TenantInvoiceDetailPage = () => {
               {invoice.code}
             </h1>
             <InvoiceStatusBadge status={invoice.invoiceStatus} />
+            {invoice.landlordLocked && <LandlordLockedBadge />}
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-rentify-text-secondary">

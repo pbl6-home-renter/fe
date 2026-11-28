@@ -290,5 +290,9 @@
     "selectWard": "Chọn Phường / Xã",
     "loadingWards": "Đang tải phường / xã...",
     "selectProvinceFirst": "Vui lòng chọn Tỉnh / Thành phố trước"
+  },
+  "lockedAccountLabels": {
+    "landlordLocked": "Tài khoản chủ trọ đã bị khóa",
+    "userLocked": "Tài khoản đã bị khóa"
   }
 }

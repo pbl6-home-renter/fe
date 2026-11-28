@@ -13,6 +13,7 @@ import { SelectDropdown } from '@/components/ui/select-dropdown';
 import { ROUTES } from '@/config/routes.config';
 import { useDataTable } from '@/hooks/use-data-table';
 import { formatDate, formatVnd } from '@/lib/utils/format';
+import { LandlordLockedBadge } from '@/features/moderation/components/landlord-locked-badge';
 import { CONTRACT_STATUS_CONFIG } from '../../constants/contract.constants';
 import { ContractStatus } from '../../enums/contract-status.enum';
 import type { MyContractListItemDto } from '../../types/contract.dto';
@@ -94,11 +95,16 @@ export const TenantContractListTable = (props: TenantContractListTableProps) => 
       {
         accessorKey: 'status',
         header: t('columns.status'),
-        size: 150,
-        minSize: 120,
+        size: 360,
+        minSize: 340,
         enableSorting: false,
         meta: { label: t('columns.status') },
-        cell: ({ row }) => <ContractStatusBadge status={row.original.status} />,
+        cell: ({ row }) => (
+          <div className="flex items-center gap-2">
+            <ContractStatusBadge status={row.original.status} className="whitespace-nowrap shrink-0" />
+            {row.original.landlordLocked && <LandlordLockedBadge />}
+          </div>
+        ),
       },
     ],
     [t],
@@ -158,7 +164,10 @@ export const TenantContractListTable = (props: TenantContractListTableProps) => 
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-2">
             <p className="font-mono text-sm font-semibold text-rentify-text-primary">{row.original.contractCode}</p>
-            <ContractStatusBadge status={row.original.status} />
+            <div className="flex flex-col items-end gap-1">
+              <ContractStatusBadge status={row.original.status} />
+              {row.original.landlordLocked && <LandlordLockedBadge />}
+            </div>
           </div>
           <p className="text-xs text-rentify-text-secondary">
             {row.original.buildingName} · {row.original.roomName}

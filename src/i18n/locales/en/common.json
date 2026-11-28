@@ -290,5 +290,9 @@
     "selectWard": "Select Ward / Commune",
     "loadingWards": "Loading wards...",
     "selectProvinceFirst": "Please select a Province / City first"
+  },
+  "lockedAccountLabels": {
+    "landlordLocked": "Landlord account is locked",
+    "userLocked": "Account is locked"
   }
 }

@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/config/routes.config';
 import { formatMonth, formatVnd } from '@/lib/utils/format';
+import { LandlordLockedBadge } from '@/features/moderation/components/landlord-locked-badge';
 import { InvoiceStatusBadge } from '../components/invoice-status-badge';
 import type { TenantInvoiceListItemDto } from '../types/invoices.dto';
 
@@ -51,11 +52,16 @@ export const useTenantInvoiceListColumns = (): ColumnDef<TenantInvoiceListItemDt
       {
         accessorKey: 'invoiceStatus',
         header: t('columns.status'),
-        size: 145,
-        minSize: 120,
+        size: 350,
+        minSize: 330,
         enableSorting: false,
         meta: { label: t('columns.status') },
-        cell: ({ row }) => <InvoiceStatusBadge status={row.original.invoiceStatus} />,
+        cell: ({ row }) => (
+          <div className="flex items-center gap-2">
+            <InvoiceStatusBadge status={row.original.invoiceStatus} className="whitespace-nowrap shrink-0" />
+            {row.original.landlordLocked && <LandlordLockedBadge />}
+          </div>
+        ),
       },
       {
         accessorKey: 'totalAmount',

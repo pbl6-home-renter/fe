@@ -14,6 +14,7 @@ export interface MyContractFilter {
 
 export interface MyContractListItemDto {
   id: string;
+  landlordLocked?: boolean;
   roomId: string;
   contractCode: string;
   roomName: string;
@@ -39,6 +40,7 @@ export interface ContractListItemDto extends BaseEntity {
 }
 
 export interface ContractDetailDto extends BaseEntity {
+  landlordLocked?: boolean;
   roomId: string;
   buildingId?: string | null;
   roomName?: string | null;

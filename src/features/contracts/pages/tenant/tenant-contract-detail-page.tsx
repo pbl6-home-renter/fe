@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/card';
 import { ROUTES } from '@/config/routes.config';
 import { formatDate, formatVnd } from '@/lib/utils/format';
 import { useAuth } from '@/features/auth/hooks/use-auth';
+import { LandlordLockedBadge } from '@/features/moderation/components/landlord-locked-badge';
 import { ContractStatusBadge } from '../../components/contract-status-badge';
 import { useContractQuery } from '../../hooks/use-contract-query';
 import { useContractChat } from '../../hooks/use-contract-chat';
@@ -35,6 +36,7 @@ export const TenantContractDetailPage = () => {
                 {t('tenant.detailTitle')}
               </h1>
               <ContractStatusBadge status={data.status} />
+              {data.landlordLocked && <LandlordLockedBadge />}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
