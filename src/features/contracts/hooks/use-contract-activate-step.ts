@@ -12,16 +12,11 @@ interface UseContractActivateStepOptions {
   onRefresh: () => void;
 }
 
-export const useContractActivateStep = ({
-  contract,
-  onRefresh,
-}: UseContractActivateStepOptions) => {
+export const useContractActivateStep = ({ contract, onRefresh }: UseContractActivateStepOptions) => {
   const { t } = useTranslation('contracts');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [signedMediaId, setSignedMediaId] = useState<string | null>(
-    contract.signedContractMediaId || null
-  );
+  const [signedMediaId, setSignedMediaId] = useState<string | null>(contract.signedContractMediaId || null);
   const [isActivateDialogOpen, setIsActivateDialogOpen] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
@@ -41,9 +36,7 @@ export const useContractActivateStep = ({
     },
   });
 
-  const signedPdfObject = useMediaObjectUrl(
-    signedMediaId ? `/api/v1/media/${signedMediaId}` : null
-  );
+  const signedPdfObject = useMediaObjectUrl(signedMediaId ? `/api/v1/media/${signedMediaId}` : null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

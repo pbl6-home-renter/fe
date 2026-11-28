@@ -49,11 +49,12 @@ const SortableColumnItem = <TData,>({ column }: SortableColumnItemProps<TData>) 
   const columnLabel = column.columnDef.meta?.label ?? column.id;
   const isRequired = !column.getCanHide() || column.columnDef.meta?.hideable === false;
   const canToggleVisibility = !isRequired && !pinned;
-  const pinningLabel = pinned === 'left'
-    ? t('dataTable.pinnedLeft')
-    : pinned === 'right'
-      ? t('dataTable.pinnedRight')
-      : t('dataTable.notPinned');
+  const pinningLabel =
+    pinned === 'left'
+      ? t('dataTable.pinnedLeft')
+      : pinned === 'right'
+        ? t('dataTable.pinnedRight')
+        : t('dataTable.notPinned');
 
   return (
     <div
@@ -64,9 +65,11 @@ const SortableColumnItem = <TData,>({ column }: SortableColumnItemProps<TData>) 
       <IconButton
         variant="ghost"
         size="sm"
-        aria-label={pinned
-          ? t('dataTable.reorderPinnedColumn', { column: columnLabel })
-          : t('dataTable.reorderColumn', { column: columnLabel })}
+        aria-label={
+          pinned
+            ? t('dataTable.reorderPinnedColumn', { column: columnLabel })
+            : t('dataTable.reorderColumn', { column: columnLabel })
+        }
         title={pinned ? t('dataTable.unpinBeforeReorder') : undefined}
         disabled={Boolean(pinned)}
         className="cursor-grab touch-none disabled:cursor-not-allowed disabled:opacity-35"
@@ -99,7 +102,7 @@ const SortableColumnItem = <TData,>({ column }: SortableColumnItemProps<TData>) 
               value={pinned || 'none'}
               onValueChange={(value) => {
                 if (value !== 'none') column.toggleVisibility(true);
-                column.pin(value === 'none' ? false : value as 'left' | 'right');
+                column.pin(value === 'none' ? false : (value as 'left' | 'right'));
               }}
             >
               <DropdownMenuRadioItem value="none" onSelect={(event) => event.preventDefault()}>
@@ -125,20 +128,14 @@ interface DataTableViewOptionsProps<TData> {
   onDensityChange: (density: DataTableDensity) => void;
 }
 
-export const DataTableViewOptions = <TData,>({
-  table,
-  density,
-  onDensityChange,
-}: DataTableViewOptionsProps<TData>) => {
+export const DataTableViewOptions = <TData,>({ table, density, onDensityChange }: DataTableViewOptionsProps<TData>) => {
   const { t } = useTranslation();
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
   const columns = table.getAllLeafColumns().filter((column) => column.id !== 'select');
-  const sortableColumnIds = columns
-    .filter((column) => !column.getIsPinned())
-    .map((column) => column.id);
+  const sortableColumnIds = columns.filter((column) => !column.getIsPinned()).map((column) => column.id);
 
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
     if (!over || active.id === over.id) return;
@@ -168,7 +165,9 @@ export const DataTableViewOptions = <TData,>({
         </p>
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
           <SortableContext items={sortableColumnIds} strategy={verticalListSortingStrategy}>
-            {columns.map((column) => <SortableColumnItem key={column.id} column={column} />)}
+            {columns.map((column) => (
+              <SortableColumnItem key={column.id} column={column} />
+            ))}
           </SortableContext>
         </DndContext>
         <DropdownMenuSeparator />
@@ -188,4 +187,3 @@ export const DataTableViewOptions = <TData,>({
     </DropdownMenu>
   );
 };
-

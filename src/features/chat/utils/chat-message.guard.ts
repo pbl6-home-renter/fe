@@ -1,4 +1,10 @@
-import type { BotReminderPayload, ChatMessage, ChatReplyReference, SendMessageEvent, SystemMessagePayload } from '../types/chat.dto';
+import type {
+  BotReminderPayload,
+  ChatMessage,
+  ChatReplyReference,
+  SendMessageEvent,
+  SystemMessagePayload,
+} from '../types/chat.dto';
 import { BOT_REMINDER_MESSAGE_CODE } from '../constants/chat.constants';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -16,7 +22,12 @@ const isReplyReference = (value: unknown): value is ChatReplyReference =>
     value.sequence === null ||
     (typeof value.sequence === 'string' && /^\d+$/.test(value.sequence))) &&
   isStringOrNull(value.senderName) &&
-  (value.type === null || value.type === 'text' || value.type === 'image' || value.type === 'video' || value.type === 'file' || value.type === 'bot') &&
+  (value.type === null ||
+    value.type === 'text' ||
+    value.type === 'image' ||
+    value.type === 'video' ||
+    value.type === 'file' ||
+    value.type === 'bot') &&
   isStringOrNull(value.contentPreview) &&
   typeof value.isUnavailable === 'boolean';
 
@@ -50,14 +61,20 @@ export const isSystemMessagePayload = (value: unknown): value is SystemMessagePa
 
 export const isChatMessage = (value: unknown): value is ChatMessage => {
   if (!isRecord(value)) return false;
-  const payloadValid = value.payload === null || isSystemMessagePayload(value.payload) || isBotReminderPayload(value.payload);
+  const payloadValid =
+    value.payload === null || isSystemMessagePayload(value.payload) || isBotReminderPayload(value.payload);
   const replyValid = value.replyTo === undefined || value.replyTo === null || isReplyReference(value.replyTo);
   return (
     typeof value.id === 'string' &&
     typeof value.conversationId === 'string' &&
     typeof value.sequence === 'string' &&
     /^\d+$/.test(value.sequence) &&
-    (value.type === 'text' || value.type === 'image' || value.type === 'video' || value.type === 'file' || value.type === 'system' || value.type === 'bot') &&
+    (value.type === 'text' ||
+      value.type === 'image' ||
+      value.type === 'video' ||
+      value.type === 'file' ||
+      value.type === 'system' ||
+      value.type === 'bot') &&
     typeof value.senderName === 'string' &&
     typeof value.createdAt === 'string' &&
     (typeof value.senderUserId === 'string' || value.senderUserId === null) &&
@@ -71,11 +88,24 @@ export const isChatMessage = (value: unknown): value is ChatMessage => {
 };
 
 const isBotReminderPayload = (value: unknown): value is BotReminderPayload => {
-  if (!isRecord(value) || value.action !== 'bot_reminder' || typeof value.actorUserId !== 'string' ||
-    typeof value.resourceId !== 'string' || !isRecord(value.parameters)) return false;
-  return (value.messageCode === BOT_REMINDER_MESSAGE_CODE.INVOICE_ISSUED && value.templateType === 'invoice' &&
-    typeof value.parameters.invoiceCode === 'string' && typeof value.parameters.period === 'string' && typeof value.parameters.totalAmount === 'string') ||
-    (value.messageCode === BOT_REMINDER_MESSAGE_CODE.CONTRACT_END_DATE && value.templateType === 'contract_expiring' && typeof value.parameters.endDate === 'string');
+  if (
+    !isRecord(value) ||
+    value.action !== 'bot_reminder' ||
+    typeof value.actorUserId !== 'string' ||
+    typeof value.resourceId !== 'string' ||
+    !isRecord(value.parameters)
+  )
+    return false;
+  return (
+    (value.messageCode === BOT_REMINDER_MESSAGE_CODE.INVOICE_ISSUED &&
+      value.templateType === 'invoice' &&
+      typeof value.parameters.invoiceCode === 'string' &&
+      typeof value.parameters.period === 'string' &&
+      typeof value.parameters.totalAmount === 'string') ||
+    (value.messageCode === BOT_REMINDER_MESSAGE_CODE.CONTRACT_END_DATE &&
+      value.templateType === 'contract_expiring' &&
+      typeof value.parameters.endDate === 'string')
+  );
 };
 
 export const isMemberReadEvent = (
@@ -123,6 +153,10 @@ export const isSendMessageEvent = (value: unknown): value is SendMessageEvent =>
     /^\d+$/.test(value.sequence) &&
     typeof value.createdAt === 'string' &&
     (typeof value.senderUserId === 'string' || value.senderUserId === null) &&
-    (value.type === 'text' || value.type === 'image' || value.type === 'video' || value.type === 'file' || value.type === 'bot')
+    (value.type === 'text' ||
+      value.type === 'image' ||
+      value.type === 'video' ||
+      value.type === 'file' ||
+      value.type === 'bot')
   );
 };

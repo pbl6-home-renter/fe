@@ -9,11 +9,7 @@ interface RoomStatusBadgeProps {
   className?: string;
 }
 
-export const RoomStatusBadge = ({
-  status,
-  showDotOnly = false,
-  className,
-}: RoomStatusBadgeProps) => {
+export const RoomStatusBadge = ({ status, showDotOnly = false, className }: RoomStatusBadgeProps) => {
   const { t } = useTranslation('rooms');
   const validStatus = Object.values(RoomStatus).includes(status as RoomStatus)
     ? (status as RoomStatus)
@@ -23,19 +19,14 @@ export const RoomStatusBadge = ({
   const label = t(config.labelKey);
 
   if (showDotOnly) {
-    return (
-      <span
-        className={cn('inline-block w-2 h-2 rounded-full', config.dotClass, className)}
-        title={label}
-      />
-    );
+    return <span className={cn('inline-block w-2 h-2 rounded-full', config.dotClass, className)} title={label} />;
   }
 
   return (
     <span
       className={cn(
         'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container-low text-rentify-text-primary',
-        className
+        className,
       )}
     >
       <span className={cn('w-1.5 h-1.5 rounded-full shrink-0', config.dotClass)} />

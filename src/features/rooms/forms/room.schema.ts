@@ -3,15 +3,8 @@ import { GenderPolicy } from '../enums/gender-policy.enum';
 
 export const roomCreateSchema = z.object({
   buildingId: z.string().uuid(),
-  name: z
-    .string()
-    .trim()
-    .min(1, 'errors.nameRequired')
-    .max(254, 'errors.nameMax'),
-  floorNumber: z
-    .number()
-    .int('errors.floorNumberInt')
-    .min(1, 'errors.floorNumberMin'),
+  name: z.string().trim().min(1, 'errors.nameRequired').max(254, 'errors.nameMax'),
+  floorNumber: z.number().int('errors.floorNumberInt').min(1, 'errors.floorNumberMin'),
   area: z
     .string()
     .trim()
@@ -19,19 +12,10 @@ export const roomCreateSchema = z.object({
     .refine((val) => !isNaN(Number(val)) && Number(val) > 0, {
       message: 'errors.areaPositive',
     }),
-  rentPrice: z
-    .number()
-    .min(0, 'errors.rentPriceMin'),
-  depositAmount: z
-    .number()
-    .min(0, 'errors.depositAmountMin'),
+  rentPrice: z.number().min(0, 'errors.rentPriceMin'),
+  depositAmount: z.number().min(0, 'errors.depositAmountMin'),
   genderPolicy: z.enum([GenderPolicy.ANY, GenderPolicy.MALE, GenderPolicy.FEMALE]),
-  maxOccupancy: z
-    .number()
-    .int('errors.maxOccupancyInt')
-    .min(1, 'errors.maxOccupancyMin')
-    .optional()
-    .nullable(),
+  maxOccupancy: z.number().int('errors.maxOccupancyInt').min(1, 'errors.maxOccupancyMin').optional().nullable(),
   amenities: z
     .object({
       aircon: z.boolean().optional(),
@@ -48,16 +32,8 @@ export const roomCreateSchema = z.object({
 export type RoomCreateFormData = z.infer<typeof roomCreateSchema>;
 
 export const roomUpdateSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, 'errors.nameRequired')
-    .max(254, 'errors.nameMax')
-    .optional(),
-  rentPrice: z
-    .number()
-    .min(0, 'errors.rentPriceMin')
-    .optional(),
+  name: z.string().trim().min(1, 'errors.nameRequired').max(254, 'errors.nameMax').optional(),
+  rentPrice: z.number().min(0, 'errors.rentPriceMin').optional(),
   area: z
     .string()
     .trim()

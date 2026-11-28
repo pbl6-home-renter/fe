@@ -20,7 +20,10 @@ export const useBotReminder = (conversationId: string, contractId: string, open:
   const { t } = useTranslation('chat');
   const notify = useNotify();
   const contract = useContractQuery(contractId, open && template === 'contract_expiring');
-  const invoices = useInvoicesQuery({ pageNo, pageSize: 20, filter: { contractId, status: InvoiceStatus.ISSUED } }, { enabled: open && template === 'invoice', placeholderData: undefined });
+  const invoices = useInvoicesQuery(
+    { pageNo, pageSize: 20, filter: { contractId, status: InvoiceStatus.ISSUED } },
+    { enabled: open && template === 'invoice', placeholderData: undefined },
+  );
   const mutation = useMutation({
     mutationFn: ({ resourceId, clientMessageId }: { resourceId: string; clientMessageId: string }) =>
       chatApi.sendReminder(conversationId, { templateType: template, resourceId, clientMessageId }),
@@ -45,14 +48,30 @@ export const useBotReminder = (conversationId: string, contractId: string, open:
     setInvoiceState(value);
   };
   const resourceId = template === 'invoice' ? invoiceId : contractId;
-  const canSend = template === 'invoice'
-    ? !invoices.isError && !invoices.isFetching && Boolean(invoices.data?.items.some((invoice) => invoice.id === invoiceId))
-    : !contract.isError && !contract.isFetching && contract.data?.status === ContractStatus.ACTIVE;
+  const canSend =
+    template === 'invoice'
+      ? !invoices.isError &&
+        !invoices.isFetching &&
+        Boolean(invoices.data?.items.some((invoice) => invoice.id === invoiceId))
+      : !contract.isError && !contract.isFetching && contract.data?.status === ContractStatus.ACTIVE;
   const send = () => {
     if (!canSend || mutation.isPending) return;
     const fingerprint = `${conversationId}:${template}:${resourceId}`;
-    if (!attempt.current || attempt.current.fingerprint !== fingerprint) attempt.current = { fingerprint, id: crypto.randomUUID() };
+    if (!attempt.current || attempt.current.fingerprint !== fingerprint)
+      attempt.current = { fingerprint, id: crypto.randomUUID() };
     mutation.mutate({ resourceId, clientMessageId: attempt.current.id });
   };
-  return { template, setTemplate, invoiceId, setInvoiceId, pageNo, setPageNo, contract, invoices, canSend, send, isSending: mutation.isPending };
+  return {
+    template,
+    setTemplate,
+    invoiceId,
+    setInvoiceId,
+    pageNo,
+    setPageNo,
+    contract,
+    invoices,
+    canSend,
+    send,
+    isSending: mutation.isPending,
+  };
 };

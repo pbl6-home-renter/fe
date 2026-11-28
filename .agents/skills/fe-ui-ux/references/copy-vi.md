@@ -14,21 +14,21 @@ Tiếng Việt là ngôn ngữ gốc (`locales/vi`), tiếng Anh dịch theo. Vi
 
 Dùng đúng một từ cho một khái niệm ở mọi màn hình.
 
-| Khái niệm | Dùng | Không dùng |
-|---|---|---|
-| landlord | Chủ nhà | Chủ trọ (trong UI), Landlord, Owner |
-| tenant | Khách thuê | Người thuê trọ, Tenant |
-| building | Tòa nhà | Nhà, Khu, Building |
-| room | Phòng | Căn, Unit |
-| occupied / vacant | Đang thuê / Phòng trống | Đã lấp đầy, Occupied |
-| occupancy rate | Tỷ lệ lấp đầy | Occupancy |
-| contract | Hợp đồng | HĐ (viết tắt trong UI) |
-| invoice | Hóa đơn | Bill, Phiếu thu |
-| meter reading | Chốt số điện nước / Chỉ số công tơ | Meter, Đọc số |
-| deposit | Tiền cọc | Đặt cọc (khi là danh từ số tiền) |
-| issue report | Sự cố | Ticket, Issue |
-| pending / approved / rejected | Chờ duyệt / Đã duyệt / Bị từ chối | Pending, Duyệt OK |
-| admin | Quản trị viên | Admin |
+| Khái niệm                     | Dùng                               | Không dùng                          |
+| ----------------------------- | ---------------------------------- | ----------------------------------- |
+| landlord                      | Chủ nhà                            | Chủ trọ (trong UI), Landlord, Owner |
+| tenant                        | Khách thuê                         | Người thuê trọ, Tenant              |
+| building                      | Tòa nhà                            | Nhà, Khu, Building                  |
+| room                          | Phòng                              | Căn, Unit                           |
+| occupied / vacant             | Đang thuê / Phòng trống            | Đã lấp đầy, Occupied                |
+| occupancy rate                | Tỷ lệ lấp đầy                      | Occupancy                           |
+| contract                      | Hợp đồng                           | HĐ (viết tắt trong UI)              |
+| invoice                       | Hóa đơn                            | Bill, Phiếu thu                     |
+| meter reading                 | Chốt số điện nước / Chỉ số công tơ | Meter, Đọc số                       |
+| deposit                       | Tiền cọc                           | Đặt cọc (khi là danh từ số tiền)    |
+| issue report                  | Sự cố                              | Ticket, Issue                       |
+| pending / approved / rejected | Chờ duyệt / Đã duyệt / Bị từ chối  | Pending, Duyệt OK                   |
+| admin                         | Quản trị viên                      | Admin                               |
 
 Chính tả: dùng "hóa", "hủy", "xóa", "tòa" (đặt dấu kiểu cũ) cho thống nhất với text đang có.
 
@@ -43,12 +43,12 @@ Chính tả: dùng "hóa", "hủy", "xóa", "tòa" (đặt dấu kiểu cũ) cho
 
 Công thức: **chuyện gì xảy ra + làm gì tiếp**. Không đổ lỗi người dùng, không lộ mã kỹ thuật.
 
-| ❌ | ✅ |
-|---|---|
-| "Invalid input" | "Số phòng phải từ 1 đến 500." |
-| "Lỗi 422" | "Địa chỉ chưa đúng. Kiểm tra lại số nhà và tên đường." |
+| ❌                    | ✅                                                                     |
+| --------------------- | ---------------------------------------------------------------------- |
+| "Invalid input"       | "Số phòng phải từ 1 đến 500."                                          |
+| "Lỗi 422"             | "Địa chỉ chưa đúng. Kiểm tra lại số nhà và tên đường."                 |
 | "Không thể thực hiện" | "Không tải được danh sách tòa nhà. Kiểm tra kết nối mạng rồi thử lại." |
-| "Trường bắt buộc" | "Nhập tên tòa nhà." |
+| "Trường bắt buộc"     | "Nhập tên tòa nhà."                                                    |
 
 - Lỗi validation (Zod): nói cách sửa, ngắn, không lặp tên ô nếu đã ở ngay dưới ô.
 - Lỗi API: thêm bản dịch `apiErrors.<CODE>` trong namespace của feature; interceptor tự hiển thị.

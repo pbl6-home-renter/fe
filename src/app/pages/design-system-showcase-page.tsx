@@ -1,25 +1,8 @@
-
-
-
-// TRANG NI ĐỂ PREVIEW CÁC COMPONENT CHUNG CỦA HỆ THỐNG, 
+// TRANG NI ĐỂ PREVIEW CÁC COMPONENT CHUNG CỦA HỆ THỐNG,
 // KHÔNG CHỨA LOGIC NGHIỆP VỤ
 
-
-
-
 import { useState } from 'react';
-import {
-  Search,
-  Mail,
-  Home,
-  Building,
-  FileText,
-  AlertCircle,
-  Plus,
-  RefreshCw,
-  Trash2,
-  Share2,
-} from 'lucide-react';
+import { Search, Mail, Home, Building, FileText, AlertCircle, Plus, RefreshCw, Trash2, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { IconButton } from '@/components/ui/icon-button';
 import { Input } from '@/components/ui/input';
@@ -34,13 +17,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { Avatar } from '@/components/ui/avatar';
 import { ProgressMeterTrack } from '@/components/ui/progress-meter';
 import { Divider } from '@/components/ui/divider';
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { LoadingSpinner } from '@/components/feedback/loading-spinner';
 import { Skeleton } from '@/components/feedback/skeleton';
 import { EmptyState } from '@/components/feedback/empty-state';
@@ -85,11 +62,7 @@ export const DesignSystemShowcasePage = () => {
             . Không chứa logic nghiệp vụ, sẵn sàng cho cả 3 phân hệ Tenant, Landlord và Admin.
           </p>
         </div>
-        <Button
-          variant="primary"
-          onClick={() => setModalOpen(true)}
-          className="shrink-0 gap-2"
-        >
+        <Button variant="primary" onClick={() => setModalOpen(true)} className="shrink-0 gap-2">
           <Plus className="w-4 h-4" />
           <span>Mở Modal Demo</span>
         </Button>
@@ -100,7 +73,8 @@ export const DesignSystemShowcasePage = () => {
         <CardHeader>
           <CardTitle>1. Buttons & IconButtons (Variants & Sizes)</CardTitle>
           <CardDescription>
-            Các biến thể nút bấm chuẩn: Primary, Secondary, Outline, Ghost, Destructive; kích thước sm (32px), md (42px), lg (48px); trạng thái loading và disabled.
+            Các biến thể nút bấm chuẩn: Primary, Secondary, Outline, Ghost, Destructive; kích thước sm (32px), md
+            (42px), lg (48px); trạng thái loading và disabled.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -170,7 +144,8 @@ export const DesignSystemShowcasePage = () => {
         <CardHeader>
           <CardTitle>2. Primitive Form Controls (Inputs, Select, Checkbox)</CardTitle>
           <CardDescription>
-            Các ô nhập chuẩn: TextInput, PasswordInput, NumberInput (tự format VNĐ &amp; tabular-nums), Textarea, SelectDropdown, Checkbox.
+            Các ô nhập chuẩn: TextInput, PasswordInput, NumberInput (tự format VNĐ &amp; tabular-nums), Textarea,
+            SelectDropdown, Checkbox.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -227,9 +202,7 @@ export const DesignSystemShowcasePage = () => {
 
             {/* Checkboxes */}
             <div className="flex flex-col gap-3 pt-2">
-              <span className="text-sm font-medium text-rentify-text-primary">
-                Tùy chọn tiện ích phòng
-              </span>
+              <span className="text-sm font-medium text-rentify-text-primary">Tùy chọn tiện ích phòng</span>
               <div className="flex flex-col gap-2.5">
                 <Checkbox
                   label="Bao gồm chi phí dọn dẹp vệ sinh chung"
@@ -237,14 +210,8 @@ export const DesignSystemShowcasePage = () => {
                   checked={checkboxVal}
                   onChange={(e) => setCheckboxVal(e.target.checked)}
                 />
-                <Checkbox
-                  label="Chỗ đỗ xe máy định danh"
-                  defaultChecked
-                />
-                <Checkbox
-                  label="Dịch vụ giặt sấy tự động (Tạm hết suất)"
-                  disabled
-                />
+                <Checkbox label="Chỗ đỗ xe máy định danh" defaultChecked />
+                <Checkbox label="Dịch vụ giặt sấy tự động (Tạm hết suất)" disabled />
               </div>
             </div>
           </div>
@@ -267,7 +234,8 @@ export const DesignSystemShowcasePage = () => {
         <CardHeader>
           <CardTitle>3. Indicators, Badges &amp; Metrics</CardTitle>
           <CardDescription>
-            StatusDot (7x7px với 4 màu ngữ nghĩa), OutlinedTag (bo góc 7px), Avatar người dùng, và ProgressMeterTrack tự chuyển cảnh báo.
+            StatusDot (7x7px với 4 màu ngữ nghĩa), OutlinedTag (bo góc 7px), Avatar người dùng, và ProgressMeterTrack tự
+            chuyển cảnh báo.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -290,25 +258,13 @@ export const DesignSystemShowcasePage = () => {
               OutlinedTag / Filter Badges (Radius 7px)
             </h4>
             <div className="flex flex-wrap gap-2.5 items-center">
-              <Badge
-                interactive
-                active={activeTag === 'all'}
-                onClick={() => setActiveTag('all')}
-              >
+              <Badge interactive active={activeTag === 'all'} onClick={() => setActiveTag('all')}>
                 Tất cả phòng (12)
               </Badge>
-              <Badge
-                interactive
-                active={activeTag === 'wifi'}
-                onClick={() => setActiveTag('wifi')}
-              >
+              <Badge interactive active={activeTag === 'wifi'} onClick={() => setActiveTag('wifi')}>
                 Wi-Fi tốc độ cao
               </Badge>
-              <Badge
-                interactive
-                active={activeTag === 'ac'}
-                onClick={() => setActiveTag('ac')}
-              >
+              <Badge interactive active={activeTag === 'ac'} onClick={() => setActiveTag('ac')}>
                 Điều hòa Inverter
               </Badge>
               <Badge variant="success">Hoạt động tốt</Badge>
@@ -339,18 +295,10 @@ export const DesignSystemShowcasePage = () => {
                 ProgressMeterTrack (Auto Warning khi &gt;= 100%)
               </h4>
               <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setProgressVal((p) => Math.max(0, p - 25))}
-                >
+                <Button size="sm" variant="outline" onClick={() => setProgressVal((p) => Math.max(0, p - 25))}>
                   -25%
                 </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setProgressVal((p) => Math.min(125, p + 25))}
-                >
+                <Button size="sm" variant="outline" onClick={() => setProgressVal((p) => Math.min(125, p + 25))}>
                   +25%
                 </Button>
               </div>
@@ -377,19 +325,11 @@ export const DesignSystemShowcasePage = () => {
         <CardContent className="space-y-6">
           {/* Alert Banners */}
           <div className="space-y-3">
-            <AlertBanner
-              variant="success"
-              title="Thanh toán VietQR thành công"
-              dismissible
-            >
+            <AlertBanner variant="success" title="Thanh toán VietQR thành công" dismissible>
               Hóa đơn #INV-2026-10-001 của phòng 201 đã được đối soát tự động qua ngân hàng.
             </AlertBanner>
 
-            <AlertBanner
-              variant="warning"
-              title="Cảnh báo chỉ số điện bất thường"
-              dismissible
-            >
+            <AlertBanner variant="warning" title="Cảnh báo chỉ số điện bất thường" dismissible>
               Phòng 302 tiêu thụ 450 kWh trong tháng này (tăng 220% so với kỳ trước).
             </AlertBanner>
 
@@ -411,9 +351,7 @@ export const DesignSystemShowcasePage = () => {
           {/* Skeletons & Spinners */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl border border-rentify-divider bg-rentify-surface space-y-3">
-              <span className="text-xs font-semibold text-rentify-text-secondary">
-                Skeleton Card Placeholder
-              </span>
+              <span className="text-xs font-semibold text-rentify-text-secondary">Skeleton Card Placeholder</span>
               <div className="flex items-center gap-3">
                 <Skeleton variant="circular" width={40} height={40} />
                 <div className="flex-1 space-y-1.5">
@@ -425,9 +363,7 @@ export const DesignSystemShowcasePage = () => {
             </div>
 
             <div className="p-4 rounded-xl border border-rentify-divider bg-rentify-surface flex flex-col items-center justify-center gap-3">
-              <span className="text-xs font-semibold text-rentify-text-secondary">
-                Loading Spinners
-              </span>
+              <span className="text-xs font-semibold text-rentify-text-secondary">Loading Spinners</span>
               <div className="flex items-center gap-4">
                 <LoadingSpinner size="sm" color="primary" />
                 <LoadingSpinner size="md" color="primary" />
@@ -474,10 +410,7 @@ export const DesignSystemShowcasePage = () => {
         maxWidth="md"
         footer={
           <>
-            <Button
-              variant="outline"
-              onClick={() => setModalOpen(false)}
-            >
+            <Button variant="outline" onClick={() => setModalOpen(false)}>
               Hủy bỏ
             </Button>
             <Button
@@ -511,11 +444,7 @@ export const DesignSystemShowcasePage = () => {
             helperText="Nhập đúng số tiền khách đã trao tay"
           />
 
-          <Textarea
-            label="Ghi chú thu tiền"
-            placeholder="Ví dụ: Khách gửi tiền mặt lúc 14h30 tại quầy..."
-            rows={2}
-          />
+          <Textarea label="Ghi chú thu tiền" placeholder="Ví dụ: Khách gửi tiền mặt lúc 14h30 tại quầy..." rows={2} />
         </div>
       </Dialog>
     </div>

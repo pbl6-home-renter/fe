@@ -48,23 +48,14 @@ export const ContractCreateModal = ({
             <FileText className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <h3 className="truncate text-base font-bold text-rentify-text-primary">
-              {t('form.createTitle')}
-            </h3>
-            <p className="text-xs font-normal text-rentify-text-secondary">
-              {t('form.createSubtitle')}
-            </p>
+            <h3 className="truncate text-base font-bold text-rentify-text-primary">{t('form.createTitle')}</h3>
+            <p className="text-xs font-normal text-rentify-text-secondary">{t('form.createSubtitle')}</p>
           </div>
         </div>
       }
       footer={
         <div className="flex w-full items-center justify-end gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
             {t('form.cancel')}
           </Button>
           <Button

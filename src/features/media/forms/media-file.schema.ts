@@ -8,14 +8,12 @@ import { validateMediaFile } from '../utils/upload-media';
  * render them with `getApiErrorMessage(error.message)`.
  */
 export const createMediaFileSchema = (purpose: MediaPurpose) =>
-  z
-    .instanceof(File, { message: MEDIA_ERROR_CODES.MEDIA_FILE_REQUIRED })
-    .superRefine((file, ctx) => {
-      const code = validateMediaFile(file, purpose);
-      if (code) {
-        ctx.addIssue({ code: 'custom', message: code });
-      }
-    });
+  z.instanceof(File, { message: MEDIA_ERROR_CODES.MEDIA_FILE_REQUIRED }).superRefine((file, ctx) => {
+    const code = validateMediaFile(file, purpose);
+    if (code) {
+      ctx.addIssue({ code: 'custom', message: code });
+    }
+  });
 
 /** Schema for a multi-file field (e.g. gallery photos). */
 export const createMediaFilesSchema = (purpose: MediaPurpose, minFiles = 0) =>

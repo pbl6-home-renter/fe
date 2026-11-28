@@ -10,12 +10,7 @@ interface RentifyLogoProps {
   showText?: boolean;
 }
 
-export const RentifyLogo = ({
-  role: roleProp,
-  size = 'md',
-  className = '',
-  showText = true,
-}: RentifyLogoProps) => {
+export const RentifyLogo = ({ role: roleProp, size = 'md', className = '', showText = true }: RentifyLogoProps) => {
   const { role: authRole } = useAuth();
   const activeRole = roleProp !== undefined ? roleProp : authRole;
 
@@ -70,9 +65,7 @@ export const RentifyLogo = ({
       </div>
 
       {showText && (
-        <span
-          className={`font-bold ${textSizeClasses} text-rentify-text-primary tracking-tight leading-none`}
-        >
+        <span className={`font-bold ${textSizeClasses} text-rentify-text-primary tracking-tight leading-none`}>
           Rentify
         </span>
       )}

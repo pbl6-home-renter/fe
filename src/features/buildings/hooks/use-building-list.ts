@@ -26,9 +26,7 @@ export const useBuildingList = () => {
     defaultColumnPinning: DEFAULT_COLUMN_PINNING,
     requiredColumnIds: REQUIRED_COLUMN_IDS,
   });
-  const selectedStatus = STATUS_VALUES.includes(tableState.filters.status)
-    ? tableState.filters.status
-    : 'all';
+  const selectedStatus = STATUS_VALUES.includes(tableState.filters.status) ? tableState.filters.status : 'all';
   const sorting = tableState.state.sorting[0];
   const search = tableState.search.trim();
   const debouncedSearch = useDebounce(search, 300, true);
@@ -38,16 +36,19 @@ export const useBuildingList = () => {
     ...(debouncedSearch && { search: debouncedSearch }),
   };
 
-  const query = useMyBuildingsQuery({
-    pageNo: tableState.pageNo,
-    pageSize: tableState.pageSize,
-    sort: sorting?.id,
-    order: sorting ? (sorting.desc ? 'desc' : 'asc') : undefined,
-    filter: filterParam,
-  }, { placeholderData: undefined });
+  const query = useMyBuildingsQuery(
+    {
+      pageNo: tableState.pageNo,
+      pageSize: tableState.pageSize,
+      sort: sorting?.id,
+      order: sorting ? (sorting.desc ? 'desc' : 'asc') : undefined,
+      filter: filterParam,
+    },
+    { placeholderData: undefined },
+  );
 
   const rawBuildings: BuildingMyListItemDto[] = useMemo(
-    () => isDebouncing ? EMPTY_BUILDINGS : query.data?.items ?? EMPTY_BUILDINGS,
+    () => (isDebouncing ? EMPTY_BUILDINGS : (query.data?.items ?? EMPTY_BUILDINGS)),
     [isDebouncing, query.data?.items],
   );
 
@@ -66,9 +67,12 @@ export const useBuildingList = () => {
       totalBuildings: Number.isFinite(totalBuildings) ? totalBuildings : null,
       totalRooms,
       occupiedRooms,
-      occupancyRate: totalRooms === null || occupiedRooms === null
-        ? null
-        : totalRooms > 0 ? Math.round((occupiedRooms / totalRooms) * 1000) / 10 : 0,
+      occupancyRate:
+        totalRooms === null || occupiedRooms === null
+          ? null
+          : totalRooms > 0
+            ? Math.round((occupiedRooms / totalRooms) * 1000) / 10
+            : 0,
       approvedCount,
       pageBuildings: rawBuildings.length,
     };
@@ -82,7 +86,7 @@ export const useBuildingList = () => {
     setIsCreateModalOpen,
     tableProps: {
       buildings: rawBuildings,
-      rowCount: isDebouncing ? 0 : query.data?.pagination.totalItems ?? 0,
+      rowCount: isDebouncing ? 0 : (query.data?.pagination.totalItems ?? 0),
       state: tableState.state,
       handlers: tableState.handlers,
       density: tableState.state.density,

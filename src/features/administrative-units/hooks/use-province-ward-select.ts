@@ -1,10 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SelectOption } from '@/components/ui/select-dropdown';
-import {
-  useProvincesQuery,
-  useWardsQuery,
-} from './use-administrative-units';
+import { useProvincesQuery, useWardsQuery } from './use-administrative-units';
 
 export interface UseProvinceWardSelectParams {
   province?: string;
@@ -33,10 +30,7 @@ export const useProvinceWardSelect = ({
 
   const { data: provinces = [], isLoading: isProvincesLoading } = useProvincesQuery();
 
-  const selectedProvince = useMemo(
-    () => provinces.find((p) => p.name === province),
-    [provinces, province]
-  );
+  const selectedProvince = useMemo(() => provinces.find((p) => p.name === province), [provinces, province]);
 
   const { data: wards = [], isLoading: isWardsLoading } = useWardsQuery(selectedProvince?.code);
 
@@ -74,9 +68,7 @@ export const useProvinceWardSelect = ({
 
   const resolvedProvincePlaceholder =
     provincePlaceholder ??
-    (isProvincesLoading
-      ? t('administrativeUnits.loadingProvinces')
-      : t('administrativeUnits.selectProvince'));
+    (isProvincesLoading ? t('administrativeUnits.loadingProvinces') : t('administrativeUnits.selectProvince'));
 
   const resolvedWardPlaceholder =
     wardPlaceholder ??

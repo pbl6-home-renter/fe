@@ -24,13 +24,10 @@ export const useContractCreateRoomOptions = (form: UseFormReturn<ContractCreateF
       },
       pageSize: 100,
     },
-    Boolean(selectedBuildingId)
+    Boolean(selectedBuildingId),
   );
 
-  const availableRooms = useMemo(
-    () => roomsQuery.data?.items ?? [],
-    [roomsQuery.data?.items]
-  );
+  const availableRooms = useMemo(() => roomsQuery.data?.items ?? [], [roomsQuery.data?.items]);
 
   useEffect(() => {
     if (selectedRoomId) {
@@ -51,7 +48,7 @@ export const useContractCreateRoomOptions = (form: UseFormReturn<ContractCreateF
         value: b.id,
         label: b.name,
       })),
-    [buildingsQuery.data?.items]
+    [buildingsQuery.data?.items],
   );
 
   const roomOptions: SelectOption[] = useMemo(
@@ -60,7 +57,7 @@ export const useContractCreateRoomOptions = (form: UseFormReturn<ContractCreateF
         value: r.id,
         label: `${r.name} (${formatVnd(r.rentPrice)} ${t('detail.perMonth')})`,
       })),
-    [availableRooms, t]
+    [availableRooms, t],
   );
 
   return {

@@ -1,10 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { administrativeUnitApi } from '../api/administrative-unit.api';
 import { ADMINISTRATIVE_UNIT_QUERY_KEYS } from '../constants/administrative-unit.constants';
-import type {
-  AdministrativeProvinceDto,
-  AdministrativeWardDto,
-} from '../types/administrative-unit.types';
+import type { AdministrativeProvinceDto, AdministrativeWardDto } from '../types/administrative-unit.types';
 
 export const useProvincesQuery = () => {
   return useQuery<AdministrativeProvinceDto[]>({

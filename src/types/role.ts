@@ -11,4 +11,3 @@ export const ROLES = Object.values(Role) as readonly Role[];
 export const isValidRole = (value: string | Role): value is Role => {
   return ROLES.includes(value as Role);
 };
-

@@ -39,11 +39,7 @@ export const useContractListColumns = () => {
         size: 140,
         minSize: 110,
         meta: { label: t('columns.room') },
-        cell: ({ row }) => (
-          <span className="font-medium text-rentify-text-primary">
-            {row.original.roomName}
-          </span>
-        ),
+        cell: ({ row }) => <span className="font-medium text-rentify-text-primary">{row.original.roomName}</span>,
       },
       {
         accessorKey: 'tenantName',
@@ -53,12 +49,8 @@ export const useContractListColumns = () => {
         meta: { label: t('columns.tenant') },
         cell: ({ row }) => (
           <div className="flex flex-col">
-            <span className="font-medium text-rentify-text-primary">
-              {row.original.tenantName || '—'}
-            </span>
-            <span className="text-xs text-rentify-text-secondary">
-              {row.original.tenantPhone || ''}
-            </span>
+            <span className="font-medium text-rentify-text-primary">{row.original.tenantName || '—'}</span>
+            <span className="text-xs text-rentify-text-secondary">{row.original.tenantPhone || ''}</span>
           </div>
         ),
       },
@@ -114,6 +106,6 @@ export const useContractListColumns = () => {
         ),
       },
     ],
-    [navigate, t]
+    [navigate, t],
   );
 };

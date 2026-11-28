@@ -13,9 +13,7 @@ export const ContractListMobileRow = ({ row }: { row: Row<ContractListItemDto> }
             <FileText className="h-4 w-4" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-rentify-text-primary">
-              {row.original.contractCode}
-            </p>
+            <p className="truncate text-sm font-semibold text-rentify-text-primary">{row.original.contractCode}</p>
             <p className="text-xs text-rentify-text-secondary">
               {row.original.roomName} • {row.original.tenantName || '—'}
             </p>

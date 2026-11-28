@@ -51,4 +51,3 @@ export interface DataTableEmptyState {
   actionText?: string;
   onAction?: () => void;
 }
-

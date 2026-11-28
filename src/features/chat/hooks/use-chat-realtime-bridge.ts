@@ -133,7 +133,9 @@ export const useChatRealtimeBridge = () => {
             ? t('videoSent')
             : payload.type === 'file'
               ? t('fileSent')
-              : payload.type === 'bot' ? formatBotReminderPreview(payload.contentPreview, t) : payload.contentPreview;
+              : payload.type === 'bot'
+                ? formatBotReminderPreview(payload.contentPreview, t)
+                : payload.contentPreview;
       notify.custom(
         () =>
           createElement(

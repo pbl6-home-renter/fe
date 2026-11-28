@@ -78,21 +78,21 @@ Luôn nêu tên đối tượng, hậu quả, và nút ghi đúng hành động 
 
 Mẫu: `features/dashboard/`.
 
-- Trả lời 3 câu hỏi của chủ nhà theo thứ tự: *Hôm nay có gì cần làm?* (việc chờ: hóa đơn chưa thu, sự cố mới, hợp đồng sắp hết hạn) → *Tình hình thế nào?* (KPI: phòng trống/đang thuê, doanh thu tháng) → *Đi đâu tiếp?* (lối tắt).
+- Trả lời 3 câu hỏi của chủ nhà theo thứ tự: _Hôm nay có gì cần làm?_ (việc chờ: hóa đơn chưa thu, sự cố mới, hợp đồng sắp hết hạn) → _Tình hình thế nào?_ (KPI: phòng trống/đang thuê, doanh thu tháng) → _Đi đâu tiếp?_ (lối tắt).
 - KPI card: số lớn + nhãn + so sánh/ngữ cảnh ngắn; click được thì dẫn đến danh sách đã lọc sẵn.
 - Tài khoản mới chưa có dữ liệu: thay dashboard bằng hướng dẫn bắt đầu theo bước (Thêm tòa nhà → Thêm phòng → Tạo hợp đồng), không hiện biểu đồ trống.
 - Chỉ hiện số liệu API trả về. Chưa có API thì không vẽ biểu đồ minh hoạ.
 
 ## 6. Trạng thái tải / rỗng / lỗi
 
-| Trạng thái | Hiển thị | Component |
-|---|---|---|
-| Tải lần đầu | Skeleton giống hình dạng nội dung thật (hàng bảng, card) | `Skeleton`, DataTable `isLoading` |
-| Tải lại nền (đổi trang, lọc) | Giữ dữ liệu cũ + thanh tiến trình mảnh | `keepPreviousData`, DataTable `isFetching` |
-| Rỗng lần đầu | Icon + "Chưa có tòa nhà nào" + 1 câu lợi ích + nút tạo | `EmptyState` |
-| Rỗng do lọc | "Không tìm thấy…" + nút xoá bộ lọc | `EmptyState` |
-| Lỗi tải | Câu dễ hiểu + nút Thử lại | `ErrorState` |
-| Đang gửi | Nút `isLoading`, khoá form | `Button isLoading` |
-| Không có quyền / không tồn tại | Trang 403/404 có nút quay lại | `app/pages` |
+| Trạng thái                     | Hiển thị                                                 | Component                                  |
+| ------------------------------ | -------------------------------------------------------- | ------------------------------------------ |
+| Tải lần đầu                    | Skeleton giống hình dạng nội dung thật (hàng bảng, card) | `Skeleton`, DataTable `isLoading`          |
+| Tải lại nền (đổi trang, lọc)   | Giữ dữ liệu cũ + thanh tiến trình mảnh                   | `keepPreviousData`, DataTable `isFetching` |
+| Rỗng lần đầu                   | Icon + "Chưa có tòa nhà nào" + 1 câu lợi ích + nút tạo   | `EmptyState`                               |
+| Rỗng do lọc                    | "Không tìm thấy…" + nút xoá bộ lọc                       | `EmptyState`                               |
+| Lỗi tải                        | Câu dễ hiểu + nút Thử lại                                | `ErrorState`                               |
+| Đang gửi                       | Nút `isLoading`, khoá form                               | `Button isLoading`                         |
+| Không có quyền / không tồn tại | Trang 403/404 có nút quay lại                            | `app/pages`                                |
 
 Spinner toàn màn hình (`LoadingOverlay`) chỉ dùng khi kiểm tra phiên đăng nhập hoặc thao tác chặn toàn trang.

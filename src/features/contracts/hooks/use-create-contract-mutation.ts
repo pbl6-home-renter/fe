@@ -6,7 +6,7 @@ import { ROOM_QUERY_KEYS } from '@/features/rooms/constants/room.constants';
 import type { ContractCreateRequestDto, ContractDetailDto } from '../types/contract.dto';
 
 export const useCreateContractMutation = (
-  options?: MutationHookOptions<ContractDetailDto, ContractCreateRequestDto>
+  options?: MutationHookOptions<ContractDetailDto, ContractCreateRequestDto>,
 ) => {
   const queryClient = useQueryClient();
 

@@ -6,5 +6,9 @@ import { ProtectedRoute } from './protected-route';
 
 export const RoomListRoute = () => {
   const { role } = useAuth();
-  return <ProtectedRoute allowedRoles={[Role.LANDLORD, Role.TENANT]}>{role === Role.LANDLORD ? <RoomListPage /> : <TenantRoomsPage />}</ProtectedRoute>;
+  return (
+    <ProtectedRoute allowedRoles={[Role.LANDLORD, Role.TENANT]}>
+      {role === Role.LANDLORD ? <RoomListPage /> : <TenantRoomsPage />}
+    </ProtectedRoute>
+  );
 };

@@ -9,11 +9,7 @@ export interface BuildingStatusBadgeProps {
   className?: string;
 }
 
-export const BuildingStatusBadge = ({
-  status,
-  variant = 'dot',
-  className,
-}: BuildingStatusBadgeProps) => {
+export const BuildingStatusBadge = ({ status, variant = 'dot', className }: BuildingStatusBadgeProps) => {
   const { t } = useTranslation('buildings');
   const config = getBuildingStatusConfig(status);
   const label = t(config.labelKey);
@@ -24,7 +20,7 @@ export const BuildingStatusBadge = ({
         className={cn(
           'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border',
           config.pillClass,
-          className
+          className,
         )}
       >
         <span className={cn('w-1.5 h-1.5 rounded-full', config.dotClass)} />

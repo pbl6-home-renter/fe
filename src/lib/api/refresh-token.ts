@@ -77,7 +77,13 @@ export const refreshSession = (baseURL: string): Promise<TokenPair> => {
 export const attachRefreshTokenInterceptor = (client: AxiosInstance, baseURL: string) => {
   client.interceptors.response.use(undefined, async (error: AxiosError<ApiErrorResponse>) => {
     const request = error.config as RetriableRequestConfig | undefined;
-    if (!request || error.response?.status !== 401 || isAuthEndpoint(request.url) || request._retry || isInvalidCurrentPasswordError(error)) {
+    if (
+      !request ||
+      error.response?.status !== 401 ||
+      isAuthEndpoint(request.url) ||
+      request._retry ||
+      isInvalidCurrentPasswordError(error)
+    ) {
       return Promise.reject(error);
     }
 

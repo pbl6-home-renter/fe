@@ -12,13 +12,7 @@ interface DeleteRoomDialogProps {
   onSuccess?: () => void;
 }
 
-export const DeleteRoomDialog = ({
-  open,
-  onClose,
-  roomId,
-  roomName,
-  onSuccess,
-}: DeleteRoomDialogProps) => {
+export const DeleteRoomDialog = ({ open, onClose, roomId, roomName, onSuccess }: DeleteRoomDialogProps) => {
   const { t } = useTranslation('rooms');
   const deleteMutation = useDeleteRoomMutation();
 
@@ -39,12 +33,7 @@ export const DeleteRoomDialog = ({
       maxWidth="sm"
       footer={
         <div className="flex items-center justify-end gap-3 w-full">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={deleteMutation.isPending}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={deleteMutation.isPending}>
             {t('cancel')}
           </Button>
 
@@ -68,9 +57,7 @@ export const DeleteRoomDialog = ({
           <p className="text-sm font-medium text-rentify-text-primary">
             {t('delete.confirmation', { name: roomName })}
           </p>
-          <p className="text-xs text-rentify-text-secondary leading-relaxed">
-            {t('delete.warning')}
-          </p>
+          <p className="text-xs text-rentify-text-secondary leading-relaxed">{t('delete.warning')}</p>
         </div>
       </div>
     </Dialog>

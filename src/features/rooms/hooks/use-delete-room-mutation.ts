@@ -4,9 +4,7 @@ import { roomApi } from '../api/room.api';
 import { ROOM_QUERY_KEYS } from '../constants/room.constants';
 import { BUILDING_QUERY_KEYS } from '@/features/buildings/constants/building.constants';
 
-export const useDeleteRoomMutation = (
-  options?: MutationHookOptions<void, string>
-) => {
+export const useDeleteRoomMutation = (options?: MutationHookOptions<void, string>) => {
   const queryClient = useQueryClient();
 
   return useMutation({

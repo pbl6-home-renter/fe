@@ -11,9 +11,7 @@ export type MediaUploadVariables = Omit<UploadMediaParams, 'signal'>;
  * Several uploads may run at once; `progress` tracks the latest one and
  * `cancel()` aborts all of them.
  */
-export const useMediaUpload = (
-  options?: MutationHookOptions<MediaCompleteUploadResponseDto, MediaUploadVariables>
-) => {
+export const useMediaUpload = (options?: MutationHookOptions<MediaCompleteUploadResponseDto, MediaUploadVariables>) => {
   const [progress, setProgress] = useState(0);
   const controllersRef = useRef(new Set<AbortController>());
 

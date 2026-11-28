@@ -122,7 +122,12 @@ export const ChatComposer = ({
             <p className="font-semibold text-rentify-primary">
               {t('replyingTo', { name: replyTo.senderName ?? t('replyUnavailable') })}
             </p>
-            <p className="truncate text-rentify-text-secondary">{(replyTo.contentPreview && replyTo.type === 'bot' ? formatBotReminderPreview(replyTo.contentPreview, t) : replyTo.contentPreview) || t(replyTo.type === 'video' ? 'videoSent' : replyTo.type === 'file' ? 'fileSent' : 'photoSent')}</p>
+            <p className="truncate text-rentify-text-secondary">
+              {(replyTo.contentPreview && replyTo.type === 'bot'
+                ? formatBotReminderPreview(replyTo.contentPreview, t)
+                : replyTo.contentPreview) ||
+                t(replyTo.type === 'video' ? 'videoSent' : replyTo.type === 'file' ? 'fileSent' : 'photoSent')}
+            </p>
           </div>
           <IconButton type="button" variant="ghost" aria-label={t('cancelReply')} onClick={onCancelReply}>
             <X className="h-4 w-4" aria-hidden="true" />

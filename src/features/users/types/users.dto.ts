@@ -63,7 +63,6 @@ export type UserMeResponseDto = User;
 export interface UserUpdateMeRequestDto {
   name: string;
   phone: string;
-  payoutAccount: PayoutAccount | null;
 }
 
 export interface UserUpdateMeResponseDto extends BaseEntity {

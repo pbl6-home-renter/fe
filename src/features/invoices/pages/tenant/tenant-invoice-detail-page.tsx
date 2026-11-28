@@ -9,6 +9,7 @@ import { ROUTES } from '@/config/routes.config';
 import { formatDateTime, formatMonth, formatVnd } from '@/lib/utils/format';
 import { InvoiceBreakdownCard } from '../../components/invoice-breakdown-card';
 import { InvoiceOtherFeesCard } from '../../components/invoice-other-fees-card';
+import { InvoicePaymentCard } from '../../components/invoice-payment-card';
 import { InvoiceStatusBadge } from '../../components/invoice-status-badge';
 import { useTenantInvoiceDetail } from '../../hooks/use-tenant-invoice-detail';
 
@@ -44,6 +45,7 @@ export const TenantInvoiceDetailPage = () => {
 
   return (
     <div className="space-y-6">
+      <InvoicePaymentCard invoiceId={invoice.id} isLandlord={false} />
       <div className="space-y-2">
         <BackLink to={ROUTES.TENANT.INVOICES}>{t('detail.backToList')}</BackLink>
 

@@ -93,7 +93,13 @@ export const useChatComposer = (targetKey: string, recipientUserId?: string, con
     const entry: PendingMessage = {
       clientMessageId,
       content: cleaned,
-      type: imageFile ? (imageFile.type.startsWith('image/') ? 'image' : imageFile.type.startsWith('video/') ? 'video' : 'file') : 'text',
+      type: imageFile
+        ? imageFile.type.startsWith('image/')
+          ? 'image'
+          : imageFile.type.startsWith('video/')
+            ? 'video'
+            : 'file'
+        : 'text',
       ...(imageFile ? { imageFile } : {}),
       ...(existingMediaId ? { mediaId: existingMediaId } : {}),
       uploadProgress: existingMediaId ? 100 : 0,

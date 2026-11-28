@@ -14,6 +14,7 @@ import { InvoiceGenerateResultDialog } from '../components/invoice-generate-resu
 import { InvoiceIssueDialog } from '../components/invoice-issue-dialog';
 import { InvoiceOtherFeesCard } from '../components/invoice-other-fees-card';
 import { InvoiceOtherFeesDialog } from '../components/invoice-other-fees-dialog';
+import { InvoicePaymentCard } from '../components/invoice-payment-card';
 import { InvoiceStatus } from '../enums/invoice-status.enum';
 import { useInvoiceDetail } from '../hooks/use-invoice-detail';
 
@@ -129,6 +130,8 @@ export const InvoiceDetailPage = () => {
           <InvoiceOtherFeesCard invoice={invoice} onEdit={isLocked ? undefined : otherFeesDialog.open} />
         </div>
       </div>
+
+      {invoice.invoiceStatus === InvoiceStatus.ISSUED && <InvoicePaymentCard invoiceId={invoice.id} isLandlord />}
 
       <InvoiceOtherFeesDialog
         open={otherFeesDialog.isOpen}

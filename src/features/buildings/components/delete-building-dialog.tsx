@@ -13,12 +13,7 @@ interface DeleteBuildingDialogProps {
   buildingName: string;
 }
 
-export const DeleteBuildingDialog = ({
-  open,
-  onClose,
-  buildingId,
-  buildingName,
-}: DeleteBuildingDialogProps) => {
+export const DeleteBuildingDialog = ({ open, onClose, buildingId, buildingName }: DeleteBuildingDialogProps) => {
   const { t } = useTranslation('buildings');
   const navigate = useNavigate();
 
@@ -41,12 +36,7 @@ export const DeleteBuildingDialog = ({
       maxWidth="sm"
       footer={
         <div className="flex items-center justify-end gap-3 w-full">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={deleteMutation.isPending}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={deleteMutation.isPending}>
             {t('cancel')}
           </Button>
 
@@ -70,9 +60,7 @@ export const DeleteBuildingDialog = ({
           <p className="text-sm font-medium text-rentify-text-primary">
             {t('delete.confirmation', { name: buildingName })}
           </p>
-          <p className="text-xs text-rentify-text-secondary">
-            {t('delete.warning')}
-          </p>
+          <p className="text-xs text-rentify-text-secondary">{t('delete.warning')}</p>
         </div>
       </div>
     </Dialog>

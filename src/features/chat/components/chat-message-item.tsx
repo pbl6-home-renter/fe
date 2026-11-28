@@ -90,7 +90,12 @@ const PersistedMessageItem = (props: Extract<ChatMessageItemProps, { kind: 'mess
       sequence: message.sequence,
       senderName: message.senderName,
       type: message.type,
-      contentPreview: message.type === 'bot' ? (text ?? '').slice(0, 120) : message.type === 'image' ? message.content || null : (message.content?.slice(0, 120) ?? null),
+      contentPreview:
+        message.type === 'bot'
+          ? (text ?? '').slice(0, 120)
+          : message.type === 'image'
+            ? message.content || null
+            : (message.content?.slice(0, 120) ?? null),
       isUnavailable: false,
     });
 
@@ -177,7 +182,9 @@ const ReplyQuote = ({ reply, isOwn, onJump }: { reply: ChatReplyReference; isOwn
   const { t } = useTranslation('chat');
   const preview = reply.isUnavailable
     ? t('replyUnavailable')
-    : (reply.contentPreview && reply.type === 'bot' ? formatBotReminderPreview(reply.contentPreview, t) : reply.contentPreview) ||
+    : (reply.contentPreview && reply.type === 'bot'
+        ? formatBotReminderPreview(reply.contentPreview, t)
+        : reply.contentPreview) ||
       t(reply.type === 'video' ? 'videoSent' : reply.type === 'file' ? 'fileSent' : 'photoSent');
   return (
     <button
@@ -210,7 +217,9 @@ const PendingMessageItem = ({ pending, onRetry }: Extract<ChatMessageItemProps, 
               {t('repliedTo', { name: pending.replyTo.senderName ?? t('replyUnavailableShort') })}
             </span>
             <span className="line-clamp-2">
-              {(pending.replyTo.contentPreview && pending.replyTo.type === 'bot' ? formatBotReminderPreview(pending.replyTo.contentPreview, t) : pending.replyTo.contentPreview) ||
+              {(pending.replyTo.contentPreview && pending.replyTo.type === 'bot'
+                ? formatBotReminderPreview(pending.replyTo.contentPreview, t)
+                : pending.replyTo.contentPreview) ||
                 t(
                   pending.replyTo.type === 'video'
                     ? 'videoSent'

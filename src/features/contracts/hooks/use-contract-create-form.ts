@@ -48,9 +48,7 @@ export const useContractCreateForm = ({
       startDate: values.startDate,
       endDate: values.endDate,
       vehicleCount:
-        values.vehicleCount !== undefined && values.vehicleCount !== null
-          ? Number(values.vehicleCount)
-          : null,
+        values.vehicleCount !== undefined && values.vehicleCount !== null ? Number(values.vehicleCount) : null,
     };
 
     createMutation.mutate(payload, {

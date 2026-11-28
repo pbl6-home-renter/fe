@@ -47,9 +47,9 @@
 - **Xác thực đầy đủ** — đăng nhập, đăng ký, quên mật khẩu, đặt lại mật khẩu (`/login`, `/register`, `/forgot-password`, `/reset-password`); access token tự gắn `Authorization: Bearer`, 401 được **refresh token một lần** rồi gọi lại request.
 - **Định tuyến theo vai trò** — `ProtectedRoute` kiểm tra đăng nhập, trạng thái khóa (`LOCKED` → `/403`) và role; `/` tự chuyển về trang chủ của role (`/dashboard` cho landlord/tenant, `/admin` cho admin); trang `403` và `404`.
 - **Khung ứng dụng (app shell)** — sidebar + header + menu người dùng; menu điều hướng khai báo theo role trong `src/config/navigation.config.ts`, route theo role trong `src/app/routes/roles/`:
-  - *Landlord:* tổng quan, phòng, người thuê, hợp đồng, hóa đơn, sự cố, chat, cài đặt; thêm các route `/buildings`, `/contracts/new`, `/contracts/templates`, `/meter-readings`.
-  - *Tenant:* tổng quan, phòng của tôi, hợp đồng, hóa đơn, sự cố, tìm bạn ở ghép (`/roommates`), chat, cài đặt.
-  - *Admin:* thống kê hệ thống, duyệt, người dùng, nhật ký kiểm toán, cài đặt.
+  - _Landlord:_ tổng quan, phòng, người thuê, hợp đồng, hóa đơn, sự cố, chat, cài đặt; thêm các route `/buildings`, `/contracts/new`, `/contracts/templates`, `/meter-readings`.
+  - _Tenant:_ tổng quan, phòng của tôi, hợp đồng, hóa đơn, sự cố, tìm bạn ở ghép (`/roommates`), chat, cài đặt.
+  - _Admin:_ thống kê hệ thống, duyệt, người dùng, nhật ký kiểm toán, cài đặt.
 - **Upload media qua presigned URL** — module `src/features/media` lo trọn luồng presign → `PUT` thẳng lên Cloudflare R2 → complete, có progress, hủy upload, validate MIME/kích thước (tối đa 10 MB) và hiển thị file private.
 - **Toast tập trung** — thông báo thành công/lỗi API được dịch từ `code` của backend ngay trong interceptor axios, không rải rác trong component.
 - **Đa ngôn ngữ** — tiếng Việt (mặc định) và tiếng Anh, chuyển ngôn ngữ ngay trên header; có công cụ kiểm tra key thiếu và đồng bộ locale.
@@ -57,20 +57,20 @@
 
 ## Tech stack
 
-| Hạng mục | Công nghệ |
-|---|---|
-| Framework | React 19.2, React Router 7.18 (`createBrowserRouter`) |
-| Build tool | Vite 8.3 (`@vitejs/plugin-react`), alias `@/` → `src/` |
-| Ngôn ngữ | TypeScript ~6.0 |
-| Server state | TanStack Query 5 |
-| Client state | Zustand 5 (`persist` → `localStorage`, key `rentify_auth_storage`) |
-| Form & validate | react-hook-form 7 + Zod 4 (`@hookform/resolvers`) |
-| HTTP | axios 1.20 |
-| Styling | Tailwind CSS 4.3 (`@tailwindcss/vite`), `clsx` + `tailwind-merge`, `lucide-react` |
-| Thông báo | sonner |
-| i18n | i18next 26 + react-i18next 17, `i18n-unused` |
-| Chất lượng code | ESLint 10 + typescript-eslint, Husky + lint-staged |
-| Đóng gói | Docker multi-stage (Node 24 Alpine → nginx Alpine) |
+| Hạng mục        | Công nghệ                                                                         |
+| --------------- | --------------------------------------------------------------------------------- |
+| Framework       | React 19.2, React Router 7.18 (`createBrowserRouter`)                             |
+| Build tool      | Vite 8.3 (`@vitejs/plugin-react`), alias `@/` → `src/`                            |
+| Ngôn ngữ        | TypeScript ~6.0                                                                   |
+| Server state    | TanStack Query 5                                                                  |
+| Client state    | Zustand 5 (`persist` → `localStorage`, key `rentify_auth_storage`)                |
+| Form & validate | react-hook-form 7 + Zod 4 (`@hookform/resolvers`)                                 |
+| HTTP            | axios 1.20                                                                        |
+| Styling         | Tailwind CSS 4.3 (`@tailwindcss/vite`), `clsx` + `tailwind-merge`, `lucide-react` |
+| Thông báo       | sonner                                                                            |
+| i18n            | i18next 26 + react-i18next 17, `i18n-unused`                                      |
+| Chất lượng code | ESLint 10 + typescript-eslint, Husky + lint-staged                                |
+| Đóng gói        | Docker multi-stage (Node 24 Alpine → nginx Alpine)                                |
 
 ## Bắt đầu nhanh
 
@@ -108,22 +108,22 @@ npm run dev          # http://localhost:5173
 
 Biến `VITE_*` được Vite nhúng vào bundle **lúc build**, không đọc lúc chạy.
 
-| Tên | Bắt buộc | Mặc định | Mô tả |
-|---|---|---|---|
-| `VITE_API_BASE_URL` | Không | `/api/v1` | Base URL của API Gateway mà axios gọi tới (cả `/auth/refresh`). Trong Docker image được truyền qua build arg cùng tên. |
+| Tên                 | Bắt buộc | Mặc định  | Mô tả                                                                                                                  |
+| ------------------- | -------- | --------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_BASE_URL` | Không    | `/api/v1` | Base URL của API Gateway mà axios gọi tới (cả `/auth/refresh`). Trong Docker image được truyền qua build arg cùng tên. |
 
 ## Scripts
 
-| Lệnh | Mô tả |
-|---|---|
-| `npm run dev` | Chạy Vite dev server có HMR. |
-| `npm run build` | Type-check (`tsc -b`) rồi build production vào `dist/`. |
-| `npm run preview` | Phục vụ thử bản build trong `dist/`. |
-| `npm run lint` | Chạy ESLint toàn repo. |
-| `npm run i18n:check` | Liệt kê translation key được dùng trong code nhưng thiếu trong locale. |
-| `npm run i18n:unused` | Liệt kê key có trong locale nhưng không còn được dùng. |
-| `npm run i18n:clean` | Xóa các key không dùng khỏi file locale. |
-| `npm run i18n:sync` | Đồng bộ cấu trúc key từ `vi/` sang `en/` (chỉ thêm key còn thiếu, không ghi đè bản dịch có sẵn). |
+| Lệnh                  | Mô tả                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| `npm run dev`         | Chạy Vite dev server có HMR.                                                                     |
+| `npm run build`       | Type-check (`tsc -b`) rồi build production vào `dist/`.                                          |
+| `npm run preview`     | Phục vụ thử bản build trong `dist/`.                                                             |
+| `npm run lint`        | Chạy ESLint toàn repo.                                                                           |
+| `npm run i18n:check`  | Liệt kê translation key được dùng trong code nhưng thiếu trong locale.                           |
+| `npm run i18n:unused` | Liệt kê key có trong locale nhưng không còn được dùng.                                           |
+| `npm run i18n:clean`  | Xóa các key không dùng khỏi file locale.                                                         |
+| `npm run i18n:sync`   | Đồng bộ cấu trúc key từ `vi/` sang `en/` (chỉ thêm key còn thiếu, không ghi đè bản dịch có sẵn). |
 
 > [!NOTE]
 > Repo không có test script — theo quyết định của nhóm, frontend được kiểm tra bằng `build` và `lint`. Husky `pre-commit` chạy `lint-staged` (`eslint --fix` cho `src/**/*.{ts,tsx}`) rồi `npm run build`.
@@ -220,12 +220,12 @@ Xem đầy đủ quy chuẩn tại [`docs/i18n-guidelines.md`](docs/i18n-guideli
 
 ## API / Tài liệu
 
-| Tài liệu | Nội dung |
-|---|---|
-| [`docs/architecture.md`](docs/architecture.md) | Tổ chức `src/`, envelope & phân trang, toast, query key, form, component, checklist feature mới |
-| [`docs/i18n-guidelines.md`](docs/i18n-guidelines.md) | Namespace, quy tắc đặt key, interpolation, pluralization |
-| [`docs/media-upload-guide.md`](docs/media-upload-guide.md) | Luồng upload 3 bước, bảng `purpose`/`ownerType`, hook `useMediaUpload`, `useMediaObjectUrl` |
-| [`be`](https://github.com/pbl6-home-renter/be) (`api-docs/`) | Hợp đồng OpenAPI 3.0 chuẩn — DTO trong `features/*/types/*.dto.ts` được chép từ đây |
+| Tài liệu                                                     | Nội dung                                                                                        |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| [`docs/architecture.md`](docs/architecture.md)               | Tổ chức `src/`, envelope & phân trang, toast, query key, form, component, checklist feature mới |
+| [`docs/i18n-guidelines.md`](docs/i18n-guidelines.md)         | Namespace, quy tắc đặt key, interpolation, pluralization                                        |
+| [`docs/media-upload-guide.md`](docs/media-upload-guide.md)   | Luồng upload 3 bước, bảng `purpose`/`ownerType`, hook `useMediaUpload`, `useMediaObjectUrl`     |
+| [`be`](https://github.com/pbl6-home-renter/be) (`api-docs/`) | Hợp đồng OpenAPI 3.0 chuẩn — DTO trong `features/*/types/*.dto.ts` được chép từ đây             |
 
 ## Triển khai
 
@@ -266,16 +266,16 @@ docker run --rm -p 5173:5173 rentify-web
 
 ## Hệ sinh thái Rentify
 
-| Repo | Vai trò |
-|---|---|
-| [`api-gateway`](https://github.com/pbl6-home-renter/api-gateway) | Reverse proxy: định tuyến theo prefix, xác thực JWT/JWKS, rate limit |
-| [`Identity-Service`](https://github.com/pbl6-home-renter/Identity-Service) | Xác thực, người dùng, hồ sơ chủ trọ; phát hành JWT RS256 |
-| [`Tenancy-Service`](https://github.com/pbl6-home-renter/Tenancy-Service) | Tòa nhà, phòng, đơn vị hành chính |
-| [`boilerplate`](https://github.com/pbl6-home-renter/boilerplate) | Template NestJS mà mọi backend service được fork từ |
-| [`be`](https://github.com/pbl6-home-renter/be) | Hợp đồng OpenAPI 3.0 chuẩn (canonical) |
-| **[`fe`](https://github.com/pbl6-home-renter/fe)** | Web cho chủ trọ (React + Vite) |
-| [`mobile`](https://github.com/pbl6-home-renter/mobile) | Ứng dụng Android cho người thuê & chủ trọ |
-| [`infra`](https://github.com/pbl6-home-renter/infra) | Docker Compose + Caddy cho hai host EC2 |
+| Repo                                                                       | Vai trò                                                              |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [`api-gateway`](https://github.com/pbl6-home-renter/api-gateway)           | Reverse proxy: định tuyến theo prefix, xác thực JWT/JWKS, rate limit |
+| [`Identity-Service`](https://github.com/pbl6-home-renter/Identity-Service) | Xác thực, người dùng, hồ sơ chủ trọ; phát hành JWT RS256             |
+| [`Tenancy-Service`](https://github.com/pbl6-home-renter/Tenancy-Service)   | Tòa nhà, phòng, đơn vị hành chính                                    |
+| [`boilerplate`](https://github.com/pbl6-home-renter/boilerplate)           | Template NestJS mà mọi backend service được fork từ                  |
+| [`be`](https://github.com/pbl6-home-renter/be)                             | Hợp đồng OpenAPI 3.0 chuẩn (canonical)                               |
+| **[`fe`](https://github.com/pbl6-home-renter/fe)**                         | Web cho chủ trọ (React + Vite)                                       |
+| [`mobile`](https://github.com/pbl6-home-renter/mobile)                     | Ứng dụng Android cho người thuê & chủ trọ                            |
+| [`infra`](https://github.com/pbl6-home-renter/infra)                       | Docker Compose + Caddy cho hai host EC2                              |
 
 ## Giấy phép
 

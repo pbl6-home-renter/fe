@@ -25,9 +25,7 @@ export const CreateWizardIndicator = ({ step }: CreateWizardIndicatorProps) => {
             <span className="text-[10px] font-bold text-rentify-primary uppercase tracking-wider">
               {t('wizard.step1Badge')}
             </span>
-            <span className="font-semibold text-xs text-rentify-text-primary truncate">
-              {t('wizard.step1Title')}
-            </span>
+            <span className="font-semibold text-xs text-rentify-text-primary truncate">{t('wizard.step1Title')}</span>
           </div>
         </div>
 
@@ -45,9 +43,7 @@ export const CreateWizardIndicator = ({ step }: CreateWizardIndicatorProps) => {
             <span className="text-[10px] font-bold text-rentify-text-secondary uppercase tracking-wider">
               {t('wizard.step2Badge')}
             </span>
-            <span className="font-semibold text-xs text-rentify-text-primary truncate">
-              {t('wizard.step2Title')}
-            </span>
+            <span className="font-semibold text-xs text-rentify-text-primary truncate">{t('wizard.step2Title')}</span>
           </div>
         </div>
       </div>

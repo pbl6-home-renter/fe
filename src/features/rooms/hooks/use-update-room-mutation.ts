@@ -9,9 +9,7 @@ interface UpdateRoomVariables {
   payload: RoomUpdateRequestDto;
 }
 
-export const useUpdateRoomMutation = (
-  options?: MutationHookOptions<RoomDetailDto, UpdateRoomVariables>
-) => {
+export const useUpdateRoomMutation = (options?: MutationHookOptions<RoomDetailDto, UpdateRoomVariables>) => {
   const queryClient = useQueryClient();
 
   return useMutation({

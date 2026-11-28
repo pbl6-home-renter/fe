@@ -5,7 +5,7 @@ import { BUILDING_QUERY_KEYS } from '../constants/building.constants';
 import type { BuildingCreateRequestDto, BuildingCreateResponseDto } from '../types/building.dto';
 
 export const useCreateBuildingMutation = (
-  options?: MutationHookOptions<BuildingCreateResponseDto, BuildingCreateRequestDto>
+  options?: MutationHookOptions<BuildingCreateResponseDto, BuildingCreateRequestDto>,
 ) => {
   const queryClient = useQueryClient();
 

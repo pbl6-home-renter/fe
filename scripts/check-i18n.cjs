@@ -95,7 +95,9 @@ for (const file of sourceFiles) {
 }
 
 if (!hasError) {
-  success(`All ${sourceFiles.length} namespaces have 100% parity between [${SOURCE_LANG}] and [${TARGET_LANGS.join(', ')}].`);
+  success(
+    `All ${sourceFiles.length} namespaces have 100% parity between [${SOURCE_LANG}] and [${TARGET_LANGS.join(', ')}].`,
+  );
 }
 
 // 3. Scan code for defaultValue violations in t(...)
@@ -109,10 +111,7 @@ function walkDir(dir) {
       if (entry.name !== 'node_modules' && entry.name !== 'dist' && entry.name !== '.git') {
         files = files.concat(walkDir(full));
       }
-    } else if (
-      (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) &&
-      !entry.name.endsWith('.d.ts')
-    ) {
+    } else if ((entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) && !entry.name.endsWith('.d.ts')) {
       files.push(full);
     }
   }
@@ -135,8 +134,8 @@ for (const filePath of srcFiles) {
     const relPath = path.relative(ROOT_DIR, filePath);
     error(
       `Forbidden 'defaultValue' detected in translation call at ${relPath}:${lineNumber}\n` +
-      `   Expression: t(${match[1].trim()}, { ... defaultValue: ... })\n` +
-      `   Fix: Remove defaultValue and define keys in locale JSON files directly.`
+        `   Expression: t(${match[1].trim()}, { ... defaultValue: ... })\n` +
+        `   Fix: Remove defaultValue and define keys in locale JSON files directly.`,
     );
     defaultValueViolations++;
   }

@@ -5,9 +5,7 @@ import { ROOM_QUERY_KEYS } from '../constants/room.constants';
 import { BUILDING_QUERY_KEYS } from '@/features/buildings/constants/building.constants';
 import type { RoomCreateRequestDto, RoomDetailDto } from '../types/room.dto';
 
-export const useCreateRoomMutation = (
-  options?: MutationHookOptions<RoomDetailDto, RoomCreateRequestDto>
-) => {
+export const useCreateRoomMutation = (options?: MutationHookOptions<RoomDetailDto, RoomCreateRequestDto>) => {
   const queryClient = useQueryClient();
 
   return useMutation({

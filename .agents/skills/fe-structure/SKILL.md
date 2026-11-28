@@ -3,7 +3,7 @@ name: fe-structure
 description: Where files and folders go in the Rentify landlord web (fe/) — feature folders, the pages → forms → hooks → api layers, naming of files, routes per role, navigation config, i18n namespaces, and when to promote code to shared folders. Use before creating, moving or renaming any file in fe/src, when adding a new feature/page/route, or when unsure where a type, constant, hook or component belongs.
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: '1.0.0'
   category: conventions
   author: Rentify FE
 ---
@@ -78,37 +78,37 @@ pages/ → components/ → forms/ → hooks/ → api/
 
 ## 3. Đặt tên file
 
-| Loại | Mẫu | Ví dụ |
-|---|---|---|
-| Component / page | `kebab-case.tsx`, export `PascalCase` | `building-detail-page.tsx` → `BuildingDetailPage` |
-| Hook | `use-<noun>-<verb/role>.ts` | `use-my-buildings-query.ts`, `use-delete-building-mutation.ts`, `use-building-list.ts` |
-| API | `<feature>.api.ts`, export object `<feature>Api` | `building.api.ts` → `buildingApi` |
-| Schema form | `<noun>.schema.ts` (đặt trong `forms/`) | `building.schema.ts` |
-| Hook form | `use-<noun>-form.ts` (đặt trong `hooks/`) | `use-building-edit-form.ts` |
-| DTO | `<feature>.dto.ts` | `building.dto.ts` |
-| Hằng | `<feature>.constants.ts`, hằng `UPPER_SNAKE` | `BUILDING_QUERY_KEYS` |
-| Enum | `<noun>.enum.ts` | `building-status.enum.ts` |
-| Route theo role | `app/routes/roles/<role>.routes.tsx` | `landlord.routes.tsx` |
+| Loại             | Mẫu                                              | Ví dụ                                                                                  |
+| ---------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Component / page | `kebab-case.tsx`, export `PascalCase`            | `building-detail-page.tsx` → `BuildingDetailPage`                                      |
+| Hook             | `use-<noun>-<verb/role>.ts`                      | `use-my-buildings-query.ts`, `use-delete-building-mutation.ts`, `use-building-list.ts` |
+| API              | `<feature>.api.ts`, export object `<feature>Api` | `building.api.ts` → `buildingApi`                                                      |
+| Schema form      | `<noun>.schema.ts` (đặt trong `forms/`)          | `building.schema.ts`                                                                   |
+| Hook form        | `use-<noun>-form.ts` (đặt trong `hooks/`)        | `use-building-edit-form.ts`                                                            |
+| DTO              | `<feature>.dto.ts`                               | `building.dto.ts`                                                                      |
+| Hằng             | `<feature>.constants.ts`, hằng `UPPER_SNAKE`     | `BUILDING_QUERY_KEYS`                                                                  |
+| Enum             | `<noun>.enum.ts`                                 | `building-status.enum.ts`                                                              |
+| Route theo role  | `app/routes/roles/<role>.routes.tsx`             | `landlord.routes.tsx`                                                                  |
 
 Tên file luôn kebab-case, tiếng Anh. Không đặt `index.ts` (barrel), không đặt tên chung chung như `utils.ts`, `helpers.ts`, `common.tsx` trong feature — đặt theo việc nó làm (`format-building-address.ts`).
 
 ## 4. Cái này đặt ở đâu?
 
-| Bạn có… | Đặt ở |
-|---|---|
-| DTO/type chỉ 1 feature dùng | `features/<f>/types/<f>.dto.ts` |
-| Type mà feature thứ 2 bắt đầu cần | Chuyển lên `src/types/`. Không import chéo `features/A/types` từ feature B |
-| Kiểu dữ liệu form | `z.infer` ngay trong `forms/<noun>.schema.ts` |
-| Component 1 feature dùng | `features/<f>/components/` |
-| Component ≥ 2 feature dùng, không biết nghiệp vụ | `components/ui/` (primitive) hoặc `components/feedback/` (trạng thái) |
-| Component ≥ 2 feature dùng, có nghiệp vụ (vd chọn tỉnh/phường) | Feature riêng sở hữu nó (`features/administrative-units/components/`), feature khác import qua `@/features/...` |
-| Hook generic (không biết API nào) | `src/hooks/` |
-| Hook gọi API / chứa nghiệp vụ | `features/<f>/hooks/` |
-| Hàm format tiền, ngày | Đã có trong `lib/utils/format.ts` (`formatVnd`, `formatDate`, `formatDateTime`, `formatMonth`). Thêm vào đó nếu là format chung |
-| Text hiển thị | `i18n/locales/{vi,en}/<namespace>.json` — không bao giờ trong code |
-| Mục menu sidebar | `config/navigation.config.ts` (dùng `titleKey`, không text) |
-| Route mới | File role tương ứng trong `app/routes/roles/`, bọc `ProtectedRoute allowedRoles` |
-| State toàn cục | Gần như không bao giờ. Server state → TanStack Query; state màn hình → hook / URL; chỉ auth ở Zustand |
+| Bạn có…                                                        | Đặt ở                                                                                                                           |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| DTO/type chỉ 1 feature dùng                                    | `features/<f>/types/<f>.dto.ts`                                                                                                 |
+| Type mà feature thứ 2 bắt đầu cần                              | Chuyển lên `src/types/`. Không import chéo `features/A/types` từ feature B                                                      |
+| Kiểu dữ liệu form                                              | `z.infer` ngay trong `forms/<noun>.schema.ts`                                                                                   |
+| Component 1 feature dùng                                       | `features/<f>/components/`                                                                                                      |
+| Component ≥ 2 feature dùng, không biết nghiệp vụ               | `components/ui/` (primitive) hoặc `components/feedback/` (trạng thái)                                                           |
+| Component ≥ 2 feature dùng, có nghiệp vụ (vd chọn tỉnh/phường) | Feature riêng sở hữu nó (`features/administrative-units/components/`), feature khác import qua `@/features/...`                 |
+| Hook generic (không biết API nào)                              | `src/hooks/`                                                                                                                    |
+| Hook gọi API / chứa nghiệp vụ                                  | `features/<f>/hooks/`                                                                                                           |
+| Hàm format tiền, ngày                                          | Đã có trong `lib/utils/format.ts` (`formatVnd`, `formatDate`, `formatDateTime`, `formatMonth`). Thêm vào đó nếu là format chung |
+| Text hiển thị                                                  | `i18n/locales/{vi,en}/<namespace>.json` — không bao giờ trong code                                                              |
+| Mục menu sidebar                                               | `config/navigation.config.ts` (dùng `titleKey`, không text)                                                                     |
+| Route mới                                                      | File role tương ứng trong `app/routes/roles/`, bọc `ProtectedRoute allowedRoles`                                                |
+| State toàn cục                                                 | Gần như không bao giờ. Server state → TanStack Query; state màn hình → hook / URL; chỉ auth ở Zustand                           |
 
 ## 5. Route, menu, namespace
 

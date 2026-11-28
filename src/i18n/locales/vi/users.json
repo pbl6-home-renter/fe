@@ -1,4 +1,11 @@
 {
+  "paymentAccount": {
+    "title": "Tài khoản nhận tiền SePay",
+    "description": "Nhập tài khoản thử đã tạo trong SePay Test Mode. Rentify xác minh trước khi bật QR.",
+    "verified": "Đã xác minh {{bank}} · {{name}}",
+    "verifySave": "Xác minh và lưu",
+    "saved": "Đã lưu tài khoản nhận tiền"
+  },
   "list": {
     "title": "Quản lý người dùng",
     "subtitle": "Tra cứu, cập nhật thông tin và kiểm soát trạng thái tài khoản người dùng",

@@ -6,15 +6,7 @@ import { useMyBuildingsQuery } from '@/features/buildings/hooks/use-my-buildings
 import { ContractStatus } from '../enums/contract-status.enum';
 import type { ContractFilter, ContractListItemDto } from '../types/contract.dto';
 
-const COLUMN_IDS = [
-  'contractCode',
-  'roomName',
-  'tenantName',
-  'rentPrice',
-  'period',
-  'status',
-  'actions',
-];
+const COLUMN_IDS = ['contractCode', 'roomName', 'tenantName', 'rentPrice', 'period', 'status', 'actions'];
 const ALLOWED_SORTS = ['createdAt', 'startDate', 'rentPrice', 'status'];
 const DEFAULT_SORT = { id: 'createdAt', desc: true };
 const DEFAULT_FILTERS = { status: 'all', buildingId: 'all' };
@@ -38,9 +30,7 @@ export const useContractList = () => {
     requiredColumnIds: REQUIRED_COLUMN_IDS,
   });
 
-  const selectedStatus = STATUS_VALUES.includes(tableState.filters.status)
-    ? tableState.filters.status
-    : 'all';
+  const selectedStatus = STATUS_VALUES.includes(tableState.filters.status) ? tableState.filters.status : 'all';
   const selectedBuildingId = tableState.filters.buildingId || 'all';
 
   const filterParam: ContractFilter = useMemo(() => {
@@ -69,7 +59,7 @@ export const useContractList = () => {
 
   const rawContracts: ContractListItemDto[] = useMemo(
     () => contractsQuery.data?.items ?? [],
-    [contractsQuery.data?.items]
+    [contractsQuery.data?.items],
   );
 
   const matchedContracts = useMemo(() => {
@@ -79,20 +69,18 @@ export const useContractList = () => {
         c.contractCode?.toLocaleLowerCase().includes(search) ||
         c.roomName?.toLocaleLowerCase().includes(search) ||
         c.tenantName?.toLocaleLowerCase().includes(search) ||
-        c.tenantPhone?.toLocaleLowerCase().includes(search)
+        c.tenantPhone?.toLocaleLowerCase().includes(search),
     );
   }, [rawContracts, search]);
 
-  const isFiltered =
-    selectedStatus !== 'all' || selectedBuildingId !== 'all' || Boolean(search);
+  const isFiltered = selectedStatus !== 'all' || selectedBuildingId !== 'all' || Boolean(search);
 
   return {
     isCreateModalOpen,
     setIsCreateModalOpen,
     buildings: buildingsQuery.data?.items ?? [],
     selectedBuildingId,
-    onBuildingChange: (bId: string) =>
-      tableState.setFilter('buildingId', bId === 'all' ? undefined : bId),
+    onBuildingChange: (bId: string) => tableState.setFilter('buildingId', bId === 'all' ? undefined : bId),
     tableProps: {
       contracts: matchedContracts,
       rowCount: contractsQuery.data?.pagination.totalItems ?? matchedContracts.length,
@@ -103,8 +91,7 @@ export const useContractList = () => {
       searchValue: tableState.search,
       onSearchChange: tableState.setSearch,
       selectedStatus,
-      onStatusChange: (status: string) =>
-        tableState.setFilter('status', status === 'all' ? undefined : status),
+      onStatusChange: (status: string) => tableState.setFilter('status', status === 'all' ? undefined : status),
       isFiltered,
       onClearFilters: tableState.clearFilters,
       isLoading: contractsQuery.isLoading,

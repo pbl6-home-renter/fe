@@ -10,13 +10,12 @@ interface UpdateBuildingVariables {
 }
 
 export const useUpdateBuildingMutation = (
-  options?: MutationHookOptions<BuildingUpdateResponseDto, UpdateBuildingVariables>
+  options?: MutationHookOptions<BuildingUpdateResponseDto, UpdateBuildingVariables>,
 ) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, payload }: UpdateBuildingVariables) =>
-      buildingApi.updateBuilding(id, payload),
+    mutationFn: ({ id, payload }: UpdateBuildingVariables) => buildingApi.updateBuilding(id, payload),
     ...options,
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: BUILDING_QUERY_KEYS.ALL });

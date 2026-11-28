@@ -17,12 +17,15 @@ export const formatChatMessage = (message: ChatMessagePreviewSource, t: TFunctio
       const { invoiceCode, period, totalAmount } = reminder.parameters;
       const [whole, fraction] = totalAmount.split('.');
       const english = i18n.language.startsWith('en');
-      const amount = whole.replace(/\B(?=(\d{3})+(?!\d))/g, english ? ',' : '.') +
+      const amount =
+        whole.replace(/\B(?=(\d{3})+(?!\d))/g, english ? ',' : '.') +
         (fraction && /[1-9]/.test(fraction) ? `${english ? '.' : ','}${fraction}` : '');
       return t('reminder.messages.BOT_REMINDER_INVOICE_ISSUED', { invoiceCode, period: formatMonth(period), amount });
     }
     if (reminder.messageCode === BOT_REMINDER_MESSAGE_CODE.CONTRACT_END_DATE) {
-      return t('reminder.messages.BOT_REMINDER_CONTRACT_END_DATE', { endDate: formatDate(reminder.parameters.endDate) });
+      return t('reminder.messages.BOT_REMINDER_CONTRACT_END_DATE', {
+        endDate: formatDate(reminder.parameters.endDate),
+      });
     }
     return 'contentPreview' in message ? message.contentPreview : (message.content ?? '');
   }
@@ -62,6 +65,7 @@ export const formatChatMessage = (message: ChatMessagePreviewSource, t: TFunctio
 export const formatBotReminderPreview = (text: string, t: TFunction<'chat'>): string => {
   if (text === BOT_REMINDER_PREVIEW_FALLBACK) return t('reminder.previews.generic');
   if (text === BOT_REMINDER_MESSAGE_CODE.INVOICE_ISSUED) return t('reminder.previews.BOT_REMINDER_INVOICE_ISSUED');
-  if (text === BOT_REMINDER_MESSAGE_CODE.CONTRACT_END_DATE) return t('reminder.previews.BOT_REMINDER_CONTRACT_END_DATE');
+  if (text === BOT_REMINDER_MESSAGE_CODE.CONTRACT_END_DATE)
+    return t('reminder.previews.BOT_REMINDER_CONTRACT_END_DATE');
   return text;
 };

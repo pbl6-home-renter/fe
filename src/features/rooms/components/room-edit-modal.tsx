@@ -14,12 +14,7 @@ interface RoomEditModalProps {
   onSuccess?: (room: RoomDetailDto) => void;
 }
 
-export const RoomEditModal = ({
-  open,
-  onClose,
-  room,
-  onSuccess,
-}: RoomEditModalProps) => {
+export const RoomEditModal = ({ open, onClose, room, onSuccess }: RoomEditModalProps) => {
   const { t } = useTranslation('rooms');
   const { form, onSubmit, isSubmitting } = useRoomEditForm({
     room,
@@ -30,7 +25,10 @@ export const RoomEditModal = ({
     onCancel: onClose,
   });
 
-  const { register, formState: { errors } } = form;
+  const {
+    register,
+    formState: { errors },
+  } = form;
 
   return (
     <Dialog
@@ -46,20 +44,13 @@ export const RoomEditModal = ({
             <h3 className="font-bold text-base text-rentify-text-primary truncate">
               {t('edit.title', { name: room?.name || '' })}
             </h3>
-            <p className="text-xs text-rentify-text-secondary font-normal">
-              {t('edit.subtitle')}
-            </p>
+            <p className="text-xs text-rentify-text-secondary font-normal">{t('edit.subtitle')}</p>
           </div>
         </div>
       }
       footer={
         <div className="flex items-center justify-end gap-2 w-full">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            disabled={isSubmitting}
-          >
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
             {t('cancel')}
           </Button>
           <Button
@@ -75,12 +66,7 @@ export const RoomEditModal = ({
       }
     >
       <form id="room-edit-form" onSubmit={onSubmit} className="space-y-4 py-1">
-        <Input
-          label={t('form.name')}
-          required
-          error={getFieldError(errors.name, t)}
-          {...register('name')}
-        />
+        <Input label={t('form.name')} required error={getFieldError(errors.name, t)} {...register('name')} />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input

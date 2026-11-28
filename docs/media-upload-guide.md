@@ -30,9 +30,9 @@ Tại sao như vậy: file không làm nghẽn gateway/service, không tốn bă
 
 Kết quả cuối cùng (`MediaCompleteUploadResponseDto`) có 2 thứ cần dùng:
 
-| Field | Dùng để |
-|---|---|
-| `id` | Gửi vào API nghiệp vụ, ví dụ `photoMediaIds` khi tạo phòng, `signedContractMediaId` khi kích hoạt HĐ, `evidenceMediaId` khi ghi chỉ số. |
+| Field | Dùng để                                                                                                                                                                  |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`  | Gửi vào API nghiệp vụ, ví dụ `photoMediaIds` khi tạo phòng, `signedContractMediaId` khi kích hoạt HĐ, `evidenceMediaId` khi ghi chỉ số.                                  |
 | `url` | Hiển thị file. Purpose **public** → URL R2 tuyệt đối, dùng thẳng trong `<img src>`. Purpose **private** → `/api/v1/media/{id}`, phải dùng `useMediaObjectUrl` (mục 4.C). |
 
 File được gắn với thực thể cha ngay lúc presign qua `ownerType` + `ownerId` + `purpose`. Không có bước "attach" riêng, nên **thực thể cha phải tồn tại trước** (có `ownerId`).
@@ -62,18 +62,18 @@ Trong component chỉ cần dùng **hooks** (`useMediaUpload`, `useMediaObjectUr
 
 Chọn `purpose` theo nghiệp vụ; `ownerType` phải nằm trong cột tương ứng, nếu không backend trả `422 INVALID_PURPOSE` (FE chặn trước bằng `MEDIA_PURPOSE_RULES`).
 
-| `purpose` | `ownerType` | MIME | Hiển thị | Ai được upload | Ghi chú |
-|---|---|---|---|---|---|
-| `avatar` | `user` | jpeg, png, webp | public | chính user đó | 1 file/owner, upload mới tự thay file cũ |
-| `cover_photo` | `building`, `room` | jpeg, png, webp | public | landlord sở hữu | 1 file/owner, upload mới tự thay file cũ |
-| `gallery_photo` | `building`, `room` | jpeg, png, webp | public | landlord sở hữu | |
-| `ownership_proof` | `building` | jpeg, png, webp, pdf | private | landlord sở hữu | không xóa được khi building đã `approved` |
-| `cccd_front`, `cccd_back` | `user`, `contract_member` | jpeg, png, webp | private | chính user, thành viên HĐ, landlord | |
-| `contract_template` | `contract` | pdf | private | landlord sở hữu | |
-| `contract_signed` | `contract` | jpeg, png, webp, pdf | private | landlord sở hữu | không xóa được khi HĐ đã có hiệu lực |
-| `meter_reading_evidence` | `meter_reading` | jpeg, png, webp | private | landlord; tenant chỉ khi `captureSource: 'camera_direct'` | |
-| `issue_photo` | `issue_report` | jpeg, png, webp | private | landlord sở hữu hoặc tenant hiện tại | Tạo sự cố trước; quyền được kiểm tra lại khi hoàn tất và khi đọc. |
-| `chat_attachment` | `message` | jpeg, png, webp, pdf | private | — | **chưa hỗ trợ** (503) |
+| `purpose`                 | `ownerType`               | MIME                 | Hiển thị | Ai được upload                                            | Ghi chú                                                           |
+| ------------------------- | ------------------------- | -------------------- | -------- | --------------------------------------------------------- | ----------------------------------------------------------------- |
+| `avatar`                  | `user`                    | jpeg, png, webp      | public   | chính user đó                                             | 1 file/owner, upload mới tự thay file cũ                          |
+| `cover_photo`             | `building`, `room`        | jpeg, png, webp      | public   | landlord sở hữu                                           | 1 file/owner, upload mới tự thay file cũ                          |
+| `gallery_photo`           | `building`, `room`        | jpeg, png, webp      | public   | landlord sở hữu                                           |                                                                   |
+| `ownership_proof`         | `building`                | jpeg, png, webp, pdf | private  | landlord sở hữu                                           | không xóa được khi building đã `approved`                         |
+| `cccd_front`, `cccd_back` | `user`, `contract_member` | jpeg, png, webp      | private  | chính user, thành viên HĐ, landlord                       |                                                                   |
+| `contract_template`       | `contract`                | pdf                  | private  | landlord sở hữu                                           |                                                                   |
+| `contract_signed`         | `contract`                | jpeg, png, webp, pdf | private  | landlord sở hữu                                           | không xóa được khi HĐ đã có hiệu lực                              |
+| `meter_reading_evidence`  | `meter_reading`           | jpeg, png, webp      | private  | landlord; tenant chỉ khi `captureSource: 'camera_direct'` |                                                                   |
+| `issue_photo`             | `issue_report`            | jpeg, png, webp      | private  | landlord sở hữu hoặc tenant hiện tại                      | Tạo sự cố trước; quyền được kiểm tra lại khi hoàn tất và khi đọc. |
+| `chat_attachment`         | `message`                 | jpeg, png, webp, pdf | private  | —                                                         | **chưa hỗ trợ** (503)                                             |
 
 Giới hạn chung: tối đa **10 MB**/file, không nhận SVG/HTML/video. Admin luôn được upload.
 
@@ -111,16 +111,13 @@ export const AvatarUploader = () => {
 
   return (
     <div>
-      <input
-        type="file"
-        accept={getMediaAccept(MediaPurpose.AVATAR)}
-        onChange={onFileChange}
-        disabled={isUploading}
-      />
+      <input type="file" accept={getMediaAccept(MediaPurpose.AVATAR)} onChange={onFileChange} disabled={isUploading} />
       {isUploading && (
         <>
           <ProgressMeterTrack value={progress} showValue />
-          <button type="button" onClick={cancel}>{t('cancel')}</button>
+          <button type="button" onClick={cancel}>
+            {t('cancel')}
+          </button>
         </>
       )}
       {data && <img src={data.url} alt="" />}
@@ -131,14 +128,14 @@ export const AvatarUploader = () => {
 
 `useMediaUpload(options?)` nhận cùng options như `useMutation` (trừ `mutationFn`) và trả về:
 
-| Giá trị | Ý nghĩa |
-|---|---|
+| Giá trị                              | Ý nghĩa                                                                                              |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | `upload(vars)` / `uploadAsync(vars)` | Chạy cả luồng presign → PUT → complete. `uploadAsync` trả `Promise<MediaCompleteUploadResponseDto>`. |
-| `progress` | % đã PUT lên R2 (0–100) của lần upload gần nhất. |
-| `isUploading` | Đang chạy (bằng `isPending`). |
-| `cancel()` | Hủy mọi upload đang chạy của hook (kể cả khi đang PUT). Hook cũng tự hủy khi component unmount. |
-| `reset()` | Hủy + xóa `data`/`error`/`progress`. |
-| `data`, `error`, … | Như `useMutation`. |
+| `progress`                           | % đã PUT lên R2 (0–100) của lần upload gần nhất.                                                     |
+| `isUploading`                        | Đang chạy (bằng `isPending`).                                                                        |
+| `cancel()`                           | Hủy mọi upload đang chạy của hook (kể cả khi đang PUT). Hook cũng tự hủy khi component unmount.      |
+| `reset()`                            | Hủy + xóa `data`/`error`/`progress`.                                                                 |
+| `data`, `error`, …                   | Như `useMutation`.                                                                                   |
 
 Mặc định: thành công → toast theo mã `MEDIA_UPLOAD_COMPLETED` mà API trả về; lỗi → toast theo mã lỗi (mục 5). Tắt bằng biến `skipErrorToast: true` / `skipSuccessToast: true` khi gọi `upload`/`uploadAsync` (hoặc `uploadMedia`).
 
@@ -213,20 +210,20 @@ export const roomPhotosSchema = z.object({
 
 Bản dịch mã lỗi/thành công riêng của media nằm ở namespace `media` (`src/i18n/locales/{vi,en}/media.json`, mục `apiErrors` / `apiSuccess`); mã dùng chung (`FORBIDDEN`, `SERVICE_UNAVAILABLE`…) vẫn ở `common`. `getApiErrorMessage` tra lần lượt `auth` → `media` → `common`, nên toast/`getErrorMessage(error)` tự hiển thị đúng câu. Lỗi phía client là `MediaUploadError` (có `error.code`); lỗi từ API là `AxiosError` (dùng `getApiErrorCode(error)`).
 
-| Mã | Nguồn | Nguyên nhân | FE nên làm |
-|---|---|---|---|
-| `MEDIA_FILE_REQUIRED` / `MEDIA_FILE_EMPTY` | client | Chưa chọn file / file 0 byte | Yêu cầu chọn lại. |
-| `MEDIA_FILE_TOO_LARGE` | client | > 10 MB | Báo lỗi; có thể nén ảnh trước khi upload. |
-| `MEDIA_TYPE_NOT_ALLOWED` | client / presign 422 / complete 422 | MIME không hợp lệ với purpose, hoặc file trên R2 khác lúc presign | Báo lỗi, chọn file khác. |
-| `INVALID_PURPOSE` | client / presign 422 | Sai cặp `ownerType` – `purpose` | Lỗi lập trình, sửa code gọi. |
-| `FORBIDDEN` | presign / complete / get / delete 403 | Không có quyền với thực thể cha, hoặc thực thể cha không tồn tại; tenant upload ảnh công tơ không phải `camera_direct` | Báo không có quyền. |
-| `MEDIA_STORAGE_UPLOAD_FAILED` | client (PUT R2) | Mạng lỗi, URL hết hạn, CORS bucket, sai header | Cho phép thử lại (gọi lại `upload`, sẽ presign mới). |
-| `UPLOAD_NOT_COMPLETED` | complete 409 | Server chưa thấy file trên R2 | Thử lại cả luồng. |
-| `TICKET_EXPIRED` | complete 410 | Quá `expiresIn` (15 phút) | Thử lại cả luồng. |
-| `MEDIA_DELETED` | complete / get / delete 410 | File đã bị xóa | Ẩn file khỏi UI. |
-| `CANNOT_DELETE` | delete 409 | File đang là bằng chứng | Ẩn nút xóa trong các trạng thái này. |
-| `SERVICE_UNAVAILABLE` | 503 | R2 hoặc service sở hữu chưa sẵn sàng | Báo thử lại sau. |
-| `MEDIA_UPLOAD_CANCELED` | client | Gọi `cancel()` hoặc unmount | Thường bỏ qua. |
+| Mã                                         | Nguồn                                 | Nguyên nhân                                                                                                            | FE nên làm                                           |
+| ------------------------------------------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `MEDIA_FILE_REQUIRED` / `MEDIA_FILE_EMPTY` | client                                | Chưa chọn file / file 0 byte                                                                                           | Yêu cầu chọn lại.                                    |
+| `MEDIA_FILE_TOO_LARGE`                     | client                                | > 10 MB                                                                                                                | Báo lỗi; có thể nén ảnh trước khi upload.            |
+| `MEDIA_TYPE_NOT_ALLOWED`                   | client / presign 422 / complete 422   | MIME không hợp lệ với purpose, hoặc file trên R2 khác lúc presign                                                      | Báo lỗi, chọn file khác.                             |
+| `INVALID_PURPOSE`                          | client / presign 422                  | Sai cặp `ownerType` – `purpose`                                                                                        | Lỗi lập trình, sửa code gọi.                         |
+| `FORBIDDEN`                                | presign / complete / get / delete 403 | Không có quyền với thực thể cha, hoặc thực thể cha không tồn tại; tenant upload ảnh công tơ không phải `camera_direct` | Báo không có quyền.                                  |
+| `MEDIA_STORAGE_UPLOAD_FAILED`              | client (PUT R2)                       | Mạng lỗi, URL hết hạn, CORS bucket, sai header                                                                         | Cho phép thử lại (gọi lại `upload`, sẽ presign mới). |
+| `UPLOAD_NOT_COMPLETED`                     | complete 409                          | Server chưa thấy file trên R2                                                                                          | Thử lại cả luồng.                                    |
+| `TICKET_EXPIRED`                           | complete 410                          | Quá `expiresIn` (15 phút)                                                                                              | Thử lại cả luồng.                                    |
+| `MEDIA_DELETED`                            | complete / get / delete 410           | File đã bị xóa                                                                                                         | Ẩn file khỏi UI.                                     |
+| `CANNOT_DELETE`                            | delete 409                            | File đang là bằng chứng                                                                                                | Ẩn nút xóa trong các trạng thái này.                 |
+| `SERVICE_UNAVAILABLE`                      | 503                                   | R2 hoặc service sở hữu chưa sẵn sàng                                                                                   | Báo thử lại sau.                                     |
+| `MEDIA_UPLOAD_CANCELED`                    | client                                | Gọi `cancel()` hoặc unmount                                                                                            | Thường bỏ qua.                                       |
 
 ---
 
@@ -245,12 +242,12 @@ Bản dịch mã lỗi/thành công riêng của media nằm ở namespace `medi
 
 ## 7. Chưa Hỗ Trợ (Theo Dõi Ở Backend)
 
-| Hạng mục | Hiện trạng | Ảnh hưởng FE |
-|---|---|---|
-| `avatarUrl` của user hiện tại | `GET /me` chưa trả `avatarUrl`; chưa có API liệt kê media theo owner | Upload avatar được, nhưng sau khi reload chưa lấy lại được URL. |
-| Ảnh/giấy tờ Building, Room | Các field `photoUrls`, `thumbnailUrl`, `ownershipCertificateUrls`, `ownershipDocuments` (Tenancy) còn trả `[]`/`null` | Upload được nhưng màn hình danh sách/chi tiết chưa hiển thị lại. |
-| Giấy tờ sở hữu khi tạo Building | Presign cần `ownerId` nên chỉ upload được **sau** khi Building đã tạo | Luồng tạo Building: tạo trước → upload `ownership_proof` sau. |
-| `issue_photo` | Cần triển khai đồng bộ Community, Tenancy, Identity và migration IssueReport | Chỉ dùng sau khi các service đã cập nhật. |
+| Hạng mục                        | Hiện trạng                                                                                                            | Ảnh hưởng FE                                                     |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `avatarUrl` của user hiện tại   | `GET /me` chưa trả `avatarUrl`; chưa có API liệt kê media theo owner                                                  | Upload avatar được, nhưng sau khi reload chưa lấy lại được URL.  |
+| Ảnh/giấy tờ Building, Room      | Các field `photoUrls`, `thumbnailUrl`, `ownershipCertificateUrls`, `ownershipDocuments` (Tenancy) còn trả `[]`/`null` | Upload được nhưng màn hình danh sách/chi tiết chưa hiển thị lại. |
+| Giấy tờ sở hữu khi tạo Building | Presign cần `ownerId` nên chỉ upload được **sau** khi Building đã tạo                                                 | Luồng tạo Building: tạo trước → upload `ownership_proof` sau.    |
+| `issue_photo`                   | Cần triển khai đồng bộ Community, Tenancy, Identity và migration IssueReport                                          | Chỉ dùng sau khi các service đã cập nhật.                        |
 
 ---
 

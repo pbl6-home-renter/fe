@@ -31,16 +31,18 @@ export const DataTableToolbar = ({
           placeholder={searchPlaceholder ?? t('search')}
           helperText={searchHelperText}
           leadingIcon={<Search className="h-4 w-4" />}
-          trailingIcon={searchValue ? (
-            <IconButton
-              variant="ghost"
-              size="sm"
-              aria-label={t('dataTable.clearSearch')}
-              onClick={() => onSearchChange('')}
-            >
-              <X className="h-4 w-4" />
-            </IconButton>
-          ) : undefined}
+          trailingIcon={
+            searchValue ? (
+              <IconButton
+                variant="ghost"
+                size="sm"
+                aria-label={t('dataTable.clearSearch')}
+                onClick={() => onSearchChange('')}
+              >
+                <X className="h-4 w-4" />
+              </IconButton>
+            ) : undefined
+          }
           containerClassName="w-full sm:max-w-sm"
           className="min-h-10"
         />
@@ -49,4 +51,3 @@ export const DataTableToolbar = ({
     </div>
   );
 };
-

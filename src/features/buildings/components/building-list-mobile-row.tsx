@@ -31,4 +31,3 @@ export const BuildingListMobileRow = ({ row }: { row: Row<BuildingMyListItemDto>
     </div>
   );
 };
-

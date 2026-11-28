@@ -6,4 +6,3 @@ module.exports = {
   translationKeyMatcher: /(?:titleKey|i18nKey|[\s.(]t|[\s.(]tc)\s*[:(]\s*['"]([^'"\n]+)['"]/g,
   missedTranslationParser: /(?:titleKey|i18nKey|[\s.(]t|[\s.(]tc)\s*[:(]\s*['"]([^'"\n]+)['"]/g,
 };
-

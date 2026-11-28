@@ -10,13 +10,12 @@ interface UpdateContractVariables {
 }
 
 export const useUpdateContractMutation = (
-  options?: MutationHookOptions<ContractDetailDto, UpdateContractVariables>
+  options?: MutationHookOptions<ContractDetailDto, UpdateContractVariables>,
 ) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, payload }: UpdateContractVariables) =>
-      contractApi.updateContract(id, payload),
+    mutationFn: ({ id, payload }: UpdateContractVariables) => contractApi.updateContract(id, payload),
     ...options,
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.ALL });

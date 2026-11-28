@@ -8,4 +8,9 @@ import type { MyContractFilter, MyContractListItemDto } from '../types/contract.
 export const useMyContractsQuery = (
   params?: ListParams<MyContractFilter>,
   options?: QueryHookOptions<Paginated<MyContractListItemDto>>,
-) => useQuery({ queryKey: CONTRACT_QUERY_KEYS.MY_LIST(params), queryFn: () => contractApi.getMyContracts(params), ...options });
+) =>
+  useQuery({
+    queryKey: CONTRACT_QUERY_KEYS.MY_LIST(params),
+    queryFn: () => contractApi.getMyContracts(params),
+    ...options,
+  });

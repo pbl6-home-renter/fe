@@ -17,16 +17,35 @@ export const ContractStep2Draft = ({ contract }: { contract: ContractDetailDto }
       </div>
       <div className="flex flex-wrap items-center gap-3">
         {contract.status === ContractStatus.DRAFT && (
-          <Button variant="outline" size="md" onClick={generate} isLoading={isPending} disabled={isPending || !contract.templateKey} className="gap-2">
+          <Button
+            variant="outline"
+            size="md"
+            onClick={generate}
+            isLoading={isPending}
+            disabled={isPending || !contract.templateKey}
+            className="gap-2"
+          >
             <FileText className="h-4 w-4" />
             <span>{t('detail.step2GenerateBtn')}</span>
           </Button>
         )}
         {url && (
           <>
-            <a href={url} target="_blank" rel="noreferrer" className="text-sm font-semibold text-rentify-primary hover:underline">{t('detail.step2ViewPdf')}</a>
-            <a href={url} download={`contract-HD-${contract.id.slice(0, 6)}-draft.pdf`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-rentify-primary hover:underline">
-              <Download className="h-4 w-4" />{t('detail.step2DownloadPdf')}
+            <a
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-semibold text-rentify-primary hover:underline"
+            >
+              {t('detail.step2ViewPdf')}
+            </a>
+            <a
+              href={url}
+              download={`contract-HD-${contract.id.slice(0, 6)}-draft.pdf`}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-rentify-primary hover:underline"
+            >
+              <Download className="h-4 w-4" />
+              {t('detail.step2DownloadPdf')}
             </a>
           </>
         )}

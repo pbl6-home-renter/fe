@@ -70,22 +70,24 @@ export const DataTablePagination = <TData,>({ table }: DataTablePaginationProps<
         </div>
 
         <div className="hidden items-center gap-1 sm:flex" aria-label={t('dataTable.pagination')}>
-          {tokens.map((token, index) => token === 'ellipsis' ? (
-            <span key={`ellipsis-${index}`} className="flex h-8 w-8 items-center justify-center">
-              <MoreHorizontal className="h-4 w-4" />
-            </span>
-          ) : (
-            <Button
-              key={token}
-              variant={token === pageIndex + 1 ? 'secondary' : 'ghost'}
-              size="sm"
-              className="h-8 min-w-8 px-2 tabular-nums"
-              aria-current={token === pageIndex + 1 ? 'page' : undefined}
-              onClick={() => table.setPageIndex(token - 1)}
-            >
-              {token}
-            </Button>
-          ))}
+          {tokens.map((token, index) =>
+            token === 'ellipsis' ? (
+              <span key={`ellipsis-${index}`} className="flex h-8 w-8 items-center justify-center">
+                <MoreHorizontal className="h-4 w-4" />
+              </span>
+            ) : (
+              <Button
+                key={token}
+                variant={token === pageIndex + 1 ? 'secondary' : 'ghost'}
+                size="sm"
+                className="h-8 min-w-8 px-2 tabular-nums"
+                aria-current={token === pageIndex + 1 ? 'page' : undefined}
+                onClick={() => table.setPageIndex(token - 1)}
+              >
+                {token}
+              </Button>
+            ),
+          )}
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -115,4 +117,3 @@ export const DataTablePagination = <TData,>({ table }: DataTablePaginationProps<
     </div>
   );
 };
-

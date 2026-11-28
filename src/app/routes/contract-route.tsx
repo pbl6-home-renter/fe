@@ -8,10 +8,18 @@ import { ProtectedRoute } from './protected-route';
 
 export const ContractListRoute = () => {
   const { role } = useAuth();
-  return <ProtectedRoute allowedRoles={[Role.LANDLORD, Role.TENANT]}>{role === Role.LANDLORD ? <ContractListPage /> : <TenantContractListPage />}</ProtectedRoute>;
+  return (
+    <ProtectedRoute allowedRoles={[Role.LANDLORD, Role.TENANT]}>
+      {role === Role.LANDLORD ? <ContractListPage /> : <TenantContractListPage />}
+    </ProtectedRoute>
+  );
 };
 
 export const ContractDetailRoute = () => {
   const { role } = useAuth();
-  return <ProtectedRoute allowedRoles={[Role.LANDLORD, Role.TENANT]}>{role === Role.LANDLORD ? <ContractDetailPage /> : <TenantContractDetailPage />}</ProtectedRoute>;
+  return (
+    <ProtectedRoute allowedRoles={[Role.LANDLORD, Role.TENANT]}>
+      {role === Role.LANDLORD ? <ContractDetailPage /> : <TenantContractDetailPage />}
+    </ProtectedRoute>
+  );
 };

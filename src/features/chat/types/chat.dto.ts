@@ -68,10 +68,14 @@ interface BotReminderBase {
   resourceId: string;
 }
 
-export type BotReminderPayload = BotReminderBase & (
-  | { messageCode: typeof BOT_REMINDER_MESSAGE_CODE.INVOICE_ISSUED; parameters: { invoiceCode: string; period: string; totalAmount: string } }
-  | { messageCode: typeof BOT_REMINDER_MESSAGE_CODE.CONTRACT_END_DATE; parameters: { endDate: string } }
-);
+export type BotReminderPayload = BotReminderBase &
+  (
+    | {
+        messageCode: typeof BOT_REMINDER_MESSAGE_CODE.INVOICE_ISSUED;
+        parameters: { invoiceCode: string; period: string; totalAmount: string };
+      }
+    | { messageCode: typeof BOT_REMINDER_MESSAGE_CODE.CONTRACT_END_DATE; parameters: { endDate: string } }
+  );
 
 export interface ChatMessage extends BaseEntity {
   conversationId: string;

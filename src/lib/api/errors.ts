@@ -1,10 +1,6 @@
 import { isAxiosError } from 'axios';
 import type { ApiErrorResponse } from '@/types/api';
-import {
-  getApiErrorMessage,
-  getHttpStatusErrorMessage,
-  getNetworkErrorMessage,
-} from './api-messages';
+import { getApiErrorMessage, getHttpStatusErrorMessage, getNetworkErrorMessage } from './api-messages';
 
 /**
  * Extracts business `code` string from an Axios error if present.

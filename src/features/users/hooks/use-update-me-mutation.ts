@@ -18,7 +18,6 @@ export const useUpdateMeMutation = (options?: MutationHookOptions<UserUpdateMeRe
           ...user,
           name: data.name,
           phone: data.phone,
-          payoutAccount: data.payoutAccount,
         };
         setUser(updatedUser);
         queryClient.setQueryData(USERS_QUERY_KEYS.ME(data.id), updatedUser);

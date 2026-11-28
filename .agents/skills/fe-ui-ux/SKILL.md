@@ -3,14 +3,14 @@ name: fe-ui-ux
 description: UI/UX rules for the Rentify landlord web (fe/) grounded in the project's personas — a low-tech landlord with ~25 rooms (Chú Hùng), a tech-savvy manager with ~45 units (Chị Mai), and the admin who approves buildings. Covers layout, page anatomy, lists/tables, forms and dialogs, status display, loading/empty/error states, Vietnamese UI copy, accessibility and the design tokens. Use when designing or building any screen or component in fe/, when writing UI text, and when reviewing a PR that changes what users see.
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: '1.0.0'
   category: design
   author: Rentify FE
 ---
 
 # UI/UX — Rentify FE
 
-Web Rentify là **bàn làm việc của chủ nhà** (landlord ops console) và màn hình duyệt của admin. Người thuê dùng app mobile là chính; web chỉ cần hiển thị được cho họ trên điện thoại. Mọi quyết định giao diện phải trả lời được: *Chú Hùng có tự làm được việc này mà không cần ai chỉ không, và Chị Mai có làm nhanh được không?*
+Web Rentify là **bàn làm việc của chủ nhà** (landlord ops console) và màn hình duyệt của admin. Người thuê dùng app mobile là chính; web chỉ cần hiển thị được cho họ trên điện thoại. Mọi quyết định giao diện phải trả lời được: _Chú Hùng có tự làm được việc này mà không cần ai chỉ không, và Chị Mai có làm nhanh được không?_
 
 Nguồn: persona và pain point trong `pm/phase-0/discovery/vision.md`, `P0-01-landlor_report.md`; đánh giá đối thủ trong `pm/phase-0/discovery/p0-02/ux-web.md`.
 
@@ -28,12 +28,12 @@ Tài liệu đi kèm (đọc khi cần):
 
 ## 1. Thiết kế cho ai
 
-| Persona | Họ là ai | Họ cần gì từ giao diện |
-|---|---|---|
-| **Chú Hùng** — chủ trọ truyền thống | ~25 phòng, quen sổ tay + Zalo, tech-comfort thấp, đã từng xoá app vì "nhức đầu" | Mở ra là biết bấm đâu. Chữ đủ to, nhãn rõ, ít bước, không thuật ngữ kế toán/IT, có xác nhận trước khi làm việc không quay lại được |
-| **Chị Mai** — quản lý căn hộ dịch vụ | ~45 căn, rành Google Sheets, muốn chuyên nghiệp | Xem nhiều dữ liệu một lúc, lọc/sắp xếp/tìm nhanh, link chia sẻ giữ bộ lọc, không bị bắt qua nhiều màn hình |
-| **Admin** | Nhóm vận hành duyệt tòa nhà, hồ sơ | Hàng đợi rõ ràng, xem đủ bằng chứng trước khi duyệt/từ chối, lý do từ chối bắt buộc |
-| **Khách thuê** (web phụ) | Sinh viên / người đi làm, chủ yếu dùng điện thoại | Web vẫn đọc được ở 360px; không cần tối ưu sâu |
+| Persona                              | Họ là ai                                                                        | Họ cần gì từ giao diện                                                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Chú Hùng** — chủ trọ truyền thống  | ~25 phòng, quen sổ tay + Zalo, tech-comfort thấp, đã từng xoá app vì "nhức đầu" | Mở ra là biết bấm đâu. Chữ đủ to, nhãn rõ, ít bước, không thuật ngữ kế toán/IT, có xác nhận trước khi làm việc không quay lại được |
+| **Chị Mai** — quản lý căn hộ dịch vụ | ~45 căn, rành Google Sheets, muốn chuyên nghiệp                                 | Xem nhiều dữ liệu một lúc, lọc/sắp xếp/tìm nhanh, link chia sẻ giữ bộ lọc, không bị bắt qua nhiều màn hình                         |
+| **Admin**                            | Nhóm vận hành duyệt tòa nhà, hồ sơ                                              | Hàng đợi rõ ràng, xem đủ bằng chứng trước khi duyệt/từ chối, lý do từ chối bắt buộc                                                |
+| **Khách thuê** (web phụ)             | Sinh viên / người đi làm, chủ yếu dùng điện thoại                               | Web vẫn đọc được ở 360px; không cần tối ưu sâu                                                                                     |
 
 Thiết bị chuẩn: **laptop 1366–1440px** là chính. Mọi màn hình phải dùng được ở **≥ 360px** (bảng chuyển sang card, sidebar thành drawer).
 

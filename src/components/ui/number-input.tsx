@@ -1,15 +1,8 @@
-import {
-  useState,
-  useEffect,
-  forwardRef,
-  type ChangeEvent,
-  type FocusEvent,
-} from 'react';
+import { useState, useEffect, forwardRef, type ChangeEvent, type FocusEvent } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Input, type InputProps } from './input';
 
-export interface NumberInputProps
-  extends Omit<InputProps, 'type' | 'value' | 'defaultValue' | 'onChange'> {
+export interface NumberInputProps extends Omit<InputProps, 'type' | 'value' | 'defaultValue' | 'onChange'> {
   value?: number | null;
   defaultValue?: number | null;
   onChangeValue?: (value: number | undefined) => void;
@@ -39,7 +32,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       onBlur,
       ...props
     },
-    ref
+    ref,
   ) => {
     const [displayValue, setDisplayValue] = useState<string>(() => {
       const initial = value ?? defaultValue;
@@ -99,16 +92,14 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         className={cn('tabular-nums font-medium', className)}
         trailingIcon={
           suffix ? (
-            <span className="text-xs font-semibold text-rentify-text-secondary select-none">
-              {suffix}
-            </span>
+            <span className="text-xs font-semibold text-rentify-text-secondary select-none">{suffix}</span>
           ) : (
             trailingIcon
           )
         }
       />
     );
-  }
+  },
 );
 
 NumberInput.displayName = 'NumberInput';

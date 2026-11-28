@@ -26,7 +26,9 @@ export const BuildingMetricsMosaic = ({ metrics }: BuildingMetricsMosaicProps) =
           <span className="text-xs font-semibold">{t('list.totalBuildings')}</span>
           <Building2 className="w-5 h-5 text-rentify-primary" />
         </div>
-        <div className="mt-4"><span className={valueClass}>{metrics?.totalBuildings ?? '—'}</span></div>
+        <div className="mt-4">
+          <span className={valueClass}>{metrics?.totalBuildings ?? '—'}</span>
+        </div>
         <div className={scopeClass}>{t('list.filteredResultsScope')}</div>
       </Card>
       <Card className="flex flex-col justify-between p-5">
@@ -34,18 +36,31 @@ export const BuildingMetricsMosaic = ({ metrics }: BuildingMetricsMosaicProps) =
           <span className="text-xs font-semibold">{t('list.totalRooms')}</span>
           <DoorClosed className="w-5 h-5 text-rentify-primary" />
         </div>
-        <div className="mt-4"><span className={valueClass}>{metrics?.totalRooms ?? '—'}</span></div>
-        <div className={scopeClass}>{t('list.currentPageScope')} · {metrics?.occupiedRooms == null ? '—' : t('list.occupiedRoomsCount', { count: metrics.occupiedRooms })}</div>
+        <div className="mt-4">
+          <span className={valueClass}>{metrics?.totalRooms ?? '—'}</span>
+        </div>
+        <div className={scopeClass}>
+          {t('list.currentPageScope')} ·{' '}
+          {metrics?.occupiedRooms == null ? '—' : t('list.occupiedRoomsCount', { count: metrics.occupiedRooms })}
+        </div>
       </Card>
       <Card className="flex flex-col justify-between p-5">
         <div className="flex items-center justify-between text-rentify-text-secondary">
           <span className="text-xs font-semibold">{t('list.occupancyRate')}</span>
           <TrendingUp className="w-5 h-5 text-rentify-success" />
         </div>
-        <div className="mt-4"><span className={valueClass}>{metrics?.occupancyRate == null ? '—' : `${metrics.occupancyRate}%`}</span></div>
+        <div className="mt-4">
+          <span className={valueClass}>{metrics?.occupancyRate == null ? '—' : `${metrics.occupancyRate}%`}</span>
+        </div>
         <div className={scopeClass}>{t('list.currentPageScope')}</div>
         {metrics?.occupancyRate != null && (
-          <ProgressMeterTrack value={metrics.occupancyRate} size="sm" warningThreshold={101} label={t('list.occupancyRate')} className="mt-3 [&>div:first-child]:sr-only" />
+          <ProgressMeterTrack
+            value={metrics.occupancyRate}
+            size="sm"
+            warningThreshold={101}
+            label={t('list.occupancyRate')}
+            className="mt-3 [&>div:first-child]:sr-only"
+          />
         )}
       </Card>
       <Card className="flex flex-col justify-between p-5">
@@ -53,7 +68,11 @@ export const BuildingMetricsMosaic = ({ metrics }: BuildingMetricsMosaicProps) =
           <span className="text-xs font-semibold">{t('list.approvedOnPage')}</span>
           <ShieldCheck className="w-5 h-5 text-rentify-primary" />
         </div>
-        <div className="mt-4"><span className={valueClass}>{metrics?.approvedCount == null ? '—' : `${metrics.approvedCount}/${metrics.pageBuildings}`}</span></div>
+        <div className="mt-4">
+          <span className={valueClass}>
+            {metrics?.approvedCount == null ? '—' : `${metrics.approvedCount}/${metrics.pageBuildings}`}
+          </span>
+        </div>
         <div className={scopeClass}>{t('list.currentPageScope')}</div>
       </Card>
     </div>

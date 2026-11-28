@@ -9,11 +9,7 @@ export interface UseRejectBuildingDialogParams {
   onSuccess?: () => void;
 }
 
-export const useRejectBuildingDialog = ({
-  buildingId,
-  onClose,
-  onSuccess,
-}: UseRejectBuildingDialogParams) => {
+export const useRejectBuildingDialog = ({ buildingId, onClose, onSuccess }: UseRejectBuildingDialogParams) => {
   const { t } = useTranslation('buildings');
   const [note, setNote] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +47,7 @@ export const useRejectBuildingDialog = ({
           onClose();
           onSuccess?.();
         },
-      }
+      },
     );
   };
 

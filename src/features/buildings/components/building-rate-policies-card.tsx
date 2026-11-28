@@ -13,12 +13,8 @@ export const BuildingRatePoliciesCard = ({ ratePolicies }: BuildingRatePoliciesC
     <div className="bg-rentify-surface rounded-2xl p-6 border border-rentify-divider shadow-xs flex flex-col gap-5">
       <div className="flex items-center justify-between pb-3 border-b border-rentify-divider">
         <div>
-          <h2 className="text-base font-bold text-rentify-text-primary">
-            {t('detail.serviceRatesTitle')}
-          </h2>
-          <span className="text-xs text-rentify-text-secondary">
-            {t('detail.serviceRatesSubtitle')}
-          </span>
+          <h2 className="text-base font-bold text-rentify-text-primary">{t('detail.serviceRatesTitle')}</h2>
+          <span className="text-xs text-rentify-text-secondary">{t('detail.serviceRatesSubtitle')}</span>
         </div>
 
         <span className="text-xs font-semibold text-rentify-primary bg-rentify-primary-container/20 px-2.5 py-1 rounded-lg">

@@ -37,10 +37,7 @@ const subscribeObjectUrl = (blob: Blob | undefined) => () => {
  * Public URLs are returned as is; private ones are fetched with the Bearer
  * token and exposed as an object URL that is revoked on unmount.
  */
-export const useMediaObjectUrl = (
-  url: string | null | undefined,
-  options?: { signedDownload?: boolean },
-) => {
+export const useMediaObjectUrl = (url: string | null | undefined, options?: { signedDownload?: boolean }) => {
   const mediaId = getPrivateMediaId(url);
   const signedDownload = options?.signedDownload ?? false;
 

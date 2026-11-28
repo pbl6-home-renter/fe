@@ -4,9 +4,7 @@ import { roomApi } from '../api/room.api';
 import { ROOM_QUERY_KEYS } from '../constants/room.constants';
 import type { RoomMarkReadyResponseDto } from '../types/room.dto';
 
-export const useMarkRoomReadyMutation = (
-  options?: MutationHookOptions<RoomMarkReadyResponseDto, string>
-) => {
+export const useMarkRoomReadyMutation = (options?: MutationHookOptions<RoomMarkReadyResponseDto, string>) => {
   const queryClient = useQueryClient();
 
   return useMutation({

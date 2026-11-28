@@ -17,4 +17,3 @@ export const errorRoutes: RouteObject[] = [
     element: <NotFoundPage />,
   },
 ];
-

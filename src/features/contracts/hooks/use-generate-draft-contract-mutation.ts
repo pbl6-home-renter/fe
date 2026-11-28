@@ -7,9 +7,7 @@ interface GenerateDraftVariables {
   id: string;
 }
 
-export const useGenerateDraftContractMutation = (
-  options?: MutationHookOptions<Blob, GenerateDraftVariables>
-) => {
+export const useGenerateDraftContractMutation = (options?: MutationHookOptions<Blob, GenerateDraftVariables>) => {
   const queryClient = useQueryClient();
 
   return useMutation({

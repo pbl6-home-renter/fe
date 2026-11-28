@@ -34,7 +34,11 @@ export const useChangePasswordForm = () => {
       notify.success(t('changePasswordSuccess'));
     } catch (error) {
       if (isInvalidCurrentPasswordError(error)) {
-        form.setError('currentPassword', { type: 'server', message: t('invalidCurrentPassword') }, { shouldFocus: true });
+        form.setError(
+          'currentPassword',
+          { type: 'server', message: t('invalidCurrentPassword') },
+          { shouldFocus: true },
+        );
       }
     }
   });

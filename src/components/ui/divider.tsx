@@ -6,12 +6,7 @@ export interface DividerProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 
-export const Divider = ({
-  orientation = 'horizontal',
-  children,
-  className,
-  ...props
-}: DividerProps) => {
+export const Divider = ({ orientation = 'horizontal', children, className, ...props }: DividerProps) => {
   if (orientation === 'vertical') {
     return (
       <div

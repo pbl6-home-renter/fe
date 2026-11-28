@@ -8,10 +8,7 @@ interface ApprovalStatusTabsProps {
   onSelectStatus: (status: string) => void;
 }
 
-export const ApprovalStatusTabs = ({
-  selectedStatus,
-  onSelectStatus,
-}: ApprovalStatusTabsProps) => {
+export const ApprovalStatusTabs = ({ selectedStatus, onSelectStatus }: ApprovalStatusTabsProps) => {
   const { t } = useTranslation('buildings');
   const tabs = [
     { id: BuildingStatus.PENDING, label: t('admin.statusPending'), icon: Clock, color: 'text-rentify-warning' },

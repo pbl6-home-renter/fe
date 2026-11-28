@@ -12,13 +12,12 @@ interface ActivateContractVariables {
 }
 
 export const useActivateContractMutation = (
-  options?: MutationHookOptions<ContractDetailDto, ActivateContractVariables>
+  options?: MutationHookOptions<ContractDetailDto, ActivateContractVariables>,
 ) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, payload }: ActivateContractVariables) =>
-      contractApi.activateContract(id, payload),
+    mutationFn: ({ id, payload }: ActivateContractVariables) => contractApi.activateContract(id, payload),
     ...options,
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.ALL });

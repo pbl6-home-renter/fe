@@ -1,4 +1,11 @@
 {
+  "paymentAccount": {
+    "title": "SePay receiving account",
+    "description": "Enter a test account created in SePay Test Mode. Rentify verifies it before enabling QR payments.",
+    "verified": "Verified {{bank}} · {{name}}",
+    "verifySave": "Verify and save",
+    "saved": "Receiving account saved"
+  },
   "list": {
     "title": "User Management",
     "subtitle": "Search, update profile, and manage user account statuses",

@@ -9,10 +9,7 @@ interface UseBuildingRoomListOptions {
   buildingStatus?: BuildingStatus;
 }
 
-export const useBuildingRoomList = ({
-  buildingId,
-  buildingStatus,
-}: UseBuildingRoomListOptions) => {
+export const useBuildingRoomList = ({ buildingId, buildingStatus }: UseBuildingRoomListOptions) => {
   const [selectedFloor, setSelectedFloor] = useState<number | 'all'>('all');
   const [selectedStatus, setSelectedStatus] = useState<RoomStatus | 'all'>('all');
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -27,13 +24,10 @@ export const useBuildingRoomList = ({
       },
       pageSize: 100,
     },
-    Boolean(buildingId)
+    Boolean(buildingId),
   );
 
-  const allRooms: RoomMyListItemDto[] = useMemo(
-    () => data?.items ?? [],
-    [data?.items]
-  );
+  const allRooms: RoomMyListItemDto[] = useMemo(() => data?.items ?? [], [data?.items]);
 
   // Extract unique available floors from rooms
   const availableFloors = useMemo(() => {

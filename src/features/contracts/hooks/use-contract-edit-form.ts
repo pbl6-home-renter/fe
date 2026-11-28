@@ -9,18 +9,10 @@ export interface UseContractEditFormOptions {
   contract: ContractDetailDto;
   onSuccess?: (contract: ContractDetailDto) => void;
   onCancel?: () => void;
-  mutationOptions?: MutationHookOptions<
-    ContractDetailDto,
-    { id: string; payload: ContractUpdateRequestDto }
-  >;
+  mutationOptions?: MutationHookOptions<ContractDetailDto, { id: string; payload: ContractUpdateRequestDto }>;
 }
 
-export const useContractEditForm = ({
-  contract,
-  onSuccess,
-  onCancel,
-  mutationOptions,
-}: UseContractEditFormOptions) => {
+export const useContractEditForm = ({ contract, onSuccess, onCancel, mutationOptions }: UseContractEditFormOptions) => {
   const updateMutation = useUpdateContractMutation(mutationOptions);
 
   const form = useForm<ContractEditFormData>({
@@ -35,9 +27,7 @@ export const useContractEditForm = ({
   const onSubmit = form.handleSubmit((values) => {
     const payload: ContractUpdateRequestDto = {
       vehicleCount:
-        values.vehicleCount !== undefined && values.vehicleCount !== null
-          ? Number(values.vehicleCount)
-          : null,
+        values.vehicleCount !== undefined && values.vehicleCount !== null ? Number(values.vehicleCount) : null,
       description: values.description?.trim() || null,
     };
 
@@ -47,7 +37,7 @@ export const useContractEditForm = ({
         onSuccess: (data) => {
           onSuccess?.(data);
         },
-      }
+      },
     );
   });
 

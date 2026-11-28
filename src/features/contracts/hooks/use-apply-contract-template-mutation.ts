@@ -10,13 +10,12 @@ interface ApplyTemplateVariables {
 }
 
 export const useApplyContractTemplateMutation = (
-  options?: MutationHookOptions<ContractDetailDto, ApplyTemplateVariables>
+  options?: MutationHookOptions<ContractDetailDto, ApplyTemplateVariables>,
 ) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, payload }: ApplyTemplateVariables) =>
-      contractApi.applyTemplate(id, payload),
+    mutationFn: ({ id, payload }: ApplyTemplateVariables) => contractApi.applyTemplate(id, payload),
     ...options,
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.DETAIL(variables.id) });

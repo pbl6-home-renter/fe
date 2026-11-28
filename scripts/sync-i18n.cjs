@@ -32,9 +32,7 @@ function sync() {
       const targetFile = path.join(targetDir, file);
 
       const sourceData = JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
-      const targetData = fs.existsSync(targetFile)
-        ? JSON.parse(fs.readFileSync(targetFile, 'utf8'))
-        : {};
+      const targetData = fs.existsSync(targetFile) ? JSON.parse(fs.readFileSync(targetFile, 'utf8')) : {};
 
       const synced = deepMerge(sourceData, targetData);
       fs.writeFileSync(targetFile, JSON.stringify(synced, null, 2) + '\n');
@@ -45,4 +43,3 @@ function sync() {
 }
 
 sync();
-

@@ -11,19 +11,14 @@ interface ContractDocumentsCardProps {
   onRefresh: () => void;
 }
 
-export const ContractDocumentsCard = ({
-  contract,
-  onRefresh,
-}: ContractDocumentsCardProps) => {
+export const ContractDocumentsCard = ({ contract, onRefresh }: ContractDocumentsCardProps) => {
   const { t } = useTranslation('contracts');
 
   return (
     <Card className="space-y-6 p-5">
       <div className="flex items-center gap-2 border-b border-rentify-divider pb-3">
         <FileCheck className="h-5 w-5 text-rentify-primary" />
-        <h2 className="font-semibold text-rentify-text-primary">
-          {t('detail.documentsTitle')}
-        </h2>
+        <h2 className="font-semibold text-rentify-text-primary">{t('detail.documentsTitle')}</h2>
       </div>
 
       <div className="space-y-6">
