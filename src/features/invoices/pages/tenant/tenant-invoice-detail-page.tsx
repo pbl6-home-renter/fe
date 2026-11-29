@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Divider } from '@/components/ui/divider';
 import { ROUTES } from '@/config/routes.config';
 import { formatDateTime, formatMonth, formatVnd } from '@/lib/utils/format';
+import { useAuth } from '@/features/auth/hooks/use-auth';
 import { LandlordLockedBadge } from '@/features/moderation/components/landlord-locked-badge';
 import { InvoiceBreakdownCard } from '../../components/invoice-breakdown-card';
 import { InvoiceOtherFeesCard } from '../../components/invoice-other-fees-card';
@@ -16,6 +17,7 @@ import { useTenantInvoiceDetail } from '../../hooks/use-tenant-invoice-detail';
 
 export const TenantInvoiceDetailPage = () => {
   const { t } = useTranslation('invoices');
+  const { isLocked } = useAuth();
   const { invoice, isLoading, isUnavailable, refetch } = useTenantInvoiceDetail();
 
   if (isLoading) {
@@ -46,7 +48,12 @@ export const TenantInvoiceDetailPage = () => {
 
   return (
     <div className="space-y-6">
-      <InvoicePaymentCard invoiceId={invoice.id} isLandlord={false} />
+      <InvoicePaymentCard
+        invoiceId={invoice.id}
+        isLandlord={false}
+        hidePaymentQr={Boolean(invoice.landlordLocked) || isLocked}
+        isAccountLocked={isLocked}
+      />
       <div className="space-y-2">
         <BackLink to={ROUTES.TENANT.INVOICES}>{t('detail.backToList')}</BackLink>
 

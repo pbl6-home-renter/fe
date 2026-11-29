@@ -4,7 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { useNotify } from '@/lib/notifications/use-notify';
 import { paymentInvoiceApi } from '../api/payment-invoice.api';
 
-export const useInvoicePayment = (invoiceId: string, isLandlord: boolean) => {
+export interface UseInvoicePaymentOptions {
+  hidePaymentQr?: boolean;
+  isAccountLocked?: boolean;
+}
+
+export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, options: UseInvoicePaymentOptions = {}) => {
+  const { hidePaymentQr = false, isAccountLocked = false } = options;
   const { t } = useTranslation('invoices');
   const notify = useNotify();
   const client = useQueryClient();
@@ -37,19 +43,19 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean) => {
   const qr = useQuery({
     queryKey: ['payment', invoiceId, 'qr'],
     queryFn: () => paymentInvoiceApi.qr(invoiceId),
-    enabled: qrOpen,
+    enabled: qrOpen && !hidePaymentQr,
     retry: false,
   });
   const review = useQuery({
     queryKey: ['payment', 'review'],
     queryFn: paymentInvoiceApi.review,
-    enabled: isLandlord,
+    enabled: isLandlord && !isAccountLocked,
     retry: false,
   });
   useEffect(() => {
-    if (qrOpen && summary.data?.remainingAmount !== undefined)
+    if (qrOpen && !hidePaymentQr && summary.data?.remainingAmount !== undefined)
       void client.invalidateQueries({ queryKey: ['payment', invoiceId, 'qr'] });
-  }, [client, invoiceId, qrOpen, summary.data?.remainingAmount]);
+  }, [client, hidePaymentQr, invoiceId, qrOpen, summary.data?.remainingAmount]);
   const refresh = () => {
     void client.invalidateQueries({ queryKey: ['payment', invoiceId] });
     void client.invalidateQueries({ queryKey: ['payment', 'review'] });
