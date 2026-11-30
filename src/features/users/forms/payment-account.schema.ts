@@ -1,7 +1,12 @@
 import { z } from 'zod';
 
 export const paymentAccountSchema = z.object({
-  bankCode: z.string().trim().min(2, 'validations.bankCodeRequired').max(30, 'validations.bankCodeLength'),
+  bankCode: z
+    .string()
+    .trim()
+    .min(1, 'validations.bankCodeRequired')
+    .min(2, 'validations.bankCodeLength')
+    .max(20, 'validations.bankCodeLength'),
   accountNumber: z
     .string()
     .trim()
