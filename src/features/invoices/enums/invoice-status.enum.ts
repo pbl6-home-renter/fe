@@ -1,6 +1,7 @@
 export const InvoiceStatus = {
   PENDING: 'pending',
   ISSUED: 'issued',
+  PAID: 'paid',
   VOID: 'void',
 } as const;
 

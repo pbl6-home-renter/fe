@@ -59,6 +59,7 @@
   "status": {
     "pending": "Pending",
     "issued": "Issued",
+    "paid": "Paid",
     "void": "Void"
   },
   "filters": {
@@ -86,6 +87,7 @@
     "generate": "Generate invoices",
     "issueSelected": "Issue ({{count}})",
     "issueOne": "Issue invoice",
+    "markPaid": "Confirm paid",
     "editOtherFees": "Edit other fees",
     "cancelInvoice": "Cancel invoice",
     "regeneratePeriod": "Regenerate this period",
@@ -139,6 +141,7 @@
     "notFoundDesc": "The invoice does not exist or you do not have permission to view it.",
     "periodValue": "Period {{period}}",
     "issuedAtValue": "Issued at {{date}}",
+    "paidAtValue": "Paid at {{date}}",
     "voidBannerTitle": "This invoice has been voided",
     "noVoidReason": "No cancellation reason provided.",
     "replacementTitle": "Replacement invoice",
@@ -215,6 +218,14 @@
     "reasonHelper": "Required, 1 to 500 characters.",
     "confirmButton": "Void invoice"
   },
+  "markPaidDialog": {
+    "title": "Mark invoice {{code}} as paid?",
+    "description": "Confirm that you have received full payment for this invoice outside the app.",
+    "descriptionWithAmount": "Confirm that you have received {{amount}} for this invoice outside the app.",
+    "warningTitle": "Notice",
+    "warningDescription": "Once marked as paid, this invoice is finalized and can no longer be voided or unmarked.",
+    "confirmButton": "Confirm paid"
+  },
   "validations": {
     "feeNameRequired": "Enter fee description.",
     "feeNameMax": "Description cannot exceed 100 characters.",
@@ -229,13 +240,16 @@
     "INVOICES_GENERATED": "Invoices generated for the selected period.",
     "INVOICE_UPDATED": "Invoice fees and note updated.",
     "INVOICES_ISSUE_REQUESTED": "Invoice issue request processed.",
-    "INVOICE_CANCELLED": "Invoice has been voided."
+    "INVOICE_CANCELLED": "Invoice has been voided.",
+    "INVOICE_MARKED_PAID": "Invoice has been marked as paid."
   },
   "apiErrors": {
     "INVOICE_NOT_FOUND": "Invoice not found.",
     "INVOICE_BUILDING_NOT_FOUND": "Building not found or you do not manage it.",
     "INVOICE_ALREADY_ISSUED": "Issued invoice cannot be modified.",
     "INVOICE_ALREADY_VOIDED": "This invoice has already been voided.",
+    "INVOICE_ALREADY_PAID": "This invoice is already marked as paid and cannot be voided.",
+    "INVOICE_NOT_ISSUED": "Only issued invoices can be marked as paid.",
     "INVOICE_NOT_PENDING": "This action is only allowed for pending invoices.",
     "TOTAL_NEGATIVE": "Invoice total cannot be negative. Check your discount items.",
     "IDEMPOTENCY_KEY_REUSED": "Idempotency key was reused for a different payload. Please retry.",

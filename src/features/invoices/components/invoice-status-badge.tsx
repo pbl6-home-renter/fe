@@ -9,13 +9,15 @@ export interface InvoiceStatusBadgeProps {
 
 const STATUS_VARIANT_MAP: Record<string, BadgeVariant> = {
   [InvoiceStatus.PENDING]: 'warning',
-  [InvoiceStatus.ISSUED]: 'success',
+  [InvoiceStatus.ISSUED]: 'primary',
+  [InvoiceStatus.PAID]: 'success',
   [InvoiceStatus.VOID]: 'default',
 };
 
-const STATUS_KEY_MAP: Record<string, 'status.pending' | 'status.issued' | 'status.void'> = {
+const STATUS_KEY_MAP: Record<string, 'status.pending' | 'status.issued' | 'status.paid' | 'status.void'> = {
   [InvoiceStatus.PENDING]: 'status.pending',
   [InvoiceStatus.ISSUED]: 'status.issued',
+  [InvoiceStatus.PAID]: 'status.paid',
   [InvoiceStatus.VOID]: 'status.void',
 };
 

@@ -8,6 +8,7 @@ import { InvoiceGenerateDialog } from '../components/invoice-generate-dialog';
 import { InvoiceGenerateResultDialog } from '../components/invoice-generate-result-dialog';
 import { InvoiceIssueDialog } from '../components/invoice-issue-dialog';
 import { InvoiceListTable } from '../components/invoice-list-table';
+import { InvoiceMarkPaidDialog } from '../components/invoice-mark-paid-dialog';
 import { useInvoiceList } from '../hooks/use-invoice-list';
 
 export const InvoiceListPage = () => {
@@ -34,6 +35,8 @@ export const InvoiceListPage = () => {
     issueDialogOpen,
     issueResult,
     isIssuing,
+    markPaidTarget,
+    isMarkingPaid,
     handleBuildingChange,
     handlePeriodChange,
     handleStatusChange,
@@ -45,6 +48,9 @@ export const InvoiceListPage = () => {
     handleOpenIssueDialog,
     handleConfirmIssue,
     handleCloseIssueDialog,
+    handleOpenMarkPaidDialog,
+    handleConfirmMarkPaid,
+    handleCloseMarkPaidDialog,
   } = useInvoiceList();
 
   const codeById = useMemo(() => {
@@ -93,6 +99,7 @@ export const InvoiceListPage = () => {
         onStatusChange={handleStatusChange}
         selectedInvoiceCount={isLocked ? 0 : selectedInvoiceIds.length}
         onOpenIssueDialog={handleOpenIssueDialog}
+        onMarkPaid={handleOpenMarkPaidDialog}
         isReadOnly={isLocked}
         isFiltered={isFiltered}
         onClearFilters={handleClearFilters}
@@ -126,6 +133,15 @@ export const InvoiceListPage = () => {
         codeById={codeById}
         onConfirm={handleConfirmIssue}
         onClose={handleCloseIssueDialog}
+      />
+
+      <InvoiceMarkPaidDialog
+        open={Boolean(markPaidTarget)}
+        invoiceCode={markPaidTarget?.code ?? ''}
+        totalAmount={markPaidTarget?.totalAmount}
+        isMarkingPaid={isMarkingPaid}
+        onConfirm={handleConfirmMarkPaid}
+        onClose={handleCloseMarkPaidDialog}
       />
     </div>
   );

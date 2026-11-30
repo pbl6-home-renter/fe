@@ -17,11 +17,13 @@ import type {
   InvoiceGenerateResponseDto,
   InvoiceIssueResponseDto,
   InvoiceListFilter,
+  InvoiceListItemDto,
   InvoiceSortField,
 } from '../types/invoices.dto';
 import { useGenerateInvoicesMutation } from './use-generate-invoices-mutation';
 import { useInvoicesQuery } from './use-invoices-query';
 import { useIssueInvoicesMutation } from './use-issue-invoices-mutation';
+import { useMarkInvoicePaidMutation } from './use-mark-invoice-paid-mutation';
 
 const PERIOD_REGEX = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -84,12 +86,14 @@ export const useInvoiceList = () => {
   const [, setSearchParams] = useSearchParams();
   const generateMutation = useGenerateInvoicesMutation();
   const issueMutation = useIssueInvoicesMutation();
+  const markPaidMutation = useMarkInvoicePaidMutation();
 
   const [generateDialogOpen, setGenerateDialogOpen] = useState(false);
   const [generateResult, setGenerateResult] = useState<InvoiceGenerateResponseDto | null>(null);
   const [issueDialogOpen, setIssueDialogOpen] = useState(false);
   const [idempotencyKey, setIdempotencyKey] = useState('');
   const [issueResult, setIssueResult] = useState<InvoiceIssueResponseDto | null>(null);
+  const [markPaidTarget, setMarkPaidTarget] = useState<InvoiceListItemDto | null>(null);
 
   const canGenerateDirectly = selectedBuildingId !== 'all' && Boolean(selectedPeriod);
   const isFiltered = selectedBuildingId !== 'all' || Boolean(selectedPeriod) || selectedStatus !== 'all';
@@ -191,6 +195,24 @@ export const useInvoiceList = () => {
     setIssueResult(null);
   };
 
+  const handleOpenMarkPaidDialog = useCallback((invoice: InvoiceListItemDto) => {
+    setMarkPaidTarget(invoice);
+  }, []);
+
+  const handleConfirmMarkPaid = () => {
+    if (!markPaidTarget) return;
+    markPaidMutation.mutate(markPaidTarget.id, {
+      onSuccess: () => {
+        setMarkPaidTarget(null);
+      },
+    });
+  };
+
+  const handleCloseMarkPaidDialog = () => {
+    if (markPaidMutation.isPending) return;
+    setMarkPaidTarget(null);
+  };
+
   return {
     tableState,
     invoices: query.data?.items ?? [],
@@ -212,6 +234,8 @@ export const useInvoiceList = () => {
     issueDialogOpen,
     issueResult,
     isIssuing: issueMutation.isPending,
+    markPaidTarget,
+    isMarkingPaid: markPaidMutation.isPending,
     handleBuildingChange,
     handlePeriodChange,
     handleStatusChange,
@@ -223,5 +247,8 @@ export const useInvoiceList = () => {
     handleOpenIssueDialog,
     handleConfirmIssue,
     handleCloseIssueDialog,
+    handleOpenMarkPaidDialog,
+    handleConfirmMarkPaid,
+    handleCloseMarkPaidDialog,
   };
 };
