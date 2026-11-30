@@ -139,7 +139,7 @@
     "lockReasonRequired": "Vui lòng nhập lý do khóa tài khoản",
     "lockReasonMax": "Lý do khóa không được vượt quá 500 ký tự",
     "bankCodeRequired": "Nhập mã ngân hàng.",
-    "bankCodeLength": "Mã ngân hàng phải từ 4 đến 20 ký tự.",
+    "bankCodeLength": "Mã ngân hàng phải từ 2 đến 20 ký tự.",
     "accountNumberRequired": "Nhập số tài khoản.",
     "accountNumberInvalid": "Số tài khoản chỉ gồm từ 6 đến 20 chữ số.",
     "accountNameRequired": "Nhập tên chủ tài khoản.",

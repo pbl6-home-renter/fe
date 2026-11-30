@@ -139,7 +139,7 @@
     "lockReasonRequired": "Please enter lock reason",
     "lockReasonMax": "Lock reason cannot exceed 500 characters",
     "bankCodeRequired": "Enter the bank code.",
-    "bankCodeLength": "Bank code must be between 4 and 20 characters.",
+    "bankCodeLength": "Bank code must be between 2 and 20 characters.",
     "accountNumberRequired": "Enter the account number.",
     "accountNumberInvalid": "Account number must be 6 to 20 digits.",
     "accountNameRequired": "Enter the account holder name.",
