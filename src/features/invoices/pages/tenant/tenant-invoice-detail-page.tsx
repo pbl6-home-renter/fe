@@ -13,6 +13,7 @@ import { InvoiceBreakdownCard } from '../../components/invoice-breakdown-card';
 import { InvoiceOtherFeesCard } from '../../components/invoice-other-fees-card';
 import { InvoicePaymentCard } from '../../components/invoice-payment-card';
 import { InvoiceStatusBadge } from '../../components/invoice-status-badge';
+import { InvoiceStatus } from '../../enums/invoice-status.enum';
 import { useTenantInvoiceDetail } from '../../hooks/use-tenant-invoice-detail';
 
 export const TenantInvoiceDetailPage = () => {
@@ -51,7 +52,7 @@ export const TenantInvoiceDetailPage = () => {
       <InvoicePaymentCard
         invoiceId={invoice.id}
         isLandlord={false}
-        hidePaymentQr={Boolean(invoice.landlordLocked) || isLocked}
+        hidePaymentQr={Boolean(invoice.landlordLocked) || isLocked || invoice.invoiceStatus === InvoiceStatus.PAID}
         isAccountLocked={isLocked}
       />
       <div className="space-y-2">
@@ -76,6 +77,7 @@ export const TenantInvoiceDetailPage = () => {
               <span>{t('detail.periodValue', { period: formatMonth(invoice.period) })}</span>
             </span>
             {invoice.issuedAt && <span>{t('detail.issuedAtValue', { date: formatDateTime(invoice.issuedAt) })}</span>}
+            {invoice.paidAt && <span>{t('detail.paidAtValue', { date: formatDateTime(invoice.paidAt) })}</span>}
           </div>
         </div>
       </div>

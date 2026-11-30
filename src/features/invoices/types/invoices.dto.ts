@@ -58,6 +58,7 @@ export interface InvoiceListItemDto extends BaseEntity {
   totalAmount: string;
   invoiceStatus: InvoiceStatus;
   issuedAt: string | null;
+  paidAt: string | null;
 }
 
 export interface InvoiceDetailDto extends InvoiceListItemDto {
@@ -155,6 +156,7 @@ export interface TenantInvoiceListItemDto {
   roomName: string;
   period: string;
   totalAmount: string;
-  invoiceStatus: typeof InvoiceStatus.ISSUED;
+  invoiceStatus: typeof InvoiceStatus.ISSUED | typeof InvoiceStatus.PAID;
   issuedAt: string;
+  paidAt: string | null;
 }

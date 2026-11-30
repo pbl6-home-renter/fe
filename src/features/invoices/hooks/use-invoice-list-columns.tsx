@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { ColumnDef } from '@tanstack/react-table';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ROUTES } from '@/config/routes.config';
@@ -11,7 +11,14 @@ import { InvoiceStatus } from '../enums/invoice-status.enum';
 import type { InvoiceListItemDto } from '../types/invoices.dto';
 import { InvoiceStatusBadge } from '../components/invoice-status-badge';
 
-export const useInvoiceListColumns = (): ColumnDef<InvoiceListItemDto, unknown>[] => {
+export interface UseInvoiceListColumnsOptions {
+  onMarkPaid?: (invoice: InvoiceListItemDto) => void;
+}
+
+export const useInvoiceListColumns = (
+  options: UseInvoiceListColumnsOptions = {},
+): ColumnDef<InvoiceListItemDto, unknown>[] => {
+  const { onMarkPaid } = options;
   const { t } = useTranslation('invoices');
   const navigate = useNavigate();
 
@@ -127,24 +134,39 @@ export const useInvoiceListColumns = (): ColumnDef<InvoiceListItemDto, unknown>[
         enableSorting: false,
         enableHiding: false,
         enableResizing: false,
-        size: 140,
+        size: 270,
         meta: { label: t('columns.actions'), align: 'right', pinnable: true, hideable: false },
-        cell: ({ row }) => (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="ml-auto gap-1.5 text-rentify-primary"
-            onClick={(event) => {
-              event.stopPropagation();
-              navigate(ROUTES.LANDLORD.INVOICE_DETAIL(row.original.id));
-            }}
-          >
-            <span>{t('actions.viewDetail')}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Button>
-        ),
+        cell: ({ row }) => {
+          const isIssued = row.original.invoiceStatus === InvoiceStatus.ISSUED;
+          return (
+            <div className="flex items-center justify-end gap-1.5" onClick={(event) => event.stopPropagation()}>
+              {isIssued && onMarkPaid && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="gap-1 whitespace-nowrap text-rentify-success border-rentify-success/30 hover:bg-rentify-success/10"
+                  onClick={() => onMarkPaid(row.original)}
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t('actions.markPaid')}</span>
+                </Button>
+              )}
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="gap-1.5 whitespace-nowrap text-rentify-primary"
+                onClick={() => navigate(ROUTES.LANDLORD.INVOICE_DETAIL(row.original.id))}
+              >
+                <span>{t('actions.viewDetail')}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            </div>
+          );
+        },
       },
     ],
-    [navigate, t],
+    [navigate, onMarkPaid, t],
   );
 };

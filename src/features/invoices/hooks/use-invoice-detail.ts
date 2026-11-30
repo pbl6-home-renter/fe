@@ -8,6 +8,7 @@ import type { InvoiceGenerateResponseDto, InvoiceIssueResponseDto } from '../typ
 import { useGenerateInvoicesMutation } from './use-generate-invoices-mutation';
 import { useInvoiceDetailQuery } from './use-invoice-detail-query';
 import { useIssueInvoicesMutation } from './use-issue-invoices-mutation';
+import { useMarkInvoicePaidMutation } from './use-mark-invoice-paid-mutation';
 
 export const useInvoiceDetail = () => {
   const { id = '' } = useParams<{ id: string }>();
@@ -22,6 +23,7 @@ export const useInvoiceDetail = () => {
 
   const otherFeesDialog = useDisclosure(false);
   const cancelDialog = useDisclosure(false);
+  const markPaidDialog = useDisclosure(false);
 
   const [issueDialogOpen, setIssueDialogOpen] = useState(false);
   const [idempotencyKey, setIdempotencyKey] = useState('');
@@ -30,6 +32,11 @@ export const useInvoiceDetail = () => {
 
   const issueMutation = useIssueInvoicesMutation();
   const generateMutation = useGenerateInvoicesMutation();
+  const markPaidMutation = useMarkInvoicePaidMutation({
+    onSuccess: () => {
+      markPaidDialog.close();
+    },
+  });
 
   const handleOpenIssueDialog = () => {
     setIdempotencyKey(crypto.randomUUID());
@@ -85,6 +92,16 @@ export const useInvoiceDetail = () => {
     setRegenerateResult(null);
   };
 
+  const handleConfirmMarkPaid = () => {
+    if (!invoice) return;
+    markPaidMutation.mutate(invoice.id);
+  };
+
+  const handleCloseMarkPaidDialog = () => {
+    if (markPaidMutation.isPending) return;
+    markPaidDialog.close();
+  };
+
   return {
     invoice,
     buildingId,
@@ -94,14 +111,18 @@ export const useInvoiceDetail = () => {
     isLoadingRoom: roomQuery.isLoading,
     otherFeesDialog,
     cancelDialog,
+    markPaidDialog,
     issueDialogOpen,
     issueResult,
     isIssuing: issueMutation.isPending,
+    isMarkingPaid: markPaidMutation.isPending,
     isRegenerating: generateMutation.isPending,
     regenerateResult,
     handleOpenIssueDialog,
     handleConfirmIssue,
     handleCloseIssueDialog,
+    handleConfirmMarkPaid,
+    handleCloseMarkPaidDialog,
     handleRegenerate,
     handleCloseRegenerateResult,
   };

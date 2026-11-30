@@ -59,6 +59,7 @@
   "status": {
     "pending": "Chờ phát hành",
     "issued": "Đã phát hành",
+    "paid": "Đã thu",
     "void": "Đã hủy"
   },
   "filters": {
@@ -86,6 +87,7 @@
     "generate": "Lập hóa đơn",
     "issueSelected": "Phát hành ({{count}})",
     "issueOne": "Phát hành hóa đơn",
+    "markPaid": "Xác nhận đã thu",
     "editOtherFees": "Sửa phí khác",
     "cancelInvoice": "Hủy hóa đơn",
     "regeneratePeriod": "Lập lại hóa đơn kỳ này",
@@ -139,6 +141,7 @@
     "notFoundDesc": "Hóa đơn không tồn tại hoặc bạn không có quyền xem.",
     "periodValue": "Kỳ {{period}}",
     "issuedAtValue": "Phát hành lúc {{date}}",
+    "paidAtValue": "Đã thu lúc {{date}}",
     "voidBannerTitle": "Hóa đơn đã bị hủy",
     "noVoidReason": "Không có lý do hủy cụ thể.",
     "replacementTitle": "Hóa đơn thay thế",
@@ -215,6 +218,14 @@
     "reasonHelper": "Bắt buộc từ 1 đến 500 ký tự.",
     "confirmButton": "Hủy hóa đơn"
   },
+  "markPaidDialog": {
+    "title": "Đánh dấu đã thu hóa đơn {{code}}?",
+    "description": "Xác nhận bạn đã nhận đủ tiền hóa đơn này ngoài ứng dụng.",
+    "descriptionWithAmount": "Xác nhận bạn đã nhận đủ {{amount}} cho hóa đơn này ngoài ứng dụng.",
+    "warningTitle": "Lưu ý",
+    "warningDescription": "Sau khi đánh dấu Đã thu, hóa đơn sẽ chuyển sang trạng thái hoàn tất và không thể hủy hoặc bỏ đánh dấu.",
+    "confirmButton": "Xác nhận đã thu"
+  },
   "validations": {
     "feeNameRequired": "Nhập nội dung khoản phí.",
     "feeNameMax": "Nội dung không vượt quá 100 ký tự.",
@@ -229,13 +240,16 @@
     "INVOICES_GENERATED": "Đã lập hóa đơn cho kỳ đã chọn.",
     "INVOICE_UPDATED": "Đã cập nhật phí khác và ghi chú hóa đơn.",
     "INVOICES_ISSUE_REQUESTED": "Đã xử lý yêu cầu phát hành hóa đơn.",
-    "INVOICE_CANCELLED": "Đã hủy hóa đơn."
+    "INVOICE_CANCELLED": "Đã hủy hóa đơn.",
+    "INVOICE_MARKED_PAID": "Đã đánh dấu hóa đơn là đã thu."
   },
   "apiErrors": {
     "INVOICE_NOT_FOUND": "Không tìm thấy hóa đơn.",
     "INVOICE_BUILDING_NOT_FOUND": "Không tìm thấy tòa nhà hoặc bạn không có quyền quản lý.",
     "INVOICE_ALREADY_ISSUED": "Hóa đơn đã phát hành, không thể chỉnh sửa.",
     "INVOICE_ALREADY_VOIDED": "Hóa đơn này đã bị hủy trước đó.",
+    "INVOICE_ALREADY_PAID": "Hóa đơn đã được đánh dấu đã thu, không thể hủy.",
+    "INVOICE_NOT_ISSUED": "Chỉ có thể đánh dấu đã thu với hóa đơn đã phát hành.",
     "INVOICE_NOT_PENDING": "Chỉ có thể thực hiện trên hóa đơn đang chờ phát hành.",
     "TOTAL_NEGATIVE": "Tổng hóa đơn không được âm. Kiểm tra lại các khoản giảm trừ.",
     "IDEMPOTENCY_KEY_REUSED": "Mã yêu cầu phát hành đã được dùng cho danh sách khác. Vui lòng thử lại.",

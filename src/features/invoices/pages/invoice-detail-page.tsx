@@ -12,6 +12,7 @@ import { InvoiceCancelDialog } from '../components/invoice-cancel-dialog';
 import { InvoiceDetailHeader } from '../components/invoice-detail-header';
 import { InvoiceGenerateResultDialog } from '../components/invoice-generate-result-dialog';
 import { InvoiceIssueDialog } from '../components/invoice-issue-dialog';
+import { InvoiceMarkPaidDialog } from '../components/invoice-mark-paid-dialog';
 import { InvoiceOtherFeesCard } from '../components/invoice-other-fees-card';
 import { InvoiceOtherFeesDialog } from '../components/invoice-other-fees-dialog';
 import { InvoicePaymentCard } from '../components/invoice-payment-card';
@@ -31,14 +32,18 @@ export const InvoiceDetailPage = () => {
     isLoadingRoom,
     otherFeesDialog,
     cancelDialog,
+    markPaidDialog,
     issueDialogOpen,
     issueResult,
     isIssuing,
+    isMarkingPaid,
     isRegenerating,
     regenerateResult,
     handleOpenIssueDialog,
     handleConfirmIssue,
     handleCloseIssueDialog,
+    handleConfirmMarkPaid,
+    handleCloseMarkPaidDialog,
     handleRegenerate,
     handleCloseRegenerateResult,
   } = useInvoiceDetail();
@@ -80,6 +85,7 @@ export const InvoiceDetailPage = () => {
       <InvoiceDetailHeader
         invoice={invoice}
         onIssue={isLocked ? undefined : handleOpenIssueDialog}
+        onMarkPaid={isLocked ? undefined : markPaidDialog.open}
         onCancel={isLocked ? undefined : cancelDialog.open}
       />
 
@@ -148,6 +154,15 @@ export const InvoiceDetailPage = () => {
         invoiceId={invoice.id}
         invoiceCode={invoice.code}
         onClose={cancelDialog.close}
+      />
+
+      <InvoiceMarkPaidDialog
+        open={markPaidDialog.isOpen}
+        invoiceCode={invoice.code}
+        totalAmount={invoice.totalAmount}
+        isMarkingPaid={isMarkingPaid}
+        onConfirm={handleConfirmMarkPaid}
+        onClose={handleCloseMarkPaidDialog}
       />
 
       <InvoiceIssueDialog
