@@ -9,6 +9,7 @@ export const useMarkNotificationReadMutation = (
   const client = useQueryClient();
   return useMutation({
     mutationFn: notificationApi.markRead,
+    meta: { skipGlobalLoading: true },
     ...options,
     onSuccess: async (...args) => {
       const [{ id, readAt }] = args;

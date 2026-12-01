@@ -30,17 +30,15 @@ export const LoadingOverlay = ({
       aria-busy="true"
       aria-live="polite"
       className={cn(
-        isFixed ? 'fixed inset-0 z-50' : 'absolute inset-0 z-20',
-        'flex flex-col items-center justify-center bg-rentify-surface/70 p-4',
+        isFixed ? 'fixed inset-0 z-[100] cursor-wait select-none' : 'absolute inset-0 z-20 cursor-wait select-none',
+        'flex flex-col items-center justify-center gap-3 bg-rentify-surface/45 p-4',
         blur && 'backdrop-blur-xs',
         className,
       )}
       {...props}
     >
-      <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-rentify-divider bg-rentify-surface p-5 shadow-card">
-        <LoadingSpinner size="lg" color="primary" />
-        {message && <p className="text-sm font-medium text-rentify-text-primary text-center max-w-xs">{message}</p>}
-      </div>
+      <LoadingSpinner size="lg" color="primary" />
+      {message && <p className="text-sm font-medium text-rentify-text-primary text-center max-w-xs">{message}</p>}
     </div>
   );
 };

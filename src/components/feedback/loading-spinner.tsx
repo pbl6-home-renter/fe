@@ -13,9 +13,15 @@ export interface LoadingSpinnerProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const sizeClasses: Record<SpinnerSize, string> = {
-  sm: 'w-4 h-4',
-  md: 'w-6 h-6',
-  lg: 'w-10 h-10',
+  sm: 'h-5 w-5',
+  md: 'h-8 w-8',
+  lg: 'h-20 w-20',
+};
+
+const dotSizeClasses: Record<SpinnerSize, string> = {
+  sm: 'h-1.5 w-1.5',
+  md: 'h-2 w-2',
+  lg: 'h-3.5 w-3.5',
 };
 
 const colorClasses: Record<SpinnerColor, string> = {
@@ -25,6 +31,8 @@ const colorClasses: Record<SpinnerColor, string> = {
   current: 'text-current',
 };
 
+const DOT_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315] as const;
+
 export const LoadingSpinner = ({ size = 'md', color = 'primary', className, label, ...props }: LoadingSpinnerProps) => {
   const { t } = useTranslation('common');
   const accessibleLabel = label ?? t('loading');
@@ -33,23 +41,27 @@ export const LoadingSpinner = ({ size = 'md', color = 'primary', className, labe
     <span
       role="status"
       aria-label={accessibleLabel}
-      className={cn('inline-flex items-center justify-center shrink-0', className)}
+      className={cn(
+        'relative inline-flex items-center justify-center shrink-0',
+        sizeClasses[size],
+        colorClasses[color],
+        className,
+      )}
       {...props}
     >
-      <svg
-        className={cn('animate-spin motion-reduce:animate-none', sizeClasses[size], colorClasses[color])}
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3.5" />
-        <path
-          className="opacity-90"
-          fill="currentColor"
-          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-        />
-      </svg>
+      {DOT_ANGLES.map((angle, index) => (
+        <span
+          key={angle}
+          aria-hidden="true"
+          className="absolute inset-0 flex justify-center"
+          style={{ transform: `rotate(${angle}deg)` }}
+        >
+          <span
+            className={cn('ui-dot-spinner rounded-full bg-current', dotSizeClasses[size])}
+            style={{ animationDelay: `${-(DOT_ANGLES.length - index) * 0.13}s` }}
+          />
+        </span>
+      ))}
       <span className="sr-only">{accessibleLabel}</span>
     </span>
   );
