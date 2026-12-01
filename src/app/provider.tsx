@@ -3,6 +3,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { I18nextProvider } from 'react-i18next';
 import { LazyMotion, MotionConfig } from 'motion/react';
 import { Toaster } from 'sonner';
+import { GlobalMutationOverlay } from '@/components/feedback/global-mutation-overlay';
 import { queryClient } from '@/lib/query/query-client';
 import { i18n } from '@/i18n/i18n';
 import { useCurrentUserQuery } from '@/features/auth/hooks/use-current-user-query';
@@ -30,6 +31,7 @@ export const AppProvider = ({ children }: AppProviderProps) => {
             </AuthSessionInitializer>
           </LazyMotion>
         </MotionConfig>
+        <GlobalMutationOverlay />
         <Toaster richColors position="top-right" closeButton />
       </QueryClientProvider>
     </I18nextProvider>

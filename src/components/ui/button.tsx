@@ -1,6 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
-import { LoadingSpinner, type SpinnerColor, type SpinnerSize } from '@/components/feedback/loading-spinner';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -30,16 +29,7 @@ const SIZE_STYLES: Record<ButtonSize, string> = {
   lg: 'text-base px-6 py-3 gap-2.5 min-h-[48px]',
 };
 
-const SPINNER_SIZES: Record<ButtonSize, SpinnerSize> = { sm: 'sm', md: 'sm', lg: 'md' };
 const CONTENT_GAPS: Record<ButtonSize, string> = { sm: 'gap-1.5', md: 'gap-2', lg: 'gap-2.5' };
-
-const SPINNER_COLORS: Record<ButtonVariant, SpinnerColor> = {
-  primary: 'white',
-  secondary: 'primary',
-  outline: 'primary',
-  ghost: 'primary',
-  danger: 'white',
-};
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'primary', size = 'md', isLoading = false, className = '', disabled, children, ...props }, ref) => {
@@ -53,14 +43,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={isLoading}
         {...props}
       >
-        <span className={cn('inline-flex items-center justify-center', CONTENT_GAPS[size], isLoading && 'opacity-0')}>
-          {children}
-        </span>
-        {isLoading && (
-          <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-            <LoadingSpinner size={SPINNER_SIZES[size]} color={SPINNER_COLORS[variant]} />
-          </span>
-        )}
+        <span className={cn('inline-flex items-center justify-center', CONTENT_GAPS[size])}>{children}</span>
       </button>
     );
   },

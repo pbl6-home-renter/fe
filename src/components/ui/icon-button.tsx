@@ -1,6 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
-import { LoadingSpinner } from '@/components/feedback/loading-spinner';
 
 export type IconButtonVariant = 'ghost' | 'outline' | 'primary' | 'secondary';
 export type IconButtonSize = 'sm' | 'md' | 'lg';
@@ -43,12 +42,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
         aria-busy={isLoading}
         {...props}
       >
-        <span className={isLoading ? 'opacity-0' : undefined}>{children}</span>
-        {isLoading && (
-          <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-            <LoadingSpinner size="sm" color={variant === 'primary' ? 'white' : 'primary'} />
-          </span>
-        )}
+        <span>{children}</span>
       </button>
     );
   },

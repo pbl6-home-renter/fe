@@ -29,6 +29,7 @@ export const useMarkReadMutation = (
   const client = useQueryClient();
   return useMutation({
     mutationFn: ({ conversationId, sequence }: MarkReadVariables) => chatApi.markRead(conversationId, sequence),
+    meta: { skipGlobalLoading: true },
     ...options,
     onSuccess: async (...args) => {
       const [, variables] = args;
