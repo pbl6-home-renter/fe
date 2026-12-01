@@ -170,5 +170,12 @@
     "roomOccupied": "Occupied",
     "roomAvailable": "Available",
     "roomMaintenance": "Maintenance"
+  },
+  "postUnlock": {
+    "title": "Account unlocked",
+    "description": "Your account has just been unlocked. Please review your invoices, contracts, and room statuses.",
+    "unpaidInvoices": "Uncollected invoices",
+    "activeContracts": "Active contracts",
+    "dismiss": "Got it"
   }
 }
