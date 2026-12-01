@@ -51,6 +51,7 @@ export const CHAT_SOCKET_EVENTS = {
   MESSAGE_RECEIVED: 'chat:message-received',
   READ_UPDATED: 'conversation:read-updated',
   MEMBER_READ: 'conversation:member-read',
+  MEMBER_LOCK_UPDATED: 'conversation:member-lock-updated',
   TYPING: 'conversation:typing',
   ACCESS_REVOKED: 'conversation:access-revoked',
   AVAILABLE: 'conversation:available',

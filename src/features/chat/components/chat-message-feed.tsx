@@ -116,6 +116,9 @@ export const ChatMessageFeed = (props: ChatMessageFeedProps) => {
                 {showDate && <DateSeparator date={date} locale={locale} />}
                 <ChatMessageItem
                   kind="message"
+                  senderIsLocked={
+                    props.members?.some((member) => member.userId === message.senderUserId && member.isLocked) ?? false
+                  }
                   message={message}
                   senderAvatarUrl={
                     (message.senderUserId ? avatarByUserId.get(message.senderUserId) : undefined) ??

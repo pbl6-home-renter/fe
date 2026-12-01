@@ -160,5 +160,6 @@
   "openFile": "Open file",
   "downloadFile": "Download file",
   "fileUnavailable": "Unable to load file",
-  "retryFile": "Try again"
+  "retryFile": "Try again",
+  "accountLocked": "Account locked"
 }

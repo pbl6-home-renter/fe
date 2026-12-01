@@ -34,6 +34,8 @@ import { CHAT_GROUP_TITLE_MAX_LENGTH } from '../constants/chat.constants';
 import type { ConversationMember } from '../types/chat.dto';
 import { useGroupManagement } from '../hooks/use-group-management';
 
+import { ChatLockedUserLabel } from './chat-locked-user-label';
+
 interface GroupInfoPanelProps {
   conversationId: string;
   currentUserId?: string;
@@ -411,8 +413,9 @@ const MemberRow = ({ member, isSelf, canManage, canDemote, isBusy, onRoleChange,
     <li className="group flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-rentify-background">
       <UserAvatar name={member.displayName} src={member.avatarUrl} size="md" />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium">
-          {member.displayName}
+        <span className="flex items-center gap-1.5 text-sm font-medium">
+          <span className="truncate">{member.displayName}</span>
+          {member.isLocked && <ChatLockedUserLabel />}
           {isSelf && <span className="font-normal text-rentify-text-secondary"> · {t('groupInfo.you')}</span>}
         </span>
         <span

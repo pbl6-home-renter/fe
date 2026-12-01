@@ -160,5 +160,6 @@
   "openFile": "Mở tệp",
   "downloadFile": "Tải tệp xuống",
   "fileUnavailable": "Không thể tải tệp",
-  "retryFile": "Thử lại"
+  "retryFile": "Thử lại",
+  "accountLocked": "Tài khoản đã bị khóa"
 }

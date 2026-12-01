@@ -119,6 +119,7 @@ export interface ConversationSummary extends BaseEntity {
 }
 
 export interface ConversationMember extends BaseEntity {
+  isLocked: boolean;
   conversationId: string;
   userId: string | null;
   displayName: string;

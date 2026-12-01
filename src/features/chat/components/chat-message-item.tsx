@@ -1,4 +1,4 @@
-﻿import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { AlertCircle, Reply } from 'lucide-react';
 import { UserAvatar } from '@/features/users/components/user-avatar';
 import { Button } from '@/components/ui/button';
@@ -12,9 +12,12 @@ import { isSameCluster } from '../utils/chat-message-cluster';
 import { ChatAttachment } from './chat-attachment';
 import { ChatReadReceipt, type ChatReader } from './chat-read-receipt';
 
+import { ChatLockedUserLabel } from './chat-locked-user-label';
+
 type ChatMessageItemProps =
   | {
       kind: 'message';
+      senderIsLocked?: boolean;
       message: ChatMessage;
       /** Sender's current avatar (members first, so messages pushed over the socket get it too). */
       senderAvatarUrl?: string | null;
@@ -79,7 +82,7 @@ const PersistedMessageItem = (props: Extract<ChatMessageItemProps, { kind: 'mess
   const startsCluster = !isSameCluster(props.previousMessage, message);
   const endsCluster = !isSameCluster(message, props.nextMessage);
   const corners = bubbleCorners(isOwn, startsCluster, endsCluster);
-  const showName = props.isGroup && !isOwn && startsCluster;
+  const showName = startsCluster && ((props.isGroup && !isOwn) || props.senderIsLocked);
   const hasImage =
     (message.type === 'image' || message.type === 'video' || message.type === 'file') && Boolean(message.mediaId);
   const text = hasImage ? message.content : formatChatMessage(message, t);
@@ -118,8 +121,9 @@ const PersistedMessageItem = (props: Extract<ChatMessageItemProps, { kind: 'mess
       )}
       <div className={cn('flex min-w-0 max-w-[min(36rem,78%)] flex-col', isOwn ? 'items-end' : 'items-start')}>
         {showName && (
-          <span className="mb-1 max-w-full truncate px-3 text-xs font-medium text-rentify-text-secondary">
-            {message.senderName}
+          <span className="mb-1 flex max-w-full items-center gap-1.5 px-3 text-xs font-medium text-rentify-text-secondary">
+            <span className="truncate">{message.senderName}</span>
+            {props.senderIsLocked && <ChatLockedUserLabel />}
           </span>
         )}
         {message.replyTo && (
