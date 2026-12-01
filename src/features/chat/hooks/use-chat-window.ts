@@ -221,6 +221,12 @@ export const useChatWindow = ({
         };
       });
     };
+    const onMemberLockUpdated = (event: unknown) => {
+      if (!isConversationSocketEvent(event) || event.conversationId !== conversationId) return;
+      // Silent invalidation: REST owns the current state; do not toast or change permissions.
+      void client.invalidateQueries({ queryKey: chatKeys.detail(conversationId), exact: true });
+    };
+    socket.on(CHAT_SOCKET_EVENTS.MEMBER_LOCK_UPDATED, onMemberLockUpdated);
     socket.on(CHAT_SOCKET_EVENTS.MESSAGE_CREATED, onMessage);
     socket.on(CHAT_SOCKET_EVENTS.MESSAGE_RECEIVED, onMessageReceived);
     socket.on(CHAT_SOCKET_EVENTS.ACCESS_REVOKED, onRevoked);
@@ -230,6 +236,7 @@ export const useChatWindow = ({
     return () => {
       logRealtimeDebug('info', 'emit conversation:leave', { conversationId });
       socket.emit(CHAT_SOCKET_EVENTS.LEAVE, { conversationId });
+      socket.off(CHAT_SOCKET_EVENTS.MEMBER_LOCK_UPDATED, onMemberLockUpdated);
       socket.off(CHAT_SOCKET_EVENTS.MESSAGE_CREATED, onMessage);
       socket.off(CHAT_SOCKET_EVENTS.MESSAGE_RECEIVED, onMessageReceived);
       socket.off(CHAT_SOCKET_EVENTS.ACCESS_REVOKED, onRevoked);
