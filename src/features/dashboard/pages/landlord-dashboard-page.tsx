@@ -3,6 +3,7 @@ import { ROUTES } from '@/config/routes.config';
 import { BuildingCreateModal } from '@/features/buildings/components/building-create-modal';
 import { LandlordDashboardEmptyState } from '../components/landlord-dashboard-empty-state';
 import { LandlordDashboardFullState } from '../components/landlord-dashboard-full-state';
+import { LandlordPostUnlockBanner } from '../components/landlord/landlord-post-unlock-banner';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/feedback/skeleton';
 import { ErrorState } from '@/components/feedback/error-state';
@@ -97,6 +98,8 @@ export const LandlordDashboardPage = () => {
 
   return (
     <>
+      <LandlordPostUnlockBanner />
+
       {metrics.total === 0 ? (
         <LandlordDashboardEmptyState onOpenCreateModal={handleOpenCreateModal} />
       ) : (

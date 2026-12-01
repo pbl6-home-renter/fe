@@ -170,5 +170,12 @@
     "roomOccupied": "Đang thuê",
     "roomAvailable": "Phòng trống",
     "roomMaintenance": "Bảo trì"
+  },
+  "postUnlock": {
+    "title": "Tài khoản đã được mở khóa",
+    "description": "Tài khoản của bạn vừa được mở khóa. Hãy kiểm tra lại hóa đơn, hợp đồng và tình trạng phòng.",
+    "unpaidInvoices": "Hóa đơn chưa thu",
+    "activeContracts": "Hợp đồng đang hiệu lực",
+    "dismiss": "Đã xem"
   }
 }
