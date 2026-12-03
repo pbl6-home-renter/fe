@@ -1,13 +1,40 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { useDisclosure } from '@/hooks/use-disclosure';
+import { useDraftInvoiceRegenerateHint } from './use-draft-invoice-regenerate-hint';
 import { useMeterReadingMatrix } from './use-meter-reading-matrix';
 import { useSingleMeterReadingModal } from './use-single-meter-reading-modal';
 import { MeterType } from '../enums/meter-type.enum';
 import type { RoomReadingRowState } from '../types/meter-reading.dto';
 
 export const useMeterReadingPage = () => {
-  const matrix = useMeterReadingMatrix();
-  const singleModal = useSingleMeterReadingModal(matrix.clearCellEdit);
+  const checkDraftInvoiceRef = useRef<(roomId?: string) => void>(() => {});
+
+  const matrix = useMeterReadingMatrix({
+    onExistingReadingUpdated: () => checkDraftInvoiceRef.current(),
+  });
+
+  const draftInvoiceHint = useDraftInvoiceRegenerateHint({
+    buildingId: matrix.selectedBuildingId,
+    period: matrix.selectedPeriod,
+  });
+
+  useEffect(() => {
+    checkDraftInvoiceRef.current = (roomId?: string) => {
+      draftInvoiceHint.checkAfterReadingUpdated(roomId);
+    };
+  }, [draftInvoiceHint]);
+
+  const handleSingleModalSuccess = useCallback(
+    (roomId: string, type: MeterType, isUpdate: boolean) => {
+      matrix.clearCellEdit(roomId, type);
+      if (isUpdate) {
+        draftInvoiceHint.checkAfterReadingUpdated(roomId);
+      }
+    },
+    [draftInvoiceHint, matrix],
+  );
+
+  const singleModal = useSingleMeterReadingModal(handleSingleModalSuccess);
 
   const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
   const { isOpen: isPreviewOpen, open: openPreviewDialog, close: closePreviewDialog } = useDisclosure(false);
@@ -45,6 +72,7 @@ export const useMeterReadingPage = () => {
 
   return {
     ...matrix,
+    draftInvoiceHint,
     singleModal,
     previewImageUrl,
     isPreviewOpen,

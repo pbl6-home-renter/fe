@@ -15,7 +15,12 @@ import { MeterType } from '../enums/meter-type.enum';
 import { buildMatrixState, type UserEditsMap } from '../utils/matrix-state.helper';
 import type { BulkMeterReadingItemRequestDto, CellOcrSuccessData } from '../types/meter-reading.dto';
 
-export const useMeterReadingMatrix = () => {
+export interface UseMeterReadingMatrixOptions {
+  onExistingReadingUpdated?: () => void;
+}
+
+export const useMeterReadingMatrix = (options?: UseMeterReadingMatrixOptions) => {
+  const onExistingReadingUpdated = options?.onExistingReadingUpdated;
   const { t } = useTranslation('meterReadings');
   const notify = useNotify();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -141,8 +146,11 @@ export const useMeterReadingMatrix = () => {
   }, []);
 
   const bulkCreateMutation = useBulkCreateMeterReadingsMutation({
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       setUserEdits({});
+      if (variables.updateItems && variables.updateItems.length > 0) {
+        onExistingReadingUpdated?.();
+      }
     },
   });
 

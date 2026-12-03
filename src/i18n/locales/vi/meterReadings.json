@@ -36,7 +36,8 @@
     "capturePhoto": "Chụp ảnh công tơ",
     "viewPhoto": "Xem ảnh minh chứng",
     "retake": "Chụp lại",
-    "refresh": "Làm mới"
+    "refresh": "Làm mới",
+    "openDraftInvoices": "Mở hóa đơn nháp"
   },
   "modal": {
     "singleTitle": "Nhập chỉ số - {{room}}",
@@ -53,7 +54,8 @@
     "noBuildingsDesc": "Vui lòng tạo tòa nhà trước khi quản lý chỉ số điện nước.",
     "noImageAvailable": "Không có ảnh minh chứng để hiển thị.",
     "noBaseline": "Chưa có chỉ số bàn giao",
-    "noUnsavedChanges": "Không có chỉ số mới nào cần lưu."
+    "noUnsavedChanges": "Không có chỉ số mới nào cần lưu.",
+    "draftInvoiceRegenerateTitle": "Cần sinh lại hóa đơn nháp"
   },
   "errors": {
     "readingRequired": "Vui lòng nhập chỉ số",
@@ -67,7 +69,8 @@
   },
   "messages": {
     "singleRecordedSuccess": "Đã lưu chỉ số thành công",
-    "bulkRecordedSuccess": "Đã lưu chỉ số thành công cho {{count}} phòng"
+    "bulkRecordedSuccess": "Đã lưu chỉ số thành công cho {{count}} phòng",
+    "draftInvoiceNeedsRegenerate": "Hóa đơn nháp kỳ này cần sinh lại để cập nhật."
   },
   "apiSuccess": {
     "METER_READING_CREATED": "Đã ghi nhận chỉ số thành công",

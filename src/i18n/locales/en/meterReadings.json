@@ -36,7 +36,8 @@
     "capturePhoto": "Capture Meter Photo",
     "viewPhoto": "View Evidence Photo",
     "retake": "Retake",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "openDraftInvoices": "Open draft invoices"
   },
   "modal": {
     "singleTitle": "Enter Reading - {{room}}",
@@ -53,7 +54,8 @@
     "noBuildingsDesc": "Please create a building before managing meter readings.",
     "noImageAvailable": "No evidence image available to display.",
     "noBaseline": "No baseline reading available",
-    "noUnsavedChanges": "No new meter readings to save."
+    "noUnsavedChanges": "No new meter readings to save.",
+    "draftInvoiceRegenerateTitle": "Draft invoice needs regeneration"
   },
   "errors": {
     "readingRequired": "Please enter a reading value",
@@ -67,7 +69,8 @@
   },
   "messages": {
     "singleRecordedSuccess": "Meter reading saved successfully",
-    "bulkRecordedSuccess": "Successfully saved meter readings for {{count}} rooms"
+    "bulkRecordedSuccess": "Successfully saved meter readings for {{count}} rooms",
+    "draftInvoiceNeedsRegenerate": "Draft invoice for this period needs to be regenerated to apply the updated reading."
   },
   "apiSuccess": {
     "METER_READING_CREATED": "Meter reading recorded successfully",
