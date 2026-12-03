@@ -30,6 +30,9 @@ export interface InvoiceLineDto {
   prorateRatio: string;
   amount: string;
   tierDetail?: InvoiceTierDetailDto[];
+  previousReading?: string | null;
+  currentReading?: string | null;
+  evidenceMediaIds?: string[];
 }
 
 export interface InvoiceOtherFeeDto {
@@ -63,6 +66,8 @@ export interface InvoiceListItemDto extends BaseEntity {
 
 export interface InvoiceDetailDto extends InvoiceListItemDto {
   landlordLocked?: boolean;
+  rentUnitPrice?: string | null;
+  rentProrateRatio?: string | null;
   rentAmount: string;
   breakdown: InvoiceLineDto[];
   otherFees: InvoiceOtherFeeDto[];

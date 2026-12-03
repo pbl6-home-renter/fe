@@ -63,7 +63,9 @@ const createDraftFromCell = (
   };
 };
 
-export const useSingleMeterReadingModal = (onSuccessCallback?: (roomId: string, type: MeterType) => void) => {
+export const useSingleMeterReadingModal = (
+  onSuccessCallback?: (roomId: string, type: MeterType, isUpdate: boolean) => void,
+) => {
   const { t } = useTranslation('meterReadings');
   const { isOpen, open: openDialog, close: closeDialog } = useDisclosure(false);
 
@@ -73,9 +75,9 @@ export const useSingleMeterReadingModal = (onSuccessCallback?: (roomId: string, 
   const [formError, setFormError] = useState<string | null>(null);
 
   const handleSaveSuccess = useCallback(
-    (savedId: string, savedType: MeterType) => {
+    (savedId: string, savedType: MeterType, isUpdate: boolean) => {
       if (baseTarget) {
-        onSuccessCallback?.(baseTarget.roomId, savedType);
+        onSuccessCallback?.(baseTarget.roomId, savedType, isUpdate);
       }
 
       const otherType = savedType === MeterType.ELECTRICITY ? MeterType.WATER : MeterType.ELECTRICITY;
@@ -107,13 +109,13 @@ export const useSingleMeterReadingModal = (onSuccessCallback?: (roomId: string, 
 
   const createMutation = useCreateMeterReadingMutation({
     onSuccess: (data, variables) => {
-      handleSaveSuccess(data.id, variables.payload.type);
+      handleSaveSuccess(data.id, variables.payload.type, false);
     },
   });
 
   const updateMutation = useUpdateMeterReadingMutation({
     onSuccess: (data) => {
-      handleSaveSuccess(data.id, activeType);
+      handleSaveSuccess(data.id, activeType, true);
     },
   });
 

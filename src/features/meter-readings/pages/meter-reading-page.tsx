@@ -1,9 +1,13 @@
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Gauge, RefreshCw } from 'lucide-react';
+import { Gauge, Receipt, RefreshCw } from 'lucide-react';
+import { AlertBanner } from '@/components/feedback/alert-banner';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/feedback/empty-state';
 import { ErrorState } from '@/components/feedback/error-state';
 import { PageHeader } from '@/components/ui/page-header';
+import { ROUTES } from '@/config/routes.config';
+import { InvoiceStatus } from '@/features/invoices/enums/invoice-status.enum';
 import { useMeterReadingPage } from '../hooks/use-meter-reading-page';
 import { MeterReadingFilterBar } from '../components/meter-reading-filter-bar';
 import { MeterReadingTable } from '../components/meter-reading-table';
@@ -12,6 +16,7 @@ import { MeterReadingImagePreviewDialog } from '../components/meter-reading-imag
 
 export const MeterReadingPage = () => {
   const { t } = useTranslation('meterReadings');
+  const navigate = useNavigate();
 
   const {
     buildings,
@@ -28,6 +33,7 @@ export const MeterReadingPage = () => {
     handleReadingChange,
     handleCellOcrSuccess,
     handleSaveBulk,
+    draftInvoiceHint,
     singleModal,
     previewImageUrl,
     isPreviewOpen,
@@ -35,6 +41,13 @@ export const MeterReadingPage = () => {
     handleClosePreview,
     handleOpenSingleModal,
   } = useMeterReadingPage();
+
+  const handleOpenDraftInvoices = () => {
+    const search = new URLSearchParams({ status: InvoiceStatus.PENDING });
+    if (selectedBuildingId) search.set('buildingId', selectedBuildingId);
+    if (selectedPeriod) search.set('period', selectedPeriod);
+    navigate(`${ROUTES.LANDLORD.INVOICES}?${search.toString()}`);
+  };
 
   if (!isLoading && isError && buildings.length === 0) {
     return (
@@ -86,6 +99,29 @@ export const MeterReadingPage = () => {
         onSaveBulk={handleSaveBulk}
         isSaving={isSaving}
       />
+
+      {draftInvoiceHint.isVisible && (
+        <AlertBanner
+          variant="warning"
+          title={t('warnings.draftInvoiceRegenerateTitle')}
+          dismissible
+          onDismiss={draftInvoiceHint.dismiss}
+          action={
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleOpenDraftInvoices}
+              className="gap-1.5 bg-rentify-surface"
+            >
+              <Receipt className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('actions.openDraftInvoices')}</span>
+            </Button>
+          }
+        >
+          <span className="text-sm">{t('messages.draftInvoiceNeedsRegenerate')}</span>
+        </AlertBanner>
+      )}
 
       {/* Body Table */}
       <MeterReadingTable
