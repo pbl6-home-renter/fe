@@ -8,6 +8,11 @@ export const USERS_QUERY_KEYS = {
   DETAIL: (id: string) => [...USERS_QUERY_KEYS.ALL, 'detail', id] as const,
 };
 
+export const PAYMENT_ACCOUNT_QUERY_KEYS = {
+  ALL: ['payment', 'receiving-account'] as const,
+  CURRENT: (userId?: string | null) => [...PAYMENT_ACCOUNT_QUERY_KEYS.ALL, userId ?? 'anonymous'] as const,
+};
+
 export const ALLOWED_USER_SORTS: readonly UserSortField[] = ['createdAt', 'name', 'email'];
 export const DEFAULT_USER_SORT = { id: 'createdAt', desc: true };
 
