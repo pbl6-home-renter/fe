@@ -1,10 +1,22 @@
 {
   "paymentAccount": {
     "title": "SePay receiving account",
-    "description": "Enter a test account created in SePay Test Mode. Rentify verifies it before enabling QR payments.",
-    "verified": "Verified {{bank}} · {{name}}",
-    "verifySave": "Verify and save",
-    "saved": "Receiving account saved"
+    "description": "Enter a test account created in SePay Test Mode. Rentify verifies it with SePay before enabling QR payments.",
+    "verifiedBadge": "Verified",
+    "unconfiguredBadge": "Not configured",
+    "verified": "Verified: {{bank}} · {{name}}",
+    "verifiedAccountNumber": "Account number: {{accountNumber}}",
+    "unconfiguredTitle": "No receiving account connected",
+    "unconfiguredDesc": "Enter your SePay Test Mode bank code and account number below to verify and enable QR collections.",
+    "lockedTitle": "Read-only while account is locked",
+    "lockedNotice": "Your account is currently locked, so you can only view your existing receiving account.",
+    "verifyErrorTitle": "Could not verify receiving account",
+    "loadErrorTitle": "Could not load receiving account",
+    "loadErrorDesc": "An error occurred while loading your SePay account configuration. Please try again.",
+    "bankCodeHint": "Enter the bank code from SePay Test Mode (e.g., VCB, MBBank, ACB).",
+    "bankCodePlaceholder": "Example: VCB",
+    "accountNumberPlaceholder": "Example: 0123456789",
+    "verifySave": "Verify and save"
   },
   "list": {
     "title": "User Management",
@@ -199,7 +211,8 @@
     "USER_UPDATED": "User information updated successfully",
     "USER_ACCOUNT_LOCKED": "User account locked successfully",
     "USER_ACCOUNT_UNLOCKED": "User account unlocked successfully",
-    "CURRENT_USER_PROFILE_UPDATED": "Profile changes saved."
+    "CURRENT_USER_PROFILE_UPDATED": "Profile changes saved.",
+    "PAYMENT_RECEIVING_ACCOUNT_SAVED": "Receiving account verified and saved."
   },
   "apiErrors": {
     "USER_NOT_FOUND": "User not found in system",
@@ -212,6 +225,9 @@
     "USER_DELETE_HAS_ACTIVE_CONTRACT": "Cannot delete: user has active rental contracts",
     "DUPLICATE_PHONE": "This phone number is already registered",
     "USER_UPDATE_PAYOUT_NOT_ALLOWED": "Only landlord accounts can configure a payout account.",
+    "PAYMENT_ACCOUNT_UNAVAILABLE": "No active bank account found in SePay Test Mode, or the account only supports virtual accounts (VA-only). Please check the bank code and account number.",
+    "PAYMENT_ACCOUNT_ALREADY_ASSIGNED": "This bank account is already connected to another landlord.",
+    "DEPENDENCY_UNAVAILABLE": "Unable to reach SePay for verification right now. Your current receiving account remains unchanged; please try again later.",
     "FORBIDDEN": "You do not have permission to perform this action"
   }
 }

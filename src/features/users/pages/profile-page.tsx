@@ -6,6 +6,7 @@ import { ProfileAvatarCard } from '../components/profile-avatar-card';
 import { ProfileFormCard } from '../components/profile-form-card';
 import { PaymentAccountCard } from '../components/payment-account-card';
 import { Role } from '@/types/role';
+import { UserStatus } from '@/types/user';
 import { useMyProfileQuery } from '../hooks/use-my-profile-query';
 
 export const ProfilePage = () => {
@@ -54,7 +55,7 @@ export const ProfilePage = () => {
           <ProfileFormCard key={user.id} user={user} />
         </div>
       </div>
-      {user.role === Role.LANDLORD && <PaymentAccountCard />}
+      {user.role === Role.LANDLORD && <PaymentAccountCard isLocked={user.status === UserStatus.LOCKED} />}
     </div>
   );
 };

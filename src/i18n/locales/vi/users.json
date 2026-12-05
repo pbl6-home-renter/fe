@@ -1,10 +1,22 @@
 {
   "paymentAccount": {
     "title": "Tài khoản nhận tiền SePay",
-    "description": "Nhập tài khoản thử đã tạo trong SePay Test Mode. Rentify xác minh trước khi bật QR.",
-    "verified": "Đã xác minh {{bank}} · {{name}}",
-    "verifySave": "Xác minh và lưu",
-    "saved": "Đã lưu tài khoản nhận tiền"
+    "description": "Nhập tài khoản thử đã tạo trong SePay Test Mode. Rentify xác minh với SePay trước khi bật thanh toán QR.",
+    "verifiedBadge": "Đã xác minh",
+    "unconfiguredBadge": "Chưa cấu hình",
+    "verified": "Đã xác minh: {{bank}} · {{name}}",
+    "verifiedAccountNumber": "Số tài khoản: {{accountNumber}}",
+    "unconfiguredTitle": "Chưa kết nối tài khoản nhận tiền",
+    "unconfiguredDesc": "Nhập mã ngân hàng và số tài khoản SePay Test Mode bên dưới để xác minh và kích hoạt nhận thanh toán QR.",
+    "lockedTitle": "Không thể thay đổi khi tài khoản bị khóa",
+    "lockedNotice": "Tài khoản của bạn đang bị khóa nên chỉ có thể xem thông tin tài khoản nhận tiền hiện tại.",
+    "verifyErrorTitle": "Xác minh tài khoản nhận tiền chưa thành công",
+    "loadErrorTitle": "Không tải được thông tin tài khoản nhận tiền",
+    "loadErrorDesc": "Đã có lỗi xảy ra khi tải cấu hình tài khoản SePay. Vui lòng thử lại.",
+    "bankCodeHint": "Nhập mã ngân hàng theo SePay Test Mode (ví dụ: VCB, MBBank, ACB).",
+    "bankCodePlaceholder": "Ví dụ: VCB",
+    "accountNumberPlaceholder": "Ví dụ: 0123456789",
+    "verifySave": "Xác minh và lưu"
   },
   "list": {
     "title": "Quản lý người dùng",
@@ -199,7 +211,8 @@
     "USER_UPDATED": "Cập nhật thông tin người dùng thành công",
     "USER_ACCOUNT_LOCKED": "Đã khóa tài khoản người dùng thành công",
     "USER_ACCOUNT_UNLOCKED": "Đã mở khóa tài khoản người dùng thành công",
-    "CURRENT_USER_PROFILE_UPDATED": "Đã lưu thay đổi hồ sơ cá nhân."
+    "CURRENT_USER_PROFILE_UPDATED": "Đã lưu thay đổi hồ sơ cá nhân.",
+    "PAYMENT_RECEIVING_ACCOUNT_SAVED": "Đã xác minh và lưu tài khoản nhận tiền thành công."
   },
   "apiErrors": {
     "USER_NOT_FOUND": "Không tìm thấy người dùng trong hệ thống",
@@ -212,6 +225,9 @@
     "USER_DELETE_HAS_ACTIVE_CONTRACT": "Không thể xóa: người dùng đang có hợp đồng thuê còn hiệu lực",
     "DUPLICATE_PHONE": "Số điện thoại này đã được đăng ký bởi tài khoản khác",
     "USER_UPDATE_PAYOUT_NOT_ALLOWED": "Chỉ tài khoản chủ nhà mới được cấu hình tài khoản nhận tiền.",
+    "PAYMENT_ACCOUNT_UNAVAILABLE": "Không tìm thấy tài khoản ngân hàng hoạt động trên SePay Test Mode hoặc tài khoản chỉ hỗ trợ tài khoản ảo (VA-only). Vui lòng kiểm tra lại mã ngân hàng và số tài khoản.",
+    "PAYMENT_ACCOUNT_ALREADY_ASSIGNED": "Tài khoản ngân hàng này đã được liên kết với một chủ nhà khác.",
+    "DEPENDENCY_UNAVAILABLE": "Không thể kết nối tới SePay để xác minh lúc này. Cấu hình tài khoản hiện tại của bạn vẫn được giữ nguyên, vui lòng thử lại sau.",
     "FORBIDDEN": "Bạn không có quyền thực hiện thao tác này"
   }
 }
