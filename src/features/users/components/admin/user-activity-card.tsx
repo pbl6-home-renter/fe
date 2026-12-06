@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Activity, Building2, CreditCard, Lock, ShieldCheck, UserCheck } from 'lucide-react';
+import { Activity, Building2, Lock, ShieldCheck, UserCheck } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertBanner } from '@/components/feedback/alert-banner';
 import { Skeleton } from '@/components/feedback/skeleton';
@@ -34,33 +34,17 @@ export const UserActivityCard = ({ user }: { user: UserDetailAdminDto }) => {
 
       <CardContent className="space-y-5 pt-2">
         {isLandlord && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex items-center gap-3 rounded-xl border border-rentify-divider bg-rentify-surface-container-low p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rentify-primary-container text-rentify-primary">
-                <Building2 className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-xs text-rentify-text-secondary">{t('detail.managedBuildings')}</p>
-                {buildingsQuery.isLoading ? (
-                  <Skeleton className="mt-1 h-6 w-12 rounded" />
-                ) : (
-                  <p className="text-lg font-bold text-rentify-text-primary tabular-nums">{buildingCount}</p>
-                )}
-              </div>
+          <div className="flex items-center gap-3 rounded-xl border border-rentify-divider bg-rentify-surface-container-low p-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rentify-primary-container text-rentify-primary">
+              <Building2 className="h-5 w-5" />
             </div>
-
-            <div className="flex items-center gap-3 rounded-xl border border-rentify-divider bg-rentify-surface-container-low p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rentify-primary-container text-rentify-primary">
-                <CreditCard className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs text-rentify-text-secondary">{t('detail.payoutStatus')}</p>
-                <p className="truncate text-sm font-semibold text-rentify-text-primary">
-                  {user.payoutAccount
-                    ? t('detail.payoutConfigured', { bank: user.payoutAccount.bankCode })
-                    : t('detail.payoutNotConfigured')}
-                </p>
-              </div>
+            <div>
+              <p className="text-xs text-rentify-text-secondary">{t('detail.managedBuildings')}</p>
+              {buildingsQuery.isLoading ? (
+                <Skeleton className="mt-1 h-6 w-12 rounded" />
+              ) : (
+                <p className="text-lg font-bold text-rentify-text-primary tabular-nums">{buildingCount}</p>
+              )}
             </div>
           </div>
         )}

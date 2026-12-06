@@ -14,12 +14,6 @@ export const isValidUserStatus = (value: unknown): value is UserStatus => {
   return typeof value === 'string' && (value === UserStatus.ACTIVE || value === UserStatus.LOCKED);
 };
 
-export interface PayoutAccount {
-  bankCode: string;
-  accountNumber: string;
-  accountName: string;
-}
-
 export interface User extends BaseEntity {
   phone: string;
   email: string;
@@ -27,7 +21,6 @@ export interface User extends BaseEntity {
   role: Role;
   status: UserStatus;
   avatarUrl?: string | null;
-  payoutAccount?: PayoutAccount | null;
   lockReason?: string | null;
   lockedAt?: string | null;
 }

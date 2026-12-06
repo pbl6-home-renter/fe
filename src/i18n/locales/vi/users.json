@@ -29,17 +29,12 @@
     "managedBuildings": "Tòa nhà quản lý",
     "activeContracts": "Hợp đồng đang hiệu lực",
     "tenantContracts": "Hợp đồng thuê đang có",
-    "payoutStatus": "Tài khoản nhận tiền",
-    "payoutConfigured": "Đã thiết lập ({{bank}})",
-    "payoutNotConfigured": "Chưa thiết lập",
     "tenantRoleTitle": "Khách tìm kiếm & thuê phòng",
     "tenantRoleDesc": "Tài khoản tìm kiếm phòng trọ, thực hiện thuê và thanh toán tiền phòng.",
     "adminSystemTitle": "Quản trị viên hệ thống",
     "adminSystemDesc": "Tài khoản có toàn quyền quản trị và vận hành hệ sinh thái Rentify.",
-    "payoutAccountTitle": "Tài khoản nhận tiền (Payout Account)",
     "bankCode": "Ngân hàng",
     "accountNumber": "Số tài khoản",
-    "accountName": "Tên chủ tài khoản",
     "lockDetailsTitle": "Chi tiết khóa tài khoản",
     "lockedAt": "Thời điểm khóa",
     "noLockReason": "Không có lý do cụ thể",
@@ -153,9 +148,7 @@
     "bankCodeRequired": "Nhập mã ngân hàng.",
     "bankCodeLength": "Mã ngân hàng phải từ 2 đến 20 ký tự.",
     "accountNumberRequired": "Nhập số tài khoản.",
-    "accountNumberInvalid": "Số tài khoản chỉ gồm từ 6 đến 20 chữ số.",
-    "accountNameRequired": "Nhập tên chủ tài khoản.",
-    "accountNameMax": "Tên chủ tài khoản không vượt quá 254 ký tự."
+    "accountNumberInvalid": "Số tài khoản chỉ gồm từ 6 đến 20 chữ số."
   },
   "profile": {
     "title": "Hồ sơ cá nhân",
@@ -173,19 +166,14 @@
     },
     "sections": {
       "personalInfo": "Thông tin tài khoản",
-      "personalInfoDesc": "Cập nhật họ tên và số điện thoại liên hệ chính thức của bạn.",
-      "payoutAccount": "Tài khoản nhận tiền",
-      "payoutAccountDesc": "Thông tin ngân hàng dùng để nhận tiền thanh toán từ khách thuê."
+      "personalInfoDesc": "Cập nhật họ tên và số điện thoại liên hệ chính thức của bạn."
     },
     "fields": {
       "emailReadOnlyHint": "Email đăng nhập là thông tin định danh cố định, không thể thay đổi."
     },
     "placeholders": {
       "name": "Ví dụ: Lê Văn An",
-      "phone": "Ví dụ: 0901234567",
-      "bankCode": "Ví dụ: 970422",
-      "accountNumber": "Ví dụ: 9876543210",
-      "accountName": "Ví dụ: LE VAN AN"
+      "phone": "Ví dụ: 0901234567"
     },
     "conflict": {
       "title": "Thông tin vừa thay đổi ở phiên khác",
@@ -193,7 +181,6 @@
       "reloadAction": "Tải lại dữ liệu mới"
     },
     "actions": {
-      "clearPayout": "Xóa tài khoản ngân hàng",
       "discardChanges": "Hủy thay đổi",
       "saveChanges": "Lưu thay đổi"
     },
@@ -224,7 +211,6 @@
     "USER_DELETE_ALREADY_DELETED": "Tài khoản này đã bị xóa từ trước",
     "USER_DELETE_HAS_ACTIVE_CONTRACT": "Không thể xóa: người dùng đang có hợp đồng thuê còn hiệu lực",
     "DUPLICATE_PHONE": "Số điện thoại này đã được đăng ký bởi tài khoản khác",
-    "USER_UPDATE_PAYOUT_NOT_ALLOWED": "Chỉ tài khoản chủ nhà mới được cấu hình tài khoản nhận tiền.",
     "PAYMENT_ACCOUNT_UNAVAILABLE": "Không tìm thấy tài khoản ngân hàng hoạt động trên SePay Test Mode hoặc tài khoản chỉ hỗ trợ tài khoản ảo (VA-only). Vui lòng kiểm tra lại mã ngân hàng và số tài khoản.",
     "PAYMENT_ACCOUNT_ALREADY_ASSIGNED": "Tài khoản ngân hàng này đã được liên kết với một chủ nhà khác.",
     "DEPENDENCY_UNAVAILABLE": "Không thể kết nối tới SePay để xác minh lúc này. Cấu hình tài khoản hiện tại của bạn vẫn được giữ nguyên, vui lòng thử lại sau.",

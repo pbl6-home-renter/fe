@@ -1,6 +1,6 @@
 import type { BaseEntity, PaginationParams } from '@/types/api';
 import type { Role } from '@/types/role';
-import type { PayoutAccount, User, UserStatus } from '@/types/user';
+import type { User, UserStatus } from '@/types/user';
 
 export type UserSortField = 'createdAt' | 'name' | 'email';
 
@@ -23,7 +23,6 @@ export interface UserListAdminItemDto extends BaseEntity {
 export interface UserDetailAdminDto extends UserListAdminItemDto {
   lockReason: string | null;
   lockedAt: string | null;
-  payoutAccount: PayoutAccount | null;
   buildingCount: number | null;
   activeContractCount: number | null;
 }
@@ -68,5 +67,4 @@ export interface UserUpdateMeRequestDto {
 export interface UserUpdateMeResponseDto extends BaseEntity {
   name: string;
   phone: string;
-  payoutAccount: PayoutAccount | null;
 }
