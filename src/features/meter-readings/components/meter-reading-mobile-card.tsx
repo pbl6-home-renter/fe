@@ -63,6 +63,7 @@ export const MeterReadingMobileCard = ({
             ocrValue={row.electricity.ocrValue}
             ocrConfidence={row.electricity.ocrConfidence}
             isSaved={row.electricity.isSaved}
+            hasBaselineOnly={row.electricity.isBaseline}
             onReadingChange={(val) => onReadingChange(row.roomId, MeterType.ELECTRICITY, val)}
             onOcrSuccess={(data) => onCellOcrSuccess(row.roomId, MeterType.ELECTRICITY, data)}
             onViewImage={onViewImage}
@@ -87,6 +88,7 @@ export const MeterReadingMobileCard = ({
             ocrValue={row.water.ocrValue}
             ocrConfidence={row.water.ocrConfidence}
             isSaved={row.water.isSaved}
+            hasBaselineOnly={row.water.isBaseline}
             onReadingChange={(val) => onReadingChange(row.roomId, MeterType.WATER, val)}
             onOcrSuccess={(data) => onCellOcrSuccess(row.roomId, MeterType.WATER, data)}
             onViewImage={onViewImage}
