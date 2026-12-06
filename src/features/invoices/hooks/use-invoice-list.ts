@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useMyBuildingsQuery } from '@/features/buildings/hooks/use-my-buildings-query';
 import { useMyRoomsQuery } from '@/features/rooms/hooks/use-my-rooms-query';
 import { useDataTableState } from '@/hooks/use-data-table-state';
+import { createUuid } from '@/lib/utils/uuid';
 import {
   ALLOWED_INVOICE_SORTS,
   DEFAULT_INVOICE_COLUMN_PINNING,
@@ -164,7 +165,7 @@ export const useInvoiceList = () => {
 
   const handleOpenIssueDialog = () => {
     if (selectedInvoiceIds.length === 0) return;
-    setIdempotencyKey(crypto.randomUUID());
+    setIdempotencyKey(createUuid());
     setIssueResult(null);
     setIssueDialogOpen(true);
   };
