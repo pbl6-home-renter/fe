@@ -21,6 +21,7 @@
     "water": "Nước"
   },
   "status": {
+    "baselineOnly": "Đã lưu chỉ số đầu kỳ. Nhập chỉ số chốt kỳ để lập hóa đơn.",
     "saved": "Đã lưu",
     "processingOcr": "Đang nhận diện...",
     "photoAttached": "Đã đính kèm ảnh"

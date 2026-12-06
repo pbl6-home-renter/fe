@@ -21,6 +21,7 @@
     "water": "Water"
   },
   "status": {
+    "baselineOnly": "Opening reading saved. Enter the closing reading to generate an invoice.",
     "saved": "Saved",
     "processingOcr": "Recognizing...",
     "photoAttached": "Photo attached"

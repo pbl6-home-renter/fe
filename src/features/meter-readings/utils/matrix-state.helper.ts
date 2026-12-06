@@ -10,12 +10,16 @@ interface RoomItem {
 export type UserEditsMap = Record<string, Partial<Record<MeterType, Partial<MeterCellState>>>>;
 
 const resolveCell = (
-  currentServer?: MeterReadingDto,
+  currentPeriodReading?: MeterReadingDto,
   prevServer?: MeterReadingDto,
   edit?: Partial<MeterCellState>,
 ): MeterCellState => {
-  const hasPreviousReading = Boolean(prevServer);
-  const previousReading = currentServer?.previousReading || prevServer?.currentReading || '0';
+  // A handover baseline is the opening value, not the billable closing reading.
+  const baseline = currentPeriodReading?.isBaseline ? currentPeriodReading : undefined;
+  const currentServer = baseline ? undefined : currentPeriodReading;
+  const hasPreviousReading = Boolean(baseline || prevServer || currentServer);
+  const previousReading =
+    baseline?.currentReading ?? currentServer?.previousReading ?? prevServer?.currentReading ?? '0';
   const currentReading = edit?.currentReading !== undefined ? edit.currentReading : currentServer?.currentReading || '';
 
   const serverMediaId = currentServer?.evidenceMediaId || currentServer?.evidenceMediaIds?.[0] || null;
@@ -34,7 +38,7 @@ const resolveCell = (
   return {
     existingId: currentServer?.id || null,
     hasPreviousReading,
-    isBaseline: Boolean(currentServer?.isBaseline),
+    isBaseline: Boolean(baseline),
     previousReading,
     currentReading,
     consumption: calculateConsumption(currentReading, previousReading),
@@ -56,11 +60,8 @@ export const buildMatrixState = (
   previousReadings: MeterReadingDto[],
   userEdits: UserEditsMap,
 ): Record<string, RoomReadingRowState> => {
-  const currentMap = new Map<string, MeterReadingDto>();
-  currentReadings.forEach((r) => currentMap.set(`${r.roomId}:${r.type}`, r));
-
-  const prevMap = new Map<string, MeterReadingDto>();
-  previousReadings.forEach((r) => prevMap.set(`${r.roomId}:${r.type}`, r));
+  const currentMap = indexReadings(currentReadings);
+  const prevMap = indexReadings(previousReadings);
 
   const next: Record<string, RoomReadingRowState> = {};
   for (const room of rooms) {
@@ -80,4 +81,14 @@ export const buildMatrixState = (
     };
   }
   return next;
+};
+
+const indexReadings = (readings: MeterReadingDto[]): Map<string, MeterReadingDto> => {
+  const byMeter = new Map<string, MeterReadingDto>();
+  for (const reading of readings) {
+    const key = `${reading.roomId}:${reading.type}`;
+    // Both records can exist in the first period; API order must not select the baseline over the closing value.
+    if (!byMeter.has(key) || !reading.isBaseline) byMeter.set(key, reading);
+  }
+  return byMeter;
 };

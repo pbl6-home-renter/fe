@@ -67,6 +67,7 @@ export const MeterReadingTable = ({
           ocrValue={cell.ocrValue}
           ocrConfidence={cell.ocrConfidence}
           isSaved={cell.isSaved}
+          hasBaselineOnly={cell.isBaseline}
           onReadingChange={(val) => onReadingChange(row.roomId, type, val)}
           onOcrSuccess={(data) => onCellOcrSuccess(row.roomId, type, data)}
           onViewImage={onViewImage}
