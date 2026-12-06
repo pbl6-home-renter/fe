@@ -23,6 +23,9 @@ export const useContractActivateStep = ({ contract, onRefresh }: UseContractActi
   const isActive = contract.status === ContractStatus.ACTIVE;
 
   const activateMutation = useActivateContractMutation({
+    onError: () => {
+      setIsActivateDialogOpen(false);
+    },
     onSuccess: () => {
       setIsActivateDialogOpen(false);
       onRefresh();
