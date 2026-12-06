@@ -236,7 +236,7 @@
     },
     "profile": {
       "title": "Personal Profile",
-      "desc": "Manage account information, security, and payout bank account"
+      "desc": "Manage account information, security, and receiving account"
     },
     "settings": {
       "title": "Settings & Account",

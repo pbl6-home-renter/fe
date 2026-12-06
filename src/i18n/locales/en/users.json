@@ -29,17 +29,12 @@
     "managedBuildings": "Managed Buildings",
     "activeContracts": "Active Contracts",
     "tenantContracts": "Active Lease Contracts",
-    "payoutStatus": "Payout Account",
-    "payoutConfigured": "Configured ({{bank}})",
-    "payoutNotConfigured": "Not configured",
     "tenantRoleTitle": "Tenant",
     "tenantRoleDesc": "Account for browsing rental listings, booking rooms, and managing rental payments.",
     "adminSystemTitle": "System Administrator",
     "adminSystemDesc": "Account has full administration and operational privileges in Rentify.",
-    "payoutAccountTitle": "Payout Account",
     "bankCode": "Bank Code",
     "accountNumber": "Account Number",
-    "accountName": "Account Holder",
     "lockDetailsTitle": "Account Lock Details",
     "lockedAt": "Locked At",
     "noLockReason": "No reason specified",
@@ -153,9 +148,7 @@
     "bankCodeRequired": "Enter the bank code.",
     "bankCodeLength": "Bank code must be between 2 and 20 characters.",
     "accountNumberRequired": "Enter the account number.",
-    "accountNumberInvalid": "Account number must be 6 to 20 digits.",
-    "accountNameRequired": "Enter the account holder name.",
-    "accountNameMax": "Account holder name cannot exceed 254 characters."
+    "accountNumberInvalid": "Account number must be 6 to 20 digits."
   },
   "profile": {
     "title": "Personal profile",
@@ -173,19 +166,14 @@
     },
     "sections": {
       "personalInfo": "Account information",
-      "personalInfoDesc": "Update your display name and primary contact phone number.",
-      "payoutAccount": "Payout account",
-      "payoutAccountDesc": "Bank account used to receive rental payments from tenants."
+      "personalInfoDesc": "Update your display name and primary contact phone number."
     },
     "fields": {
       "emailReadOnlyHint": "Your login email is a permanent identifier and cannot be changed."
     },
     "placeholders": {
       "name": "Example: Le Van An",
-      "phone": "Example: 0901234567",
-      "bankCode": "Example: 970422",
-      "accountNumber": "Example: 9876543210",
-      "accountName": "Example: LE VAN AN"
+      "phone": "Example: 0901234567"
     },
     "conflict": {
       "title": "Profile changed elsewhere",
@@ -193,7 +181,6 @@
       "reloadAction": "Reload latest data"
     },
     "actions": {
-      "clearPayout": "Clear bank account",
       "discardChanges": "Discard changes",
       "saveChanges": "Save changes"
     },
@@ -224,7 +211,6 @@
     "USER_DELETE_ALREADY_DELETED": "This account is already deleted",
     "USER_DELETE_HAS_ACTIVE_CONTRACT": "Cannot delete: user has active rental contracts",
     "DUPLICATE_PHONE": "This phone number is already registered",
-    "USER_UPDATE_PAYOUT_NOT_ALLOWED": "Only landlord accounts can configure a payout account.",
     "PAYMENT_ACCOUNT_UNAVAILABLE": "No active bank account found in SePay Test Mode, or the account only supports virtual accounts (VA-only). Please check the bank code and account number.",
     "PAYMENT_ACCOUNT_ALREADY_ASSIGNED": "This bank account is already connected to another landlord.",
     "DEPENDENCY_UNAVAILABLE": "Unable to reach SePay for verification right now. Your current receiving account remains unchanged; please try again later.",
