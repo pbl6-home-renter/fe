@@ -37,8 +37,11 @@ export const contractApi = {
   updateContract: (id: string, payload: ContractUpdateRequestDto): Promise<ContractDetailDto> =>
     http.patch<ContractDetailDto>(`/contracts/${id}`, payload),
 
-  activateContract: (id: string, payload: ContractActivateRequestDto): Promise<ContractDetailDto> =>
-    http.post<ContractDetailDto>(`/contracts/${id}/activate-contract`, payload),
+  activateContract: (
+    id: string,
+    payload: ContractActivateRequestDto,
+    options?: { skipErrorToast?: boolean },
+  ): Promise<ContractDetailDto> => http.post<ContractDetailDto>(`/contracts/${id}/activate-contract`, payload, options),
 
   getContractTemplates: (params?: ListParams): Promise<Paginated<ContractTemplateListItemDto>> =>
     http.getPage<ContractTemplateListItemDto>('/contract-templates', params),

@@ -1,4 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { getErrorMessage } from '@/lib/api/errors';
+import { useNotify } from '@/lib/notifications/use-notify';
 import type { MutationHookOptions } from '@/lib/query/types';
 import { contractApi } from '../api/contract.api';
 import { CONTRACT_QUERY_KEYS } from '../constants/contract.constants';
@@ -15,10 +17,17 @@ export const useActivateContractMutation = (
   options?: MutationHookOptions<ContractDetailDto, ActivateContractVariables>,
 ) => {
   const queryClient = useQueryClient();
+  const notify = useNotify();
 
   return useMutation({
-    mutationFn: ({ id, payload }: ActivateContractVariables) => contractApi.activateContract(id, payload),
+    // Report errors after the caller closes the confirmation, without a duplicate interceptor toast.
+    mutationFn: ({ id, payload }: ActivateContractVariables) =>
+      contractApi.activateContract(id, payload, { skipErrorToast: true }),
     ...options,
+    onError: async (error, variables, onMutateResult, context) => {
+      await options?.onError?.(error, variables, onMutateResult, context);
+      notify.error(getErrorMessage(error));
+    },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.ALL });
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.DETAIL(variables.id) });
