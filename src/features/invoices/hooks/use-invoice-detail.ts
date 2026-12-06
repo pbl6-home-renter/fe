@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ROUTES } from '@/config/routes.config';
+import { createUuid } from '@/lib/utils/uuid';
 import { useRoomQuery } from '@/features/rooms/hooks/use-room-query';
 import { useDisclosure } from '@/hooks/use-disclosure';
 import { InvoiceStatus } from '../enums/invoice-status.enum';
@@ -39,7 +40,7 @@ export const useInvoiceDetail = () => {
   });
 
   const handleOpenIssueDialog = () => {
-    setIdempotencyKey(crypto.randomUUID());
+    setIdempotencyKey(createUuid());
     setIssueResult(null);
     setIssueDialogOpen(true);
   };

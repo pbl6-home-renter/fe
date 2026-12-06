@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useNotify } from '@/lib/notifications/use-notify';
+import { createUuid } from '@/lib/utils/uuid';
 import { paymentInvoiceApi } from '../api/payment-invoice.api';
 
 export interface UseInvoicePaymentOptions {
@@ -26,9 +27,9 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   const [adjustingReceiptId, setAdjustingReceiptId] = useState<string | null>(null);
   const [adjustmentDelta, setAdjustmentDelta] = useState('');
   const [adjustmentReason, setAdjustmentReason] = useState('');
-  const manualKey = useRef(crypto.randomUUID());
-  const refundKey = useRef(crypto.randomUUID());
-  const adjustmentKey = useRef(crypto.randomUUID());
+  const manualKey = useRef(createUuid());
+  const refundKey = useRef(createUuid());
+  const adjustmentKey = useRef(createUuid());
   const summary = useQuery({
     queryKey: ['payment', invoiceId, 'summary'],
     queryFn: () => paymentInvoiceApi.summary(invoiceId),
@@ -74,7 +75,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
         manualKey.current,
       ),
     onSuccess: () => {
-      manualKey.current = crypto.randomUUID();
+      manualKey.current = createUuid();
       setAmount('');
       setNote('');
       setExternalBankCode('');
@@ -91,7 +92,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
         refundKey.current,
       ),
     onSuccess: () => {
-      refundKey.current = crypto.randomUUID();
+      refundKey.current = createUuid();
       setRefundAmount('');
       setRefundReason('');
       refresh();
@@ -110,7 +111,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
     mutationFn: () =>
       paymentInvoiceApi.adjust(adjustingReceiptId!, adjustmentDelta, adjustmentReason, adjustmentKey.current),
     onSuccess: () => {
-      adjustmentKey.current = crypto.randomUUID();
+      adjustmentKey.current = createUuid();
       setAdjustingReceiptId(null);
       setAdjustmentDelta('');
       setAdjustmentReason('');
