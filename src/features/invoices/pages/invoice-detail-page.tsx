@@ -137,9 +137,13 @@ export const InvoiceDetailPage = () => {
         </div>
       </div>
 
-      {invoice.invoiceStatus === InvoiceStatus.ISSUED && (
-        <InvoicePaymentCard invoiceId={invoice.id} isLandlord hidePaymentQr={isLocked} isAccountLocked={isLocked} />
-      )}
+      <InvoicePaymentCard
+        invoiceId={invoice.id}
+        invoiceStatus={invoice.invoiceStatus}
+        isLandlord
+        hidePaymentQr={isLocked}
+        isAccountLocked={isLocked}
+      />
 
       <InvoiceOtherFeesDialog
         open={otherFeesDialog.isOpen}
