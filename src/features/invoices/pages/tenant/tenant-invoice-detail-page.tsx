@@ -49,12 +49,6 @@ export const TenantInvoiceDetailPage = () => {
 
   return (
     <div className="space-y-6">
-      <InvoicePaymentCard
-        invoiceId={invoice.id}
-        isLandlord={false}
-        hidePaymentQr={Boolean(invoice.landlordLocked) || isLocked || invoice.invoiceStatus === InvoiceStatus.PAID}
-        isAccountLocked={isLocked}
-      />
       <div className="space-y-2">
         <BackLink to={ROUTES.TENANT.INVOICES}>{t('detail.backToList')}</BackLink>
 
@@ -81,6 +75,14 @@ export const TenantInvoiceDetailPage = () => {
           </div>
         </div>
       </div>
+
+      <InvoicePaymentCard
+        invoiceId={invoice.id}
+        invoiceStatus={invoice.invoiceStatus}
+        isLandlord={false}
+        hidePaymentQr={Boolean(invoice.landlordLocked) || isLocked || invoice.invoiceStatus === InvoiceStatus.PAID}
+        isAccountLocked={isLocked}
+      />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">

@@ -5,12 +5,25 @@ import type {
   TenantInvoiceListParams,
   TenantInvoiceSortField,
 } from '../types/invoices.dto';
+import type { PaymentHistoryQueryParams } from '../types/payment-invoice.dto';
 
 export const INVOICES_QUERY_KEYS = {
   ALL: ['invoices'] as const,
   LIST: (params?: InvoiceListParams) => [...INVOICES_QUERY_KEYS.ALL, 'list', params] as const,
   MY_LIST: (params?: TenantInvoiceListParams) => [...INVOICES_QUERY_KEYS.ALL, 'my-list', params] as const,
   DETAIL: (id: string) => [...INVOICES_QUERY_KEYS.ALL, 'detail', id] as const,
+};
+
+export const INVOICE_PAYMENT_QUERY_KEYS = {
+  ALL: ['payment'] as const,
+  BY_INVOICE: (invoiceId: string) => [...INVOICE_PAYMENT_QUERY_KEYS.ALL, 'invoice', invoiceId] as const,
+  SUMMARY: (invoiceId: string) => [...INVOICE_PAYMENT_QUERY_KEYS.BY_INVOICE(invoiceId), 'summary'] as const,
+  QR: (invoiceId: string) => [...INVOICE_PAYMENT_QUERY_KEYS.BY_INVOICE(invoiceId), 'qr'] as const,
+  HISTORY: (invoiceId: string, params?: PaymentHistoryQueryParams) =>
+    params
+      ? ([...INVOICE_PAYMENT_QUERY_KEYS.BY_INVOICE(invoiceId), 'history', params] as const)
+      : ([...INVOICE_PAYMENT_QUERY_KEYS.BY_INVOICE(invoiceId), 'history'] as const),
+  REVIEW: () => [...INVOICE_PAYMENT_QUERY_KEYS.ALL, 'review'] as const,
 };
 
 export const ALLOWED_INVOICE_SORTS: InvoiceSortField[] = ['period', 'createdAt'];

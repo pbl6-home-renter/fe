@@ -1,20 +1,30 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import { getApiErrorMessage } from '@/lib/api/api-messages';
+import { getApiErrorCode } from '@/lib/api/errors';
 import { useNotify } from '@/lib/notifications/use-notify';
 import { createUuid } from '@/lib/utils/uuid';
 import { paymentInvoiceApi } from '../api/payment-invoice.api';
+import { INVOICE_PAYMENT_QUERY_KEYS } from '../constants/invoices.constants';
+import { InvoiceStatus } from '../enums/invoice-status.enum';
+import { CollectionStatus } from '../enums/payment-collection.enum';
+import { useInvoicePaymentHistoryQuery } from './use-invoice-payment-history-query';
+import { useInvoicePaymentQrQuery } from './use-invoice-payment-qr-query';
+import { useInvoicePaymentSummaryQuery } from './use-invoice-payment-summary-query';
 
 export interface UseInvoicePaymentOptions {
+  invoiceStatus: InvoiceStatus;
   hidePaymentQr?: boolean;
   isAccountLocked?: boolean;
 }
 
-export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, options: UseInvoicePaymentOptions = {}) => {
-  const { hidePaymentQr = false, isAccountLocked = false } = options;
+export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, options: UseInvoicePaymentOptions) => {
+  const { invoiceStatus, hidePaymentQr = false, isAccountLocked = false } = options;
   const { t } = useTranslation('invoices');
   const notify = useNotify();
   const client = useQueryClient();
+
   const [qrOpen, setQrOpen] = useState(false);
   const [amount, setAmount] = useState('');
   const [method, setMethod] = useState<'cash' | 'external_transfer'>('cash');
@@ -27,40 +37,86 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   const [adjustingReceiptId, setAdjustingReceiptId] = useState<string | null>(null);
   const [adjustmentDelta, setAdjustmentDelta] = useState('');
   const [adjustmentReason, setAdjustmentReason] = useState('');
+
   const manualKey = useRef(createUuid());
   const refundKey = useRef(createUuid());
   const adjustmentKey = useRef(createUuid());
-  const summary = useQuery({
-    queryKey: ['payment', invoiceId, 'summary'],
-    queryFn: () => paymentInvoiceApi.summary(invoiceId),
-    retry: false,
-    refetchInterval: (query) => (query.state.status === 'error' ? false : 10_000),
+  const prevCollectedRef = useRef<string | undefined>(undefined);
+  const prevRemainingRef = useRef<string | undefined>(undefined);
+
+  const isIssued = invoiceStatus === InvoiceStatus.ISSUED;
+  const isPending = invoiceStatus === InvoiceStatus.PENDING;
+  const isVoid = invoiceStatus === InvoiceStatus.VOID;
+
+  const summary = useInvoicePaymentSummaryQuery(invoiceId, {
+    refetchInterval: (query) => {
+      if (!isIssued || !qrOpen || hidePaymentQr || query.state.status === 'error') return false;
+      const data = query.state.data;
+      if (data?.collectionStatus === CollectionStatus.PAID || data?.remainingAmount === '0') return false;
+      return 10_000;
+    },
   });
-  const history = useQuery({
-    queryKey: ['payment', invoiceId, 'history'],
-    queryFn: () => paymentInvoiceApi.history(invoiceId),
-    retry: false,
+
+  const history = useInvoicePaymentHistoryQuery(invoiceId, undefined, {
+    enabled: !isPending,
   });
-  const qr = useQuery({
-    queryKey: ['payment', invoiceId, 'qr'],
-    queryFn: () => paymentInvoiceApi.qr(invoiceId),
-    enabled: qrOpen && !hidePaymentQr,
-    retry: false,
+
+  const isFullyPaid = summary.data?.collectionStatus === CollectionStatus.PAID || summary.data?.remainingAmount === '0';
+  const canShowQr = isIssued && !hidePaymentQr && !isFullyPaid;
+  const canManagePayments = isLandlord && !isAccountLocked && isIssued;
+
+  const qr = useInvoicePaymentQrQuery(invoiceId, {
+    enabled: qrOpen && canShowQr,
   });
+
   const review = useQuery({
-    queryKey: ['payment', 'review'],
+    queryKey: INVOICE_PAYMENT_QUERY_KEYS.REVIEW(),
     queryFn: paymentInvoiceApi.review,
-    enabled: isLandlord && !isAccountLocked,
+    enabled: canManagePayments,
     retry: false,
   });
+
+  const collectedAmount = summary.data?.collectedAmount;
+  const remainingAmount = summary.data?.remainingAmount;
+
   useEffect(() => {
-    if (qrOpen && !hidePaymentQr && summary.data?.remainingAmount !== undefined)
-      void client.invalidateQueries({ queryKey: ['payment', invoiceId, 'qr'] });
-  }, [client, hidePaymentQr, invoiceId, qrOpen, summary.data?.remainingAmount]);
-  const refresh = () => {
-    void client.invalidateQueries({ queryKey: ['payment', invoiceId] });
-    void client.invalidateQueries({ queryKey: ['payment', 'review'] });
-  };
+    if (collectedAmount === undefined) return;
+    if (prevCollectedRef.current !== undefined && prevCollectedRef.current !== collectedAmount) {
+      void client.invalidateQueries({ queryKey: INVOICE_PAYMENT_QUERY_KEYS.HISTORY(invoiceId) });
+    }
+    prevCollectedRef.current = collectedAmount;
+  }, [client, collectedAmount, invoiceId]);
+
+  useEffect(() => {
+    if (remainingAmount === undefined) return;
+    if (prevRemainingRef.current !== undefined && prevRemainingRef.current !== remainingAmount && qrOpen && canShowQr) {
+      void client.invalidateQueries({ queryKey: INVOICE_PAYMENT_QUERY_KEYS.QR(invoiceId) });
+    }
+    prevRemainingRef.current = remainingAmount;
+  }, [canShowQr, client, invoiceId, qrOpen, remainingAmount]);
+
+  const refresh = useCallback(() => {
+    void client.invalidateQueries({ queryKey: INVOICE_PAYMENT_QUERY_KEYS.SUMMARY(invoiceId) });
+    void client.invalidateQueries({ queryKey: INVOICE_PAYMENT_QUERY_KEYS.HISTORY(invoiceId) });
+    void client.invalidateQueries({ queryKey: INVOICE_PAYMENT_QUERY_KEYS.REVIEW() });
+  }, [client, invoiceId]);
+
+  const handleToggleQr = useCallback(() => {
+    setQrOpen((prev) => !prev);
+  }, []);
+
+  const handleCopyTransferCode = useCallback(
+    async (code: string) => {
+      try {
+        await navigator.clipboard.writeText(code);
+        notify.success(t('payment.codeCopied'));
+      } catch {
+        notify.error(t('payment.copyFailed'));
+      }
+    },
+    [notify, t],
+  );
+
   const manual = useMutation({
     mutationFn: () =>
       paymentInvoiceApi.manual(
@@ -84,6 +140,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
       notify.success(t('payment.recorded'));
     },
   });
+
   const refund = useMutation({
     mutationFn: () =>
       paymentInvoiceApi.refund(
@@ -99,6 +156,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
       notify.success(t('payment.refundRecorded'));
     },
   });
+
   const allocate = useMutation({
     mutationFn: (receiptId: string) => paymentInvoiceApi.allocate(receiptId, invoiceId, reviewReason),
     onSuccess: () => {
@@ -107,6 +165,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
       notify.success(t('payment.allocated'));
     },
   });
+
   const adjust = useMutation({
     mutationFn: () =>
       paymentInvoiceApi.adjust(adjustingReceiptId!, adjustmentDelta, adjustmentReason, adjustmentKey.current),
@@ -119,12 +178,28 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
       notify.success(t('payment.adjusted'));
     },
   });
+
+  const qrErrorCode = qr.isError ? getApiErrorCode(qr.error) : null;
+  const qrErrorMessage = qr.isError
+    ? qrErrorCode
+      ? getApiErrorMessage(qrErrorCode, 'invoices:payment.noQr')
+      : t('payment.noQr')
+    : null;
+
   return {
+    invoiceStatus,
+    isPending,
+    isVoid,
+    isFullyPaid,
+    canShowQr,
+    canManagePayments,
     summary,
     history,
     qr,
-    qrOpen,
-    setQrOpen,
+    qrOpen: qrOpen && canShowQr,
+    qrErrorMessage,
+    handleToggleQr,
+    handleCopyTransferCode,
     review,
     amount,
     setAmount,
