@@ -73,3 +73,8 @@ export interface InvoiceRefundRequestDto {
   occurredAt: string;
   reason: string;
 }
+
+export interface ManualAdjustmentRequestDto {
+  delta: string;
+  reason: string;
+}

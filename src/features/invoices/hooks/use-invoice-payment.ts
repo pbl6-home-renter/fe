@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import { useDisclosure } from '@/hooks/use-disclosure';
 import { getApiErrorMessage } from '@/lib/api/api-messages';
 import { getApiErrorCode } from '@/lib/api/errors';
 import { useNotify } from '@/lib/notifications/use-notify';
-import { createUuid } from '@/lib/utils/uuid';
 import { paymentInvoiceApi } from '../api/payment-invoice.api';
 import { INVOICE_PAYMENT_QUERY_KEYS } from '../constants/invoices.constants';
 import { InvoiceStatus } from '../enums/invoice-status.enum';
 import { CollectionStatus } from '../enums/payment-collection.enum';
+import type { PaymentHistoryItemDto } from '../types/payment-invoice.dto';
 import { useInvoicePaymentHistoryQuery } from './use-invoice-payment-history-query';
 import { useInvoicePaymentQrQuery } from './use-invoice-payment-qr-query';
 import { useInvoicePaymentSummaryQuery } from './use-invoice-payment-summary-query';
@@ -26,15 +27,10 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   const client = useQueryClient();
 
   const [qrOpen, setQrOpen] = useState(false);
-  const [refundAmount, setRefundAmount] = useState('');
-  const [refundReason, setRefundReason] = useState('');
   const [reviewReason, setReviewReason] = useState('');
-  const [adjustingReceiptId, setAdjustingReceiptId] = useState<string | null>(null);
-  const [adjustmentDelta, setAdjustmentDelta] = useState('');
-  const [adjustmentReason, setAdjustmentReason] = useState('');
+  const [adjustTarget, setAdjustTarget] = useState<PaymentHistoryItemDto | null>(null);
+  const refundDialog = useDisclosure(false);
 
-  const refundKey = useRef(createUuid());
-  const adjustmentKey = useRef(createUuid());
   const prevCollectedRef = useRef<string | undefined>(undefined);
   const prevRemainingRef = useRef<string | undefined>(undefined);
 
@@ -56,6 +52,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   });
 
   const isFullyPaid = summary.data?.collectionStatus === CollectionStatus.PAID || summary.data?.remainingAmount === '0';
+  const excessAmount = Number(summary.data?.excessAmount ?? '0');
   const canShowQr = isIssued && !hidePaymentQr && !isFullyPaid;
   const canManagePayments = isLandlord && !isAccountLocked && isIssued;
 
@@ -111,22 +108,9 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
     [notify, t],
   );
 
-  const refund = useMutation({
-    meta: { globalLoading: true },
-    mutationFn: () =>
-      paymentInvoiceApi.refund(
-        invoiceId,
-        { amount: refundAmount, reason: refundReason, occurredAt: new Date().toISOString() },
-        refundKey.current,
-      ),
-    onSuccess: () => {
-      refundKey.current = createUuid();
-      setRefundAmount('');
-      setRefundReason('');
-      refresh();
-      notify.success(t('payment.refundRecorded'));
-    },
-  });
+  const handleCloseAdjustDialog = useCallback(() => {
+    setAdjustTarget(null);
+  }, []);
 
   const allocate = useMutation({
     meta: { globalLoading: true },
@@ -135,20 +119,6 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
       setReviewReason('');
       refresh();
       notify.success(t('payment.allocated'));
-    },
-  });
-
-  const adjust = useMutation({
-    meta: { globalLoading: true },
-    mutationFn: () =>
-      paymentInvoiceApi.adjust(adjustingReceiptId!, adjustmentDelta, adjustmentReason, adjustmentKey.current),
-    onSuccess: () => {
-      adjustmentKey.current = createUuid();
-      setAdjustingReceiptId(null);
-      setAdjustmentDelta('');
-      setAdjustmentReason('');
-      refresh();
-      notify.success(t('payment.adjusted'));
     },
   });
 
@@ -164,6 +134,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
     isPending,
     isVoid,
     isFullyPaid,
+    excessAmount,
     canShowQr,
     canManagePayments,
     summary,
@@ -173,21 +144,13 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
     qrErrorMessage,
     handleToggleQr,
     handleCopyTransferCode,
+    adjustTarget,
+    setAdjustTarget,
+    handleCloseAdjustDialog,
+    refundDialog,
     review,
-    refundAmount,
-    setRefundAmount,
-    refundReason,
-    setRefundReason,
-    refund,
     reviewReason,
     setReviewReason,
     allocate,
-    adjustingReceiptId,
-    setAdjustingReceiptId,
-    adjustmentDelta,
-    setAdjustmentDelta,
-    adjustmentReason,
-    setAdjustmentReason,
-    adjust,
   };
 };

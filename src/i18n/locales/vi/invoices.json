@@ -50,19 +50,34 @@
     "acknowledgeOutsideSepay": "Xác nhận khoản chuyển khoản này không đi qua tài khoản SePay đã liên kết",
     "acknowledgeOutsideSepayHint": "Chỉ dùng khi khách chuyển vào tài khoản khác ngoài SePay để tránh ghi trùng với webhook tự động.",
     "record": "Ghi nhận khoản thu",
-    "refundTitle": "Khai báo hoàn tiền thừa",
+    "refundTitle": "Ghi nhận hoàn tiền thừa",
+    "refundBannerTitle": "Hóa đơn có tiền thừa chưa hoàn: {{amount}}",
+    "refundBannerDesc": "Sau khi bạn đã hoàn tiền thừa cho khách thuê bên ngoài Rentify, hãy ghi nhận tại đây để cập nhật sổ thu.",
     "reason": "Lý do và chứng từ",
     "recordRefund": "Ghi nhận đã hoàn",
-    "refundRecorded": "Đã ghi nhận khoản hoàn",
     "reviewTitle": "Giao dịch cần tra soát",
     "allocateHere": "Gắn vào hóa đơn này",
     "allocated": "Đã phân bổ giao dịch",
     "historyTitle": "Lịch sử khoản thu và hoàn tiền",
     "sepay": "Chuyển khoản SePay",
     "adjust": "Điều chỉnh khoản thu",
-    "signedDelta": "Số điều chỉnh, ví dụ -180000",
+    "signedDelta": "Ví dụ: -180000 hoặc 50000",
     "saveAdjustment": "Lưu điều chỉnh",
-    "adjusted": "Đã điều chỉnh khoản thu"
+    "adjustmentDialog": {
+      "title": "Điều chỉnh khoản thu ngoài SePay",
+      "description": "Ghi nhận bút toán điều chỉnh (dương hoặc âm) cho khoản thu tay. Khoản thu gốc vẫn được giữ nguyên trong lịch sử.",
+      "originalAmount": "Số tiền khoản thu gốc",
+      "deltaLabel": "Số tiền điều chỉnh (VND)",
+      "deltaHint": "Nhập số nguyên khác 0; dùng dấu trừ (-) nếu cần giảm số tiền đã ghi nhầm.",
+      "reasonPlaceholder": "Ví dụ: Nhập nhầm số tiền thực thu, điều chỉnh giảm 180.000 đ"
+    },
+    "refundDialog": {
+      "description": "Ghi nhận khoản tiền thừa bạn đã hoàn lại cho khách thuê ngoài ứng dụng.",
+      "maxRefundable": "Tiền thừa có thể hoàn tối đa",
+      "amountHint": "Nhập số nguyên dương tối đa {{max}}.",
+      "amountPlaceholder": "Ví dụ: 100000",
+      "reasonPlaceholder": "Ví dụ: Đã chuyển khoản hoàn tiền thừa cho khách ngày 08/12"
+    }
   },
   "list": {
     "title": "Hóa đơn",
@@ -273,7 +288,16 @@
     "manualAmountInvalid": "Số tiền phải là số nguyên dương (VND).",
     "manualNoteRequired": "Nhập ghi chú khoản thu.",
     "manualNoteMax": "Ghi chú không vượt quá 500 ký tự.",
-    "acknowledgeOutsideSepayRequired": "Vui lòng xác nhận khoản chuyển khoản nằm ngoài tài khoản SePay đã kết nối."
+    "acknowledgeOutsideSepayRequired": "Vui lòng xác nhận khoản chuyển khoản nằm ngoài tài khoản SePay đã kết nối.",
+    "adjustmentDeltaRequired": "Nhập số tiền điều chỉnh.",
+    "adjustmentDeltaInvalid": "Nhập số nguyên đồng khác 0 (hỗ trợ dấu - để giảm).",
+    "adjustmentReasonRequired": "Nhập lý do điều chỉnh khoản thu.",
+    "adjustmentReasonMax": "Lý do điều chỉnh không vượt quá 500 ký tự.",
+    "refundAmountRequired": "Nhập số tiền đã hoàn.",
+    "refundAmountInvalid": "Số tiền hoàn phải là số nguyên dương (VND).",
+    "refundAmountExceedsExcess": "Số tiền hoàn không được vượt quá số tiền thừa chưa hoàn.",
+    "refundReasonRequired": "Nhập lý do và chứng từ hoàn tiền.",
+    "refundReasonMax": "Lý do hoàn tiền không vượt quá 500 ký tự."
   },
   "apiSuccess": {
     "INVOICES_GENERATED": "Đã lập hóa đơn cho kỳ đã chọn.",
@@ -281,10 +305,17 @@
     "INVOICES_ISSUE_REQUESTED": "Đã xử lý yêu cầu phát hành hóa đơn.",
     "INVOICE_CANCELLED": "Đã hủy hóa đơn.",
     "INVOICE_MARKED_PAID": "Đã đánh dấu hóa đơn là đã thu.",
-    "PAYMENT_MANUAL_RECEIPT_RECORDED": "Đã ghi nhận khoản thu ngoài SePay."
+    "PAYMENT_MANUAL_RECEIPT_RECORDED": "Đã ghi nhận khoản thu ngoài SePay.",
+    "PAYMENT_MANUAL_ADJUSTMENT_RECORDED": "Đã ghi nhận điều chỉnh khoản thu.",
+    "PAYMENT_REFUND_RECORDED": "Đã ghi nhận khoản hoàn tiền thừa."
   },
   "apiErrors": {
     "INVOICE_NOT_FOUND": "Không tìm thấy hóa đơn.",
+    "RECEIPT_NOT_FOUND": "Không tìm thấy khoản thu này.",
+    "RECEIPT_NOT_MANUAL": "Chỉ có thể điều chỉnh khoản thu ghi tay, không thể sửa giao dịch SePay.",
+    "ADJUSTMENT_EXCEEDS_RECEIPT": "Số tiền giảm vượt quá giá trị còn lại của khoản thu.",
+    "ADJUSTMENT_CONFLICTS_REFUND": "Không thể điều chỉnh giảm vì khoản tiền thừa tương ứng đã được hoàn.",
+    "REFUND_EXCEEDS_EXCESS": "Số tiền hoàn vượt quá số tiền thừa chưa hoàn hiện tại.",
     "INVOICE_BUILDING_NOT_FOUND": "Không tìm thấy tòa nhà hoặc bạn không có quyền quản lý.",
     "INVOICE_ALREADY_ISSUED": "Hóa đơn đã phát hành, không thể chỉnh sửa.",
     "INVOICE_ALREADY_VOIDED": "Hóa đơn này đã bị hủy trước đó.",

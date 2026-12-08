@@ -3,7 +3,9 @@ import type {
   InvoicePaymentQrDto,
   InvoicePaymentSummaryDto,
   InvoiceRefundRequestDto,
+  ManualAdjustmentRequestDto,
   ManualReceiptRequestDto,
+  PaymentHistoryItemDto,
   PaymentHistoryQueryParams,
   PaymentHistoryResponseDto,
   PaymentReceiptResponseDto,
@@ -25,18 +27,18 @@ export const paymentInvoiceApi = {
       headers: { 'Idempotency-Key': key },
     }),
 
-  refund: (invoiceId: string, payload: InvoiceRefundRequestDto, key: string) =>
-    http.post(`/payments/invoices/${invoiceId}/refunds`, payload, { headers: { 'Idempotency-Key': key } }),
+  refund: (invoiceId: string, payload: InvoiceRefundRequestDto, key: string): Promise<PaymentHistoryItemDto> =>
+    http.post<PaymentHistoryItemDto>(`/payments/invoices/${invoiceId}/refunds`, payload, {
+      headers: { 'Idempotency-Key': key },
+    }),
 
   review: (): Promise<ReviewReceiptDto[]> => http.get<ReviewReceiptDto[]>('/payments/receipts/review'),
 
   allocate: (receiptId: string, invoiceId: string, reason: string) =>
     http.post(`/payments/receipts/${receiptId}/allocations`, { invoiceId, reason }),
 
-  adjust: (receiptId: string, delta: string, reason: string, key: string) =>
-    http.post(
-      `/payments/manual-receipts/${receiptId}/adjustments`,
-      { delta, reason },
-      { headers: { 'Idempotency-Key': key } },
-    ),
+  adjust: (receiptId: string, payload: ManualAdjustmentRequestDto, key: string): Promise<PaymentHistoryItemDto> =>
+    http.post<PaymentHistoryItemDto>(`/payments/manual-receipts/${receiptId}/adjustments`, payload, {
+      headers: { 'Idempotency-Key': key },
+    }),
 };
