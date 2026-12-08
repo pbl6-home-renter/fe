@@ -19,6 +19,7 @@ export const useResolveReportMutation = (
   return useMutation({
     mutationFn: ({ reportId, payload }: ResolveReportVariables) => moderationApi.resolveReport(reportId, payload),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSettled: (...args) => {
       // Locking closes every pending report about the user, so refresh the whole queue.
       void queryClient.invalidateQueries({ queryKey: MODERATION_QUERY_KEYS.REPORTS });

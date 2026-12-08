@@ -118,6 +118,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   );
 
   const manual = useMutation({
+    meta: { globalLoading: true },
     mutationFn: () =>
       paymentInvoiceApi.manual(
         invoiceId,
@@ -142,6 +143,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   });
 
   const refund = useMutation({
+    meta: { globalLoading: true },
     mutationFn: () =>
       paymentInvoiceApi.refund(
         invoiceId,
@@ -158,6 +160,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   });
 
   const allocate = useMutation({
+    meta: { globalLoading: true },
     mutationFn: (receiptId: string) => paymentInvoiceApi.allocate(receiptId, invoiceId, reviewReason),
     onSuccess: () => {
       setReviewReason('');
@@ -167,6 +170,7 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   });
 
   const adjust = useMutation({
+    meta: { globalLoading: true },
     mutationFn: () =>
       paymentInvoiceApi.adjust(adjustingReceiptId!, adjustmentDelta, adjustmentReason, adjustmentKey.current),
     onSuccess: () => {

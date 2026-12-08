@@ -17,6 +17,7 @@ export const useLogoutMutation = (options?: MutationHookOptions<void, AuthLogout
   return useMutation({
     mutationFn: (body) => authApi.logout(body ?? undefined),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: async (...args) => {
       await clearSession();
       return options?.onSuccess?.(...args);

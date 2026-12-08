@@ -20,6 +20,7 @@ export const useReviewAppealMutation = (
         ? moderationApi.acceptAppeal(variables.appealId)
         : moderationApi.rejectAppeal(variables.appealId, { rejectReason: variables.rejectReason }),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSettled: (...args) => {
       void queryClient.invalidateQueries({ queryKey: MODERATION_QUERY_KEYS.APPEALS });
       void queryClient.invalidateQueries({ queryKey: USERS_QUERY_KEYS.ALL });

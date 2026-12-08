@@ -24,6 +24,7 @@ export const useActivateContractMutation = (
     mutationFn: ({ id, payload }: ActivateContractVariables) =>
       contractApi.activateContract(id, payload, { skipErrorToast: true }),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onError: async (error, variables, onMutateResult, context) => {
       await options?.onError?.(error, variables, onMutateResult, context);
       notify.error(getErrorMessage(error));

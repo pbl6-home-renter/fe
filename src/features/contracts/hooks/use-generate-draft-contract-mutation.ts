@@ -13,6 +13,7 @@ export const useGenerateDraftContractMutation = (options?: MutationHookOptions<B
   return useMutation({
     mutationFn: ({ id }: GenerateDraftVariables) => contractApi.generateDraftDocument(id),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.DETAIL(variables.id) });
       return options?.onSuccess?.(data, variables, onMutateResult, context);

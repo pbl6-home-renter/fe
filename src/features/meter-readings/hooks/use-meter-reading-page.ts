@@ -18,23 +18,27 @@ export const useMeterReadingPage = () => {
     period: matrix.selectedPeriod,
   });
 
+  const { clearCellEdit, selectedPeriod } = matrix;
+  const { checkAfterReadingUpdated } = draftInvoiceHint;
+
   useEffect(() => {
     checkDraftInvoiceRef.current = (roomId?: string) => {
-      draftInvoiceHint.checkAfterReadingUpdated(roomId);
+      checkAfterReadingUpdated(roomId);
     };
-  }, [draftInvoiceHint]);
+  }, [checkAfterReadingUpdated]);
 
   const handleSingleModalSuccess = useCallback(
     (roomId: string, type: MeterType, isUpdate: boolean) => {
-      matrix.clearCellEdit(roomId, type);
+      clearCellEdit(roomId, type);
       if (isUpdate) {
-        draftInvoiceHint.checkAfterReadingUpdated(roomId);
+        checkAfterReadingUpdated(roomId);
       }
     },
-    [draftInvoiceHint, matrix],
+    [checkAfterReadingUpdated, clearCellEdit],
   );
 
   const singleModal = useSingleMeterReadingModal(handleSingleModalSuccess);
+  const { openModal: openSingleModal } = singleModal;
 
   const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
   const { isOpen: isPreviewOpen, open: openPreviewDialog, close: closePreviewDialog } = useDisclosure(false);
@@ -55,11 +59,11 @@ export const useMeterReadingPage = () => {
   const handleOpenSingleModal = useCallback(
     (row: RoomReadingRowState, type: MeterType) => {
       const readingItem = type === MeterType.ELECTRICITY ? row.electricity : row.water;
-      singleModal.openModal({
+      openSingleModal({
         roomId: row.roomId,
         roomName: row.roomName,
         type,
-        period: matrix.selectedPeriod,
+        period: selectedPeriod,
         previousReading: readingItem.previousReading,
         currentReading: readingItem.currentReading,
         evidenceMediaId: readingItem.evidenceMediaId,
@@ -67,7 +71,7 @@ export const useMeterReadingPage = () => {
         row,
       });
     },
-    [matrix.selectedPeriod, singleModal],
+    [openSingleModal, selectedPeriod],
   );
 
   return {

@@ -1,4 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
@@ -43,7 +44,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={isLoading}
         {...props}
       >
-        <span className={cn('inline-flex items-center justify-center', CONTENT_GAPS[size])}>{children}</span>
+        <span className={cn('inline-flex items-center justify-center', CONTENT_GAPS[size])}>
+          {isLoading && <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />}
+          {children}
+        </span>
       </button>
     );
   },

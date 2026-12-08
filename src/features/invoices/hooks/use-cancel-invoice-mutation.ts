@@ -17,6 +17,7 @@ export const useCancelInvoiceMutation = (
   return useMutation({
     mutationFn: ({ invoiceId, payload }: CancelInvoiceVariables) => invoicesApi.cancelInvoice(invoiceId, payload),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: INVOICES_QUERY_KEYS.ALL });
       return options?.onSuccess?.(data, variables, onMutateResult, context);

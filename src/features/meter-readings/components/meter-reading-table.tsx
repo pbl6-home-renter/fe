@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Zap, Droplets, Eye } from 'lucide-react';
 import type { ColumnDef, ColumnPinningState } from '@tanstack/react-table';
@@ -26,6 +26,8 @@ interface MeterReadingTableProps {
   onViewImage: (url: string) => void;
 }
 
+const COLUMN_IDS = ['roomName', 'electricity', 'water', 'actions'];
+const ALLOWED_SORTS = ['roomName'];
 const DEFAULT_PINNING: ColumnPinningState = { left: [], right: ['actions'] };
 const REQUIRED_COLUMNS = ['roomName', 'actions'];
 
@@ -44,12 +46,18 @@ export const MeterReadingTable = ({
 
   const { state, handlers, setDensity } = useDataTableState({
     tableId: 'landlord-meter-readings',
-    columnIds: ['roomName', 'electricity', 'water', 'actions'],
-    allowedSorts: ['roomName'],
+    columnIds: COLUMN_IDS,
+    allowedSorts: ALLOWED_SORTS,
     defaultPageSize: 20,
     defaultColumnPinning: DEFAULT_PINNING,
     requiredColumnIds: REQUIRED_COLUMNS,
   });
+
+  const handlersRef = useRef({ onReadingChange, onCellOcrSuccess, onOpenSingleModal, onViewImage });
+
+  useEffect(() => {
+    handlersRef.current = { onReadingChange, onCellOcrSuccess, onOpenSingleModal, onViewImage };
+  }, [onReadingChange, onCellOcrSuccess, onOpenSingleModal, onViewImage]);
 
   const columns = useMemo<ColumnDef<RoomReadingRowState, unknown>[]>(() => {
     const renderMeterCell = (row: RoomReadingRowState, type: MeterType) => {
@@ -67,10 +75,9 @@ export const MeterReadingTable = ({
           ocrValue={cell.ocrValue}
           ocrConfidence={cell.ocrConfidence}
           isSaved={cell.isSaved}
-          hasBaselineOnly={cell.isBaseline}
-          onReadingChange={(val) => onReadingChange(row.roomId, type, val)}
-          onOcrSuccess={(data) => onCellOcrSuccess(row.roomId, type, data)}
-          onViewImage={onViewImage}
+          onReadingChange={(val) => handlersRef.current.onReadingChange(row.roomId, type, val)}
+          onOcrSuccess={(data) => handlersRef.current.onCellOcrSuccess(row.roomId, type, data)}
+          onViewImage={(url) => handlersRef.current.onViewImage(url)}
         />
       );
     };
@@ -142,7 +149,7 @@ export const MeterReadingTable = ({
                 size="sm"
                 onClick={(e) => {
                   e.stopPropagation();
-                  onOpenSingleModal(row.original, MeterType.ELECTRICITY);
+                  handlersRef.current.onOpenSingleModal(row.original, MeterType.ELECTRICITY);
                 }}
                 className="h-8 gap-1 text-[11px] text-rentify-primary hover:bg-rentify-primary/10 whitespace-nowrap inline-flex"
               >
@@ -154,7 +161,7 @@ export const MeterReadingTable = ({
         },
       },
     ];
-  }, [t, onReadingChange, onCellOcrSuccess, onOpenSingleModal, onViewImage]);
+  }, [t]);
 
   const table = useDataTable({
     data: rows,

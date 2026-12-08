@@ -13,6 +13,7 @@ export const useCreateContractMutation = (
   return useMutation({
     mutationFn: (payload: ContractCreateRequestDto) => contractApi.createContract(payload),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.ALL });
       queryClient.invalidateQueries({ queryKey: ROOM_QUERY_KEYS.ALL });

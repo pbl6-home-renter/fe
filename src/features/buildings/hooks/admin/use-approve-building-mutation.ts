@@ -12,6 +12,7 @@ export const useApproveBuildingMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation<BuildingApproveResponseDto, Error, ApproveBuildingVariables>({
+    meta: { globalLoading: true },
     mutationFn: ({ id, payload }) => buildingApi.approveBuilding(id, payload),
     onSuccess: (_, { id }) => {
       void queryClient.invalidateQueries({ queryKey: BUILDING_QUERY_KEYS.ALL });

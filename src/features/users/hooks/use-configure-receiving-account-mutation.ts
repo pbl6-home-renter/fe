@@ -16,6 +16,7 @@ export const useConfigureReceivingAccountMutation = (
   return useMutation({
     mutationFn: paymentAccountApi.configureReceivingAccount,
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       const userId = useAuthStore.getState().user?.id ?? null;
       queryClient.setQueryData(PAYMENT_ACCOUNT_QUERY_KEYS.CURRENT(userId), data);

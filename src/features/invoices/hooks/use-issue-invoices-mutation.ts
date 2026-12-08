@@ -18,6 +18,7 @@ export const useIssueInvoicesMutation = (
     mutationFn: ({ payload, idempotencyKey }: IssueInvoicesVariables) =>
       invoicesApi.issueInvoices(payload, idempotencyKey),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: INVOICES_QUERY_KEYS.ALL });
       return options?.onSuccess?.(data, variables, onMutateResult, context);

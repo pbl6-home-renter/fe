@@ -17,6 +17,7 @@ export const useApplyContractTemplateMutation = (
   return useMutation({
     mutationFn: ({ id, payload }: ApplyTemplateVariables) => contractApi.applyTemplate(id, payload),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.DETAIL(variables.id) });
       return options?.onSuccess?.(data, variables, onMutateResult, context);

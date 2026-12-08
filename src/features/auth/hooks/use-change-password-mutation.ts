@@ -4,4 +4,4 @@ import { authApi } from '../api/auth.api';
 import type { UserChangePasswordRequestDto } from '../types/auth.dto';
 
 export const useChangePasswordMutation = (options?: MutationHookOptions<void, UserChangePasswordRequestDto>) =>
-  useMutation({ mutationFn: authApi.changePassword, ...options });
+  useMutation({ mutationFn: authApi.changePassword, ...options, meta: { globalLoading: true, ...options?.meta } });
