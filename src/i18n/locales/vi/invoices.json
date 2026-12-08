@@ -43,12 +43,13 @@
     "method": "Phương thức thu",
     "cash": "Tiền mặt",
     "externalTransfer": "Chuyển khoản ngoài SePay",
-    "externalBankCode": "Mã ngân hàng nhận ngoài SePay",
-    "externalAccountNumber": "Số tài khoản nhận ngoài SePay",
     "amount": "Số tiền (VND)",
+    "amountPlaceholder": "Ví dụ: 1500000",
     "note": "Ghi chú khoản thu",
+    "notePlaceholder": "Ví dụ: Khách đóng tiền mặt trực tiếp tại phòng",
+    "acknowledgeOutsideSepay": "Xác nhận khoản chuyển khoản này không đi qua tài khoản SePay đã liên kết",
+    "acknowledgeOutsideSepayHint": "Chỉ dùng khi khách chuyển vào tài khoản khác ngoài SePay để tránh ghi trùng với webhook tự động.",
     "record": "Ghi nhận khoản thu",
-    "recorded": "Đã ghi nhận khoản thu",
     "refundTitle": "Khai báo hoàn tiền thừa",
     "reason": "Lý do và chứng từ",
     "recordRefund": "Ghi nhận đã hoàn",
@@ -267,14 +268,20 @@
     "otherFeesMax": "Tối đa 20 khoản phí khác trên một hóa đơn.",
     "noteMax": "Ghi chú không vượt quá 500 ký tự.",
     "cancelReasonRequired": "Nhập lý do hủy hóa đơn.",
-    "cancelReasonMax": "Lý do hủy không vượt quá 500 ký tự."
+    "cancelReasonMax": "Lý do hủy không vượt quá 500 ký tự.",
+    "manualAmountRequired": "Nhập số tiền đã thu.",
+    "manualAmountInvalid": "Số tiền phải là số nguyên dương (VND).",
+    "manualNoteRequired": "Nhập ghi chú khoản thu.",
+    "manualNoteMax": "Ghi chú không vượt quá 500 ký tự.",
+    "acknowledgeOutsideSepayRequired": "Vui lòng xác nhận khoản chuyển khoản nằm ngoài tài khoản SePay đã kết nối."
   },
   "apiSuccess": {
     "INVOICES_GENERATED": "Đã lập hóa đơn cho kỳ đã chọn.",
     "INVOICE_UPDATED": "Đã cập nhật phí khác và ghi chú hóa đơn.",
     "INVOICES_ISSUE_REQUESTED": "Đã xử lý yêu cầu phát hành hóa đơn.",
     "INVOICE_CANCELLED": "Đã hủy hóa đơn.",
-    "INVOICE_MARKED_PAID": "Đã đánh dấu hóa đơn là đã thu."
+    "INVOICE_MARKED_PAID": "Đã đánh dấu hóa đơn là đã thu.",
+    "PAYMENT_MANUAL_RECEIPT_RECORDED": "Đã ghi nhận khoản thu ngoài SePay."
   },
   "apiErrors": {
     "INVOICE_NOT_FOUND": "Không tìm thấy hóa đơn.",

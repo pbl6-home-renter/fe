@@ -21,3 +21,5 @@ export const PaymentReceiptMethod = {
 } as const;
 
 export type PaymentReceiptMethod = (typeof PaymentReceiptMethod)[keyof typeof PaymentReceiptMethod];
+
+export type ManualReceiptMethod = typeof PaymentReceiptMethod.CASH | typeof PaymentReceiptMethod.EXTERNAL_TRANSFER;

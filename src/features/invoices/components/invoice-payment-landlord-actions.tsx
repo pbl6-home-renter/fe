@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { SelectDropdown } from '@/components/ui/select-dropdown';
 import { Textarea } from '@/components/ui/textarea';
 import { formatVnd } from '@/lib/utils/format';
 import type { useInvoicePayment } from '../hooks/use-invoice-payment';
@@ -13,64 +12,14 @@ interface InvoicePaymentLandlordActionsProps {
 export const InvoicePaymentLandlordActions = ({ payment }: InvoicePaymentLandlordActionsProps) => {
   const { t } = useTranslation('invoices');
   const summary = payment.summary.data;
+  const hasExcess = Boolean(summary && Number(summary.excessAmount) > 0);
+  const hasReviewItems = (payment.review.data?.length ?? 0) > 0;
+
+  if (!hasExcess && !hasReviewItems) return null;
 
   return (
-    <div className="space-y-4 border-t border-rentify-divider pt-4">
-      <h3 className="font-semibold">{t('payment.manualTitle')}</h3>
-      <SelectDropdown
-        label={t('payment.method')}
-        value={payment.method}
-        options={[
-          { value: 'cash', label: t('payment.cash') },
-          { value: 'external_transfer', label: t('payment.externalTransfer') },
-        ]}
-        onSelectOption={(option) => payment.setMethod(option.value as 'cash' | 'external_transfer')}
-      />
-      {payment.method === 'external_transfer' && (
-        <div className="grid gap-2 sm:grid-cols-2">
-          <Input
-            value={payment.externalBankCode}
-            onChange={(event) => payment.setExternalBankCode(event.target.value)}
-            placeholder={t('payment.externalBankCode')}
-            aria-label={t('payment.externalBankCode')}
-          />
-          <Input
-            value={payment.externalAccountNumber}
-            onChange={(event) => payment.setExternalAccountNumber(event.target.value)}
-            placeholder={t('payment.externalAccountNumber')}
-            aria-label={t('payment.externalAccountNumber')}
-            inputMode="numeric"
-          />
-        </div>
-      )}
-      <Input
-        inputMode="numeric"
-        value={payment.amount}
-        onChange={(event) => payment.setAmount(event.target.value)}
-        placeholder={t('payment.amount')}
-        aria-label={t('payment.amount')}
-      />
-      <Textarea
-        value={payment.note}
-        onChange={(event) => payment.setNote(event.target.value)}
-        placeholder={t('payment.note')}
-        aria-label={t('payment.note')}
-      />
-      <Button
-        type="button"
-        disabled={
-          !/^[1-9]\d*$/.test(payment.amount) ||
-          !payment.note.trim() ||
-          (payment.method === 'external_transfer' &&
-            (!payment.externalBankCode.trim() || !/^[0-9]{6,20}$/.test(payment.externalAccountNumber))) ||
-          payment.manual.isPending
-        }
-        isLoading={payment.manual.isPending}
-        onClick={() => payment.manual.mutate()}
-      >
-        {t('payment.record')}
-      </Button>
-      {summary && Number(summary.excessAmount) > 0 && (
+    <div className="space-y-4">
+      {hasExcess && summary && (
         <div className="space-y-2 border-t border-rentify-divider pt-4">
           <h3 className="font-semibold">{t('payment.refundTitle')}</h3>
           <Input
@@ -90,7 +39,7 @@ export const InvoicePaymentLandlordActions = ({ payment }: InvoicePaymentLandlor
             type="button"
             disabled={
               !/^[1-9]\d*$/.test(payment.refundAmount) ||
-              BigInt(payment.refundAmount || '0') > BigInt(summary.excessAmount) ||
+              Number(payment.refundAmount || '0') > Number(summary.excessAmount) ||
               !payment.refundReason.trim() ||
               payment.refund.isPending
             }
@@ -101,7 +50,7 @@ export const InvoicePaymentLandlordActions = ({ payment }: InvoicePaymentLandlor
           </Button>
         </div>
       )}
-      {(payment.review.data?.length ?? 0) > 0 && (
+      {hasReviewItems && (
         <div className="space-y-2 border-t border-rentify-divider pt-4">
           <h3 className="font-semibold">{t('payment.reviewTitle')}</h3>
           <Textarea
