@@ -50,19 +50,34 @@
     "acknowledgeOutsideSepay": "Confirm this transfer did not go through the connected SePay account",
     "acknowledgeOutsideSepayHint": "Only use this when the tenant transferred to another bank account outside SePay to avoid duplicating automatic webhook receipts.",
     "record": "Record receipt",
-    "refundTitle": "Record an excess refund",
+    "refundTitle": "Record excess refund",
+    "refundBannerTitle": "Unrefunded excess on this invoice: {{amount}}",
+    "refundBannerDesc": "After returning the excess amount to the tenant outside Rentify, record it here to keep the ledger accurate.",
     "reason": "Reason and evidence",
     "recordRefund": "Record refund",
-    "refundRecorded": "Refund recorded",
     "reviewTitle": "Transactions needing review",
     "allocateHere": "Allocate to this invoice",
     "allocated": "Transaction allocated",
     "historyTitle": "Receipts and refunds",
     "sepay": "SePay transfer",
     "adjust": "Adjust receipt",
-    "signedDelta": "Signed adjustment, e.g. -180000",
+    "signedDelta": "Example: -180000 or 50000",
     "saveAdjustment": "Save adjustment",
-    "adjusted": "Receipt adjusted"
+    "adjustmentDialog": {
+      "title": "Adjust manual receipt",
+      "description": "Record a signed adjustment (positive or negative) for this manual receipt. The original receipt stays preserved in history.",
+      "originalAmount": "Original receipt amount",
+      "deltaLabel": "Adjustment amount (VND)",
+      "deltaHint": "Enter a non-zero integer; prefix with minus (-) to reduce an over-recorded amount.",
+      "reasonPlaceholder": "Example: Entered wrong cash amount, reducing by 180,000 VND"
+    },
+    "refundDialog": {
+      "description": "Record an excess refund you have already returned to the tenant outside the app.",
+      "maxRefundable": "Maximum refundable excess",
+      "amountHint": "Enter a positive integer up to {{max}}.",
+      "amountPlaceholder": "Example: 100000",
+      "reasonPlaceholder": "Example: Transferred excess refund back to tenant on Dec 8"
+    }
   },
   "list": {
     "title": "Invoices",
@@ -273,7 +288,16 @@
     "manualAmountInvalid": "Amount must be a positive integer (VND).",
     "manualNoteRequired": "Enter a receipt note.",
     "manualNoteMax": "Note cannot exceed 500 characters.",
-    "acknowledgeOutsideSepayRequired": "Please confirm this transfer was outside the connected SePay account."
+    "acknowledgeOutsideSepayRequired": "Please confirm this transfer was outside the connected SePay account.",
+    "adjustmentDeltaRequired": "Enter the adjustment amount.",
+    "adjustmentDeltaInvalid": "Enter a non-zero integer VND amount (prefix - to subtract).",
+    "adjustmentReasonRequired": "Enter a reason for the adjustment.",
+    "adjustmentReasonMax": "Adjustment reason cannot exceed 500 characters.",
+    "refundAmountRequired": "Enter the refunded amount.",
+    "refundAmountInvalid": "Refund amount must be a positive integer (VND).",
+    "refundAmountExceedsExcess": "Refund amount cannot exceed the remaining unrefunded excess.",
+    "refundReasonRequired": "Enter the refund reason and evidence.",
+    "refundReasonMax": "Refund reason cannot exceed 500 characters."
   },
   "apiSuccess": {
     "INVOICES_GENERATED": "Invoices generated for the selected period.",
@@ -281,10 +305,17 @@
     "INVOICES_ISSUE_REQUESTED": "Invoice issue request processed.",
     "INVOICE_CANCELLED": "Invoice has been voided.",
     "INVOICE_MARKED_PAID": "Invoice has been marked as paid.",
-    "PAYMENT_MANUAL_RECEIPT_RECORDED": "Manual receipt recorded."
+    "PAYMENT_MANUAL_RECEIPT_RECORDED": "Manual receipt recorded.",
+    "PAYMENT_MANUAL_ADJUSTMENT_RECORDED": "Manual receipt adjustment recorded.",
+    "PAYMENT_REFUND_RECORDED": "Excess refund recorded."
   },
   "apiErrors": {
     "INVOICE_NOT_FOUND": "Invoice not found.",
+    "RECEIPT_NOT_FOUND": "Receipt not found.",
+    "RECEIPT_NOT_MANUAL": "Only manual receipts can be adjusted; SePay receipts cannot be edited.",
+    "ADJUSTMENT_EXCEEDS_RECEIPT": "Negative adjustment exceeds the remaining value of this receipt.",
+    "ADJUSTMENT_CONFLICTS_REFUND": "Cannot reduce this receipt because its excess has already been refunded.",
+    "REFUND_EXCEEDS_EXCESS": "Refund amount exceeds the current unrefunded excess.",
     "INVOICE_BUILDING_NOT_FOUND": "Building not found or you do not manage it.",
     "INVOICE_ALREADY_ISSUED": "Issued invoice cannot be modified.",
     "INVOICE_ALREADY_VOIDED": "This invoice has already been voided.",

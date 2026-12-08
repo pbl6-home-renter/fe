@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next';
+import { SlidersHorizontal } from 'lucide-react';
 import { ErrorState } from '@/components/feedback/error-state';
 import { Skeleton } from '@/components/feedback/skeleton';
 import { Badge, type BadgeVariant } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { formatDateTime, formatVnd } from '@/lib/utils/format';
 import { PaymentHistoryKind, PaymentReceiptMethod } from '../enums/payment-collection.enum';
 import type { PaymentHistoryItemDto } from '../types/payment-invoice.dto';
@@ -15,14 +14,7 @@ export interface InvoicePaymentHistorySectionProps {
   isError: boolean;
   onRetry: () => void;
   canManagePayments: boolean;
-  adjustingReceiptId: string | null;
-  adjustmentDelta: string;
-  adjustmentReason: string;
-  isAdjusting: boolean;
-  onStartAdjust: (receiptId: string) => void;
-  onDeltaChange: (value: string) => void;
-  onReasonChange: (value: string) => void;
-  onSubmitAdjust: () => void;
+  onAdjustReceipt: (receipt: PaymentHistoryItemDto) => void;
 }
 
 const HISTORY_BADGE_VARIANT: Record<PaymentHistoryKind, BadgeVariant> = {
@@ -46,14 +38,7 @@ export const InvoicePaymentHistorySection = ({
   isError,
   onRetry,
   canManagePayments,
-  adjustingReceiptId,
-  adjustmentDelta,
-  adjustmentReason,
-  isAdjusting,
-  onStartAdjust,
-  onDeltaChange,
-  onReasonChange,
-  onSubmitAdjust,
+  onAdjustReceipt,
 }: InvoicePaymentHistorySectionProps) => {
   const { t } = useTranslation('invoices');
 
@@ -105,39 +90,21 @@ export const InvoicePaymentHistorySection = ({
 
                 {detailText && <p className="text-sm text-rentify-text-secondary">{detailText}</p>}
 
-                <p className="text-xs tabular-nums text-rentify-text-secondary">{formatDateTime(item.occurredAt)}</p>
-
-                {canManagePayments && isManualReceipt && (
-                  <Button type="button" variant="outline" size="sm" onClick={() => onStartAdjust(item.id)}>
-                    {t('payment.adjust')}
-                  </Button>
-                )}
-
-                {canManagePayments && adjustingReceiptId === item.id && (
-                  <div className="space-y-2 pt-1">
-                    <Input
-                      value={adjustmentDelta}
-                      onChange={(event) => onDeltaChange(event.target.value)}
-                      placeholder={t('payment.signedDelta')}
-                      aria-label={t('payment.signedDelta')}
-                    />
-                    <Textarea
-                      value={adjustmentReason}
-                      onChange={(event) => onReasonChange(event.target.value)}
-                      placeholder={t('payment.reason')}
-                      aria-label={t('payment.reason')}
-                    />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs tabular-nums text-rentify-text-secondary">{formatDateTime(item.occurredAt)}</p>
+                  {canManagePayments && isManualReceipt && (
                     <Button
                       type="button"
+                      variant="outline"
                       size="sm"
-                      disabled={!/^-?[1-9]\d*$/.test(adjustmentDelta) || !adjustmentReason.trim() || isAdjusting}
-                      isLoading={isAdjusting}
-                      onClick={onSubmitAdjust}
+                      onClick={() => onAdjustReceipt(item)}
+                      className="gap-1.5"
                     >
-                      {t('payment.saveAdjustment')}
+                      <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t('payment.adjust')}</span>
                     </Button>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             );
           })}
