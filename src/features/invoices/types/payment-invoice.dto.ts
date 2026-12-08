@@ -1,4 +1,9 @@
-import type { CollectionStatus, PaymentHistoryKind, PaymentReceiptMethod } from '../enums/payment-collection.enum';
+import type {
+  CollectionStatus,
+  ManualReceiptMethod,
+  PaymentHistoryKind,
+  PaymentReceiptMethod,
+} from '../enums/payment-collection.enum';
 
 export interface InvoicePaymentSummaryDto {
   totalAmount: string;
@@ -48,11 +53,19 @@ export interface ReviewReceiptDto {
 
 export interface ManualReceiptRequestDto {
   amount: string;
-  method: 'cash' | 'external_transfer';
+  method: ManualReceiptMethod;
   occurredAt: string;
   note: string;
-  externalBankCode?: string;
-  externalAccountNumber?: string;
+  acknowledgedOutsideSepay?: true;
+}
+
+export interface PaymentReceiptResponseDto {
+  id: string;
+  invoiceId: string;
+  amount: string;
+  method: PaymentReceiptMethod;
+  occurredAt: string;
+  status: 'allocated';
 }
 
 export interface InvoiceRefundRequestDto {

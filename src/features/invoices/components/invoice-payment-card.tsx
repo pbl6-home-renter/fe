@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { InvoiceStatus } from '../enums/invoice-status.enum';
 import { useInvoicePayment } from '../hooks/use-invoice-payment';
 import type { PaymentHistoryItemDto } from '../types/payment-invoice.dto';
+import { InvoiceManualReceiptSection } from './invoice-manual-receipt-section';
 import { InvoicePaymentHistorySection } from './invoice-payment-history-section';
 import { InvoicePaymentLandlordActions } from './invoice-payment-landlord-actions';
 import { InvoicePaymentQrSection } from './invoice-payment-qr-section';
@@ -80,6 +81,8 @@ export const InvoicePaymentCard = ({
             onSubmitAdjust={() => payment.adjust.mutate()}
           />
         )}
+
+        {payment.canManagePayments && <InvoiceManualReceiptSection invoiceId={invoiceId} />}
 
         {payment.canManagePayments && <InvoicePaymentLandlordActions payment={payment} />}
       </CardContent>

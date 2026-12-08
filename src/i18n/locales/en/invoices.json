@@ -43,12 +43,13 @@
     "method": "Collection method",
     "cash": "Cash",
     "externalTransfer": "Transfer outside SePay",
-    "externalBankCode": "External receiving bank code",
-    "externalAccountNumber": "External receiving account number",
     "amount": "Amount (VND)",
+    "amountPlaceholder": "Example: 1500000",
     "note": "Receipt note",
+    "notePlaceholder": "Example: Tenant paid cash directly at the room",
+    "acknowledgeOutsideSepay": "Confirm this transfer did not go through the connected SePay account",
+    "acknowledgeOutsideSepayHint": "Only use this when the tenant transferred to another bank account outside SePay to avoid duplicating automatic webhook receipts.",
     "record": "Record receipt",
-    "recorded": "Receipt recorded",
     "refundTitle": "Record an excess refund",
     "reason": "Reason and evidence",
     "recordRefund": "Record refund",
@@ -267,14 +268,20 @@
     "otherFeesMax": "Maximum 20 other fee items per invoice.",
     "noteMax": "Note cannot exceed 500 characters.",
     "cancelReasonRequired": "Enter cancellation reason.",
-    "cancelReasonMax": "Cancellation reason cannot exceed 500 characters."
+    "cancelReasonMax": "Cancellation reason cannot exceed 500 characters.",
+    "manualAmountRequired": "Enter the collected amount.",
+    "manualAmountInvalid": "Amount must be a positive integer (VND).",
+    "manualNoteRequired": "Enter a receipt note.",
+    "manualNoteMax": "Note cannot exceed 500 characters.",
+    "acknowledgeOutsideSepayRequired": "Please confirm this transfer was outside the connected SePay account."
   },
   "apiSuccess": {
     "INVOICES_GENERATED": "Invoices generated for the selected period.",
     "INVOICE_UPDATED": "Invoice fees and note updated.",
     "INVOICES_ISSUE_REQUESTED": "Invoice issue request processed.",
     "INVOICE_CANCELLED": "Invoice has been voided.",
-    "INVOICE_MARKED_PAID": "Invoice has been marked as paid."
+    "INVOICE_MARKED_PAID": "Invoice has been marked as paid.",
+    "PAYMENT_MANUAL_RECEIPT_RECORDED": "Manual receipt recorded."
   },
   "apiErrors": {
     "INVOICE_NOT_FOUND": "Invoice not found.",

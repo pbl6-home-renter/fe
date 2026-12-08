@@ -6,6 +6,7 @@ import type {
   ManualReceiptRequestDto,
   PaymentHistoryQueryParams,
   PaymentHistoryResponseDto,
+  PaymentReceiptResponseDto,
   ReviewReceiptDto,
 } from '../types/payment-invoice.dto';
 
@@ -19,8 +20,10 @@ export const paymentInvoiceApi = {
   history: (invoiceId: string, params?: PaymentHistoryQueryParams): Promise<PaymentHistoryResponseDto> =>
     http.get<PaymentHistoryResponseDto>(`/payments/invoices/${invoiceId}/history`, { params }),
 
-  manual: (invoiceId: string, payload: ManualReceiptRequestDto, key: string) =>
-    http.post(`/payments/invoices/${invoiceId}/manual-receipts`, payload, { headers: { 'Idempotency-Key': key } }),
+  manual: (invoiceId: string, payload: ManualReceiptRequestDto, key: string): Promise<PaymentReceiptResponseDto> =>
+    http.post<PaymentReceiptResponseDto>(`/payments/invoices/${invoiceId}/manual-receipts`, payload, {
+      headers: { 'Idempotency-Key': key },
+    }),
 
   refund: (invoiceId: string, payload: InvoiceRefundRequestDto, key: string) =>
     http.post(`/payments/invoices/${invoiceId}/refunds`, payload, { headers: { 'Idempotency-Key': key } }),

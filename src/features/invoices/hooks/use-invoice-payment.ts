@@ -26,11 +26,6 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   const client = useQueryClient();
 
   const [qrOpen, setQrOpen] = useState(false);
-  const [amount, setAmount] = useState('');
-  const [method, setMethod] = useState<'cash' | 'external_transfer'>('cash');
-  const [note, setNote] = useState('');
-  const [externalBankCode, setExternalBankCode] = useState('');
-  const [externalAccountNumber, setExternalAccountNumber] = useState('');
   const [refundAmount, setRefundAmount] = useState('');
   const [refundReason, setRefundReason] = useState('');
   const [reviewReason, setReviewReason] = useState('');
@@ -38,7 +33,6 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   const [adjustmentDelta, setAdjustmentDelta] = useState('');
   const [adjustmentReason, setAdjustmentReason] = useState('');
 
-  const manualKey = useRef(createUuid());
   const refundKey = useRef(createUuid());
   const adjustmentKey = useRef(createUuid());
   const prevCollectedRef = useRef<string | undefined>(undefined);
@@ -117,31 +111,6 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
     [notify, t],
   );
 
-  const manual = useMutation({
-    meta: { globalLoading: true },
-    mutationFn: () =>
-      paymentInvoiceApi.manual(
-        invoiceId,
-        {
-          amount,
-          method,
-          occurredAt: new Date().toISOString(),
-          note,
-          ...(method === 'external_transfer' ? { externalBankCode, externalAccountNumber } : {}),
-        },
-        manualKey.current,
-      ),
-    onSuccess: () => {
-      manualKey.current = createUuid();
-      setAmount('');
-      setNote('');
-      setExternalBankCode('');
-      setExternalAccountNumber('');
-      refresh();
-      notify.success(t('payment.recorded'));
-    },
-  });
-
   const refund = useMutation({
     meta: { globalLoading: true },
     mutationFn: () =>
@@ -205,17 +174,6 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
     handleToggleQr,
     handleCopyTransferCode,
     review,
-    amount,
-    setAmount,
-    method,
-    setMethod,
-    note,
-    setNote,
-    externalBankCode,
-    setExternalBankCode,
-    externalAccountNumber,
-    setExternalAccountNumber,
-    manual,
     refundAmount,
     setRefundAmount,
     refundReason,
