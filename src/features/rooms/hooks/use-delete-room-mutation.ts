@@ -10,6 +10,7 @@ export const useDeleteRoomMutation = (options?: MutationHookOptions<void, string
   return useMutation({
     mutationFn: (id: string) => roomApi.deleteRoom(id),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: ROOM_QUERY_KEYS.ALL });
       queryClient.invalidateQueries({ queryKey: BUILDING_QUERY_KEYS.ALL });

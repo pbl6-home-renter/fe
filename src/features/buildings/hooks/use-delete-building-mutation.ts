@@ -9,6 +9,7 @@ export const useDeleteBuildingMutation = (options?: MutationHookOptions<void, st
   return useMutation({
     mutationFn: (id: string) => buildingApi.deleteBuilding(id),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: BUILDING_QUERY_KEYS.ALL });
       return options?.onSuccess?.(data, variables, onMutateResult, context);

@@ -4,7 +4,7 @@ import { LoadingOverlay } from './loading-overlay';
 
 export const GlobalMutationOverlay = () => {
   const activeMutations = useIsMutating({
-    predicate: (mutation) => !mutation.options.meta?.skipGlobalLoading,
+    predicate: (mutation) => Boolean(mutation.options.meta?.globalLoading),
   });
 
   const isVisible = activeMutations > 0;

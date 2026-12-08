@@ -27,7 +27,6 @@ export const useDraftInvoiceRegenerateHint = ({ buildingId, period }: UseDraftIn
         },
         pageSize: 1,
       }),
-    meta: { skipGlobalLoading: true },
     onSuccess: (result) => {
       if (result.pagination.totalItems > 0) {
         setVisibleScope(currentScope);

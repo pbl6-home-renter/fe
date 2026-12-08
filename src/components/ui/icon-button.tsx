@@ -1,4 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 
 export type IconButtonVariant = 'ghost' | 'outline' | 'primary' | 'secondary';
@@ -42,7 +43,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
         aria-busy={isLoading}
         {...props}
       >
-        <span>{children}</span>
+        <span>{isLoading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : children}</span>
       </button>
     );
   },

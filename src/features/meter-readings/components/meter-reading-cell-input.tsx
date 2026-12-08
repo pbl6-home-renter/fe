@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Camera, Check, Image as ImageIcon, Sparkles, AlertCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -20,7 +21,6 @@ interface MeterReadingCellInputProps {
   ocrValue?: string | null;
   ocrConfidence?: number;
   isSaved: boolean;
-  hasBaselineOnly?: boolean;
   onReadingChange: (val: string) => void;
   onOcrSuccess: (data: CellOcrSuccessData) => void;
   onViewImage: (url: string) => void;
@@ -38,12 +38,12 @@ export const MeterReadingCellInput = ({
   ocrValue,
   ocrConfidence,
   isSaved,
-  hasBaselineOnly = false,
   onReadingChange,
   onOcrSuccess,
   onViewImage,
 }: MeterReadingCellInputProps) => {
   const { t } = useTranslation('meterReadings');
+  const [isFocused, setIsFocused] = useState(false);
 
   const { fileInputRef, isProcessing, ocrWarning, handleProcessFile, openCameraPicker } = useMeterReadingOcr({
     roomId,
@@ -60,7 +60,11 @@ export const MeterReadingCellInput = ({
   };
 
   const previewSource = evidencePreviewUrl || (evidenceMediaId ? `/api/v1/media/${evidenceMediaId}` : null);
-  const isLessThanPrev = currentReading && previousReading && parseFloat(currentReading) < parseFloat(previousReading);
+  const isLessThanPrev =
+    !isFocused &&
+    Boolean(currentReading) &&
+    Boolean(previousReading) &&
+    parseFloat(currentReading) < parseFloat(previousReading);
   const unit = type === MeterType.ELECTRICITY ? 'kWh' : 'm³';
 
   return (
@@ -82,6 +86,8 @@ export const MeterReadingCellInput = ({
           inputMode="decimal"
           value={currentReading}
           onChange={handleInputChange}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
           placeholder={previousReading || '0'}
           containerClassName="w-full flex-1 min-w-0"
           className={cn(
@@ -126,7 +132,6 @@ export const MeterReadingCellInput = ({
       </div>
 
       <div className="flex flex-wrap items-center gap-1 text-[10px]">
-        {hasBaselineOnly && <span className="text-xs text-rentify-warning">{t('status.baselineOnly')}</span>}
         {source === 'ocr' && ocrValue && (
           <Badge variant="primary" leadingIcon={<Sparkles className="w-3 h-3" />} className="px-1.5 py-0.5 text-[10px]">
             AI: {ocrValue} {ocrConfidence ? `(${Math.round(ocrConfidence * 100)}%)` : ''}

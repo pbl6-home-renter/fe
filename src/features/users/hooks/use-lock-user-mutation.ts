@@ -15,6 +15,7 @@ export const useLockUserMutation = (options?: MutationHookOptions<UserLockRespon
   return useMutation({
     mutationFn: ({ userId, payload }: LockUserVariables) => usersApi.lockUser(userId, payload),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: USERS_QUERY_KEYS.ALL });
       return options?.onSuccess?.(data, variables, onMutateResult, context);

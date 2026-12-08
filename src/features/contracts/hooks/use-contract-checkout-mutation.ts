@@ -23,6 +23,7 @@ export const useContractCheckoutMutation = (
     mutationFn: ({ contractId, payload }: ContractCheckoutVariables) =>
       contractApi.completeCheckout(contractId, payload),
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.ALL });
       queryClient.invalidateQueries({ queryKey: CONTRACT_QUERY_KEYS.DETAIL(variables.contractId) });

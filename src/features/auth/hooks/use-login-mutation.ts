@@ -11,6 +11,7 @@ export const useLoginMutation = (options?: MutationHookOptions<AuthLoginResponse
   return useMutation({
     mutationFn: authApi.login,
     ...options,
+    meta: { globalLoading: true, ...options?.meta },
     onSuccess: (data, ...rest) => {
       const user = data.user || data.profile;
       if (user) {

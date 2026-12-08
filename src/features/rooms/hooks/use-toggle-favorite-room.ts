@@ -19,7 +19,6 @@ export const useToggleFavoriteRoom = (options?: MutationHookOptions<void, Toggle
   const { t } = useTranslation('rooms');
 
   const mutation = useMutation({
-    meta: { skipGlobalLoading: true },
     mutationFn: async ({ roomId, isFavorited }: ToggleFavoriteRoomVariables): Promise<void> => {
       if (isFavorited) {
         await roomApi.removeFavoriteRoom(roomId);

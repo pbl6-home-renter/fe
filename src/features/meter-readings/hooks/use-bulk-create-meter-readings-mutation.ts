@@ -52,6 +52,7 @@ export const useBulkCreateMeterReadingsMutation = (
   const queryClient = useQueryClient();
 
   return useMutation({
+    meta: { globalLoading: true, ...options?.meta },
     mutationFn: async ({
       payload,
       evidenceFiles,
