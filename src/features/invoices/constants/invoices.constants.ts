@@ -12,6 +12,8 @@ export const INVOICES_QUERY_KEYS = {
   LIST: (params?: InvoiceListParams) => [...INVOICES_QUERY_KEYS.ALL, 'list', params] as const,
   MY_LIST: (params?: TenantInvoiceListParams) => [...INVOICES_QUERY_KEYS.ALL, 'my-list', params] as const,
   DETAIL: (id: string) => [...INVOICES_QUERY_KEYS.ALL, 'detail', id] as const,
+  CANCEL_REQUEST: (invoiceId: string, requestId: string) =>
+    [...INVOICES_QUERY_KEYS.DETAIL(invoiceId), 'cancel-request', requestId] as const,
 };
 
 export const INVOICE_PAYMENT_QUERY_KEYS = {

@@ -11,15 +11,20 @@ export interface InvoiceCancelDialogProps {
   open: boolean;
   invoiceId: string;
   invoiceCode: string;
+  onPending: (requestId: string) => void;
   onClose: () => void;
 }
 
-export const InvoiceCancelDialog = ({ open, invoiceId, invoiceCode, onClose }: InvoiceCancelDialogProps) => {
+export const InvoiceCancelDialog = ({ open, invoiceId, invoiceCode, onPending, onClose }: InvoiceCancelDialogProps) => {
   const { t } = useTranslation('invoices');
-  const { form, isSubmitting, onSubmit } = useInvoiceCancelForm({
+  const { form, isSubmitting, hasUncertainTimeout, onSubmit } = useInvoiceCancelForm({
     invoiceId,
     isOpen: open,
     onSuccess: onClose,
+    onPending: (requestId) => {
+      onPending(requestId);
+      onClose();
+    },
   });
 
   const {
@@ -40,7 +45,7 @@ export const InvoiceCancelDialog = ({ open, invoiceId, invoiceCode, onClose }: I
             {t('actions.cancel')}
           </Button>
           <Button type="button" variant="danger" onClick={onSubmit} isLoading={isSubmitting} disabled={isSubmitting}>
-            {t('cancelDialog.confirmButton')}
+            {hasUncertainTimeout ? t('cancelDialog.retryButton') : t('cancelDialog.confirmButton')}
           </Button>
         </div>
       }
@@ -49,6 +54,12 @@ export const InvoiceCancelDialog = ({ open, invoiceId, invoiceCode, onClose }: I
         <AlertBanner variant="warning" title={t('cancelDialog.warningTitle')}>
           <span className="text-sm">{t('cancelDialog.warningDescription')}</span>
         </AlertBanner>
+
+        {hasUncertainTimeout && (
+          <AlertBanner variant="info" title={t('cancelDialog.timeoutNoticeTitle')}>
+            <span className="text-sm">{t('cancelDialog.timeoutNoticeDesc')}</span>
+          </AlertBanner>
+        )}
 
         <FormField
           label={t('cancelDialog.reasonLabel')}
@@ -61,7 +72,7 @@ export const InvoiceCancelDialog = ({ open, invoiceId, invoiceCode, onClose }: I
             id="invoice-cancel-reason"
             rows={3}
             placeholder={t('cancelDialog.reasonPlaceholder')}
-            disabled={isSubmitting}
+            disabled={isSubmitting || hasUncertainTimeout}
             {...register('reason')}
           />
         </FormField>

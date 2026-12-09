@@ -7,6 +7,7 @@ import { useDisclosure } from '@/hooks/use-disclosure';
 import { InvoiceStatus } from '../enums/invoice-status.enum';
 import type { InvoiceGenerateResponseDto, InvoiceIssueResponseDto } from '../types/invoices.dto';
 import { useGenerateInvoicesMutation } from './use-generate-invoices-mutation';
+import { useInvoiceCancelPending } from './use-invoice-cancel-pending';
 import { useInvoiceDetailQuery } from './use-invoice-detail-query';
 import { useIssueInvoicesMutation } from './use-issue-invoices-mutation';
 import { useMarkInvoicePaidMutation } from './use-mark-invoice-paid-mutation';
@@ -25,6 +26,7 @@ export const useInvoiceDetail = () => {
   const otherFeesDialog = useDisclosure(false);
   const cancelDialog = useDisclosure(false);
   const markPaidDialog = useDisclosure(false);
+  const cancelPending = useInvoiceCancelPending(id, invoice?.invoiceStatus);
 
   const [issueDialogOpen, setIssueDialogOpen] = useState(false);
   const [idempotencyKey, setIdempotencyKey] = useState('');
@@ -112,6 +114,7 @@ export const useInvoiceDetail = () => {
     isLoadingRoom: roomQuery.isLoading,
     otherFeesDialog,
     cancelDialog,
+    cancelPending,
     markPaidDialog,
     issueDialogOpen,
     issueResult,

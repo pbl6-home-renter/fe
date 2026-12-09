@@ -9,6 +9,7 @@ import { ROUTES } from '@/config/routes.config';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { InvoiceBreakdownCard } from '../components/invoice-breakdown-card';
 import { InvoiceCancelDialog } from '../components/invoice-cancel-dialog';
+import { InvoiceCancelPendingBanner } from '../components/invoice-cancel-pending-banner';
 import { InvoiceDetailHeader } from '../components/invoice-detail-header';
 import { InvoiceGenerateResultDialog } from '../components/invoice-generate-result-dialog';
 import { InvoiceIssueDialog } from '../components/invoice-issue-dialog';
@@ -32,6 +33,7 @@ export const InvoiceDetailPage = () => {
     isLoadingRoom,
     otherFeesDialog,
     cancelDialog,
+    cancelPending,
     markPaidDialog,
     issueDialogOpen,
     issueResult,
@@ -79,15 +81,25 @@ export const InvoiceDetailPage = () => {
   }
 
   const isVoid = invoice.invoiceStatus === InvoiceStatus.VOID;
+  const disablePaymentActions = isLocked || cancelPending.isPending;
 
   return (
     <div className="space-y-6">
       <InvoiceDetailHeader
         invoice={invoice}
         onIssue={isLocked ? undefined : handleOpenIssueDialog}
-        onMarkPaid={isLocked ? undefined : markPaidDialog.open}
-        onCancel={isLocked ? undefined : cancelDialog.open}
+        onMarkPaid={disablePaymentActions ? undefined : markPaidDialog.open}
+        onCancel={disablePaymentActions ? undefined : cancelDialog.open}
       />
+
+      {cancelPending.pendingRequestId && (
+        <InvoiceCancelPendingBanner
+          requestId={cancelPending.pendingRequestId}
+          isChecking={cancelPending.isChecking}
+          hasPollError={cancelPending.hasPollError}
+          onCheckStatus={cancelPending.handleCheckStatus}
+        />
+      )}
 
       {isVoid && (
         <AlertBanner
@@ -141,8 +153,8 @@ export const InvoiceDetailPage = () => {
         invoiceId={invoice.id}
         invoiceStatus={invoice.invoiceStatus}
         isLandlord
-        hidePaymentQr={isLocked}
-        isAccountLocked={isLocked}
+        hidePaymentQr={disablePaymentActions}
+        isAccountLocked={disablePaymentActions}
       />
 
       <InvoiceOtherFeesDialog
@@ -152,14 +164,13 @@ export const InvoiceDetailPage = () => {
         initialNote={invoice.note}
         onClose={otherFeesDialog.close}
       />
-
       <InvoiceCancelDialog
         open={cancelDialog.isOpen}
         invoiceId={invoice.id}
         invoiceCode={invoice.code}
+        onPending={cancelPending.startPending}
         onClose={cancelDialog.close}
       />
-
       <InvoiceMarkPaidDialog
         open={markPaidDialog.isOpen}
         invoiceCode={invoice.code}
@@ -168,7 +179,6 @@ export const InvoiceDetailPage = () => {
         onConfirm={handleConfirmMarkPaid}
         onClose={handleCloseMarkPaidDialog}
       />
-
       <InvoiceIssueDialog
         open={issueDialogOpen}
         selectedCount={1}
@@ -178,7 +188,6 @@ export const InvoiceDetailPage = () => {
         onConfirm={handleConfirmIssue}
         onClose={handleCloseIssueDialog}
       />
-
       <InvoiceGenerateResultDialog
         result={regenerateResult}
         roomNameById={{ [invoice.roomId]: invoice.roomName }}

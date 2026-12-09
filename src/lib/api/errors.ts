@@ -20,6 +20,9 @@ export const isInvalidCurrentPasswordError = (error: unknown): boolean =>
   error.response?.status === 401 &&
   error.response.data?.code === 'USER_CHANGE_PASSWORD_INVALID_CURRENT';
 
+export const isUncertainNetworkFailure = (error: unknown): boolean =>
+  isAxiosError(error) && (error.code === 'ECONNABORTED' || !error.response);
+
 /**
  * Converts any API or system error into a user-friendly, localized message for UI.
  */
