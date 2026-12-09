@@ -1,4 +1,5 @@
 import type { BaseEntity, ListParams } from '@/types/api';
+import type { InvoiceCancelOperationStatus } from '../enums/invoice-cancel-status.enum';
 import type { InvoiceBlockReason, InvoiceStatus } from '../enums/invoice-status.enum';
 
 export type InvoiceSortField = 'period' | 'createdAt';
@@ -143,6 +144,15 @@ export interface InvoiceCancelResponseDto extends BaseEntity {
   invoiceStatus: typeof InvoiceStatus.VOID;
   voidReason: string;
 }
+
+export interface InvoiceCancelOperationDto {
+  requestId: string;
+  status: InvoiceCancelOperationStatus;
+  invoiceStatus: typeof InvoiceStatus.ISSUED | typeof InvoiceStatus.VOID;
+  failureCode?: string | null;
+}
+
+export type InvoiceCancelResultDto = InvoiceCancelResponseDto | InvoiceCancelOperationDto;
 
 export type TenantInvoiceSortField = 'period';
 

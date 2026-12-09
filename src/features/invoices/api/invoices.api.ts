@@ -1,8 +1,9 @@
 import { http } from '@/lib/api/http';
 import type { Paginated } from '@/types/api';
 import type {
+  InvoiceCancelOperationDto,
   InvoiceCancelRequestDto,
-  InvoiceCancelResponseDto,
+  InvoiceCancelResultDto,
   InvoiceDetailDto,
   InvoiceGenerateRequestDto,
   InvoiceGenerateResponseDto,
@@ -38,8 +39,17 @@ export const invoicesApi = {
       headers: { 'Idempotency-Key': idempotencyKey },
     }),
 
-  cancelInvoice: (invoiceId: string, payload: InvoiceCancelRequestDto): Promise<InvoiceCancelResponseDto> =>
-    http.post<InvoiceCancelResponseDto>(`/invoices/${invoiceId}/cancel-invoice`, payload),
+  cancelInvoice: (
+    invoiceId: string,
+    payload: InvoiceCancelRequestDto,
+    idempotencyKey: string,
+  ): Promise<InvoiceCancelResultDto> =>
+    http.post<InvoiceCancelResultDto>(`/invoices/${invoiceId}/cancel-invoice`, payload, {
+      headers: { 'Idempotency-Key': idempotencyKey },
+    }),
+
+  getCancelRequest: (invoiceId: string, requestId: string): Promise<InvoiceCancelOperationDto> =>
+    http.get<InvoiceCancelOperationDto>(`/invoices/${invoiceId}/cancel-requests/${requestId}`),
 
   markInvoicePaid: (invoiceId: string): Promise<InvoiceDetailDto> =>
     http.post<InvoiceDetailDto>(`/invoices/${invoiceId}/mark-paid`),

@@ -278,10 +278,21 @@
     "description": "The invoice status will change to void.",
     "warningTitle": "This action cannot be undone",
     "warningDescription": "Once voided, you can regenerate the invoice for this period to create a new pending draft.",
+    "timeoutNoticeTitle": "Cancellation request is awaiting confirmation",
+    "timeoutNoticeDesc": "The connection timed out before a final response arrived. Click Check cancellation request to safely retry with the same request key.",
     "reasonLabel": "Cancellation reason",
     "reasonPlaceholder": "Enter cancellation reason (e.g., Incorrect water meter reading)...",
     "reasonHelper": "Required, 1 to 500 characters.",
-    "confirmButton": "Void invoice"
+    "confirmButton": "Void invoice",
+    "retryButton": "Check cancellation request"
+  },
+  "cancelPending": {
+    "title": "Cancellation in progress",
+    "description": "Rentify is finalizing payment closure before voiding this invoice. Status will update automatically shortly.",
+    "pollErrorDesc": "Could not check the cancellation status right now. Click Check status to refresh.",
+    "requestIdLabel": "Request ID",
+    "checkStatus": "Check status",
+    "failedFallback": "Could not complete invoice cancellation. Please try again later."
   },
   "markPaidDialog": {
     "title": "Mark invoice {{code}} as paid?",
@@ -341,6 +352,8 @@
     "INVOICE_ALREADY_ISSUED": "Issued invoice cannot be modified.",
     "INVOICE_ALREADY_VOIDED": "This invoice has already been voided.",
     "INVOICE_ALREADY_PAID": "This invoice is already marked as paid and cannot be voided.",
+    "INVOICE_HAS_RECEIPTS": "This invoice already has recorded receipts and cannot be voided.",
+    "CANCELLATION_REQUEST_NOT_FOUND": "Cancellation request not found.",
     "INVOICE_NOT_ISSUED": "This invoice is not issued or has already been voided.",
     "INVOICE_FULLY_PAID": "This invoice has already been paid in full; QR is no longer needed.",
     "INVOICE_PAYMENT_CLOSING": "This invoice is currently closing payment processing; QR is temporarily unavailable.",

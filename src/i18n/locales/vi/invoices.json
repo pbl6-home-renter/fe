@@ -278,10 +278,21 @@
     "description": "Hóa đơn sẽ chuyển sang trạng thái đã hủy.",
     "warningTitle": "Không thể hoàn tác",
     "warningDescription": "Sau khi hủy, bạn có thể bấm Lập lại hóa đơn kỳ này để tạo bản nháp mới cho phòng.",
+    "timeoutNoticeTitle": "Yêu cầu hủy đang chờ phản hồi",
+    "timeoutNoticeDesc": "Kết nối bị gián đoạn trước khi nhận phản hồi cuối cùng. Hãy bấm Kiểm tra lại yêu cầu hủy để dùng lại đúng mã yêu cầu mà không tạo trùng thao tác.",
     "reasonLabel": "Lý do hủy",
     "reasonPlaceholder": "Nhập lý do hủy hóa đơn (ví dụ: Nhập nhầm chỉ số công tơ nước)...",
     "reasonHelper": "Bắt buộc từ 1 đến 500 ký tự.",
-    "confirmButton": "Hủy hóa đơn"
+    "confirmButton": "Hủy hóa đơn",
+    "retryButton": "Kiểm tra lại yêu cầu hủy"
+  },
+  "cancelPending": {
+    "title": "Đang xử lý hủy hóa đơn",
+    "description": "Hệ thống đang hoàn tất đóng thanh toán trước khi hủy hóa đơn. Trạng thái sẽ tự động cập nhật trong giây lát.",
+    "pollErrorDesc": "Tạm thời chưa kiểm tra được kết quả hủy. Hãy bấm Kiểm tra trạng thái để cập nhật lại.",
+    "requestIdLabel": "Mã yêu cầu",
+    "checkStatus": "Kiểm tra trạng thái",
+    "failedFallback": "Không thể hoàn tất hủy hóa đơn. Vui lòng thử lại sau."
   },
   "markPaidDialog": {
     "title": "Đánh dấu đã thu hóa đơn {{code}}?",
@@ -341,6 +352,8 @@
     "INVOICE_ALREADY_ISSUED": "Hóa đơn đã phát hành, không thể chỉnh sửa.",
     "INVOICE_ALREADY_VOIDED": "Hóa đơn này đã bị hủy trước đó.",
     "INVOICE_ALREADY_PAID": "Hóa đơn đã được đánh dấu đã thu, không thể hủy.",
+    "INVOICE_HAS_RECEIPTS": "Hóa đơn đã có khoản thu, không thể hủy.",
+    "CANCELLATION_REQUEST_NOT_FOUND": "Không tìm thấy yêu cầu hủy hóa đơn.",
     "INVOICE_NOT_ISSUED": "Hóa đơn chưa được phát hành hoặc đã bị hủy nên không thể thực hiện thao tác này.",
     "INVOICE_FULLY_PAID": "Hóa đơn đã thu đủ tiền, không cần tạo thêm mã QR.",
     "INVOICE_PAYMENT_CLOSING": "Hóa đơn đang trong quá trình đóng/hủy thanh toán, tạm thời không thể tạo mã QR.",
