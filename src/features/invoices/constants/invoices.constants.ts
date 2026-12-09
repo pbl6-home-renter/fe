@@ -5,7 +5,7 @@ import type {
   TenantInvoiceListParams,
   TenantInvoiceSortField,
 } from '../types/invoices.dto';
-import type { PaymentHistoryQueryParams } from '../types/payment-invoice.dto';
+import type { PaymentHistoryQueryParams, PaymentReviewQueryParams } from '../types/payment-invoice.dto';
 
 export const INVOICES_QUERY_KEYS = {
   ALL: ['invoices'] as const,
@@ -23,7 +23,10 @@ export const INVOICE_PAYMENT_QUERY_KEYS = {
     params
       ? ([...INVOICE_PAYMENT_QUERY_KEYS.BY_INVOICE(invoiceId), 'history', params] as const)
       : ([...INVOICE_PAYMENT_QUERY_KEYS.BY_INVOICE(invoiceId), 'history'] as const),
-  REVIEW: () => [...INVOICE_PAYMENT_QUERY_KEYS.ALL, 'review'] as const,
+  REVIEW: (params?: PaymentReviewQueryParams) =>
+    params
+      ? ([...INVOICE_PAYMENT_QUERY_KEYS.ALL, 'review', params] as const)
+      : ([...INVOICE_PAYMENT_QUERY_KEYS.ALL, 'review'] as const),
 };
 
 export const ALLOWED_INVOICE_SORTS: InvoiceSortField[] = ['period', 'createdAt'];

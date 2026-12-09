@@ -56,8 +56,24 @@
     "reason": "Reason and evidence",
     "recordRefund": "Record refund",
     "reviewTitle": "Transactions needing review",
-    "allocateHere": "Allocate to this invoice",
-    "allocated": "Transaction allocated",
+    "reviewQueue": {
+      "subtitle": "SePay transfers that could not be matched automatically to an invoice. Select a target invoice and enter a reason to allocate.",
+      "refresh": "Refresh",
+      "emptyTitle": "No transactions needing review",
+      "emptyDesc": "All of your SePay transfers have been matched or allocated.",
+      "errorTitle": "Could not load unmatched transactions",
+      "errorDesc": "An error occurred while loading the review queue. Please try again.",
+      "noContent": "No transfer description",
+      "allocateAction": "Allocate to invoice",
+      "allocateDialogTitle": "Allocate transaction to invoice",
+      "allocateDialogDesc": "Choose an issued invoice to credit this transfer to and explain your verification.",
+      "targetInvoiceLabel": "Target invoice (issued)",
+      "targetInvoicePlaceholder": "Select an invoice to allocate...",
+      "loadingInvoices": "Loading issued invoices...",
+      "noIssuedInvoices": "There are no issued invoices available for allocation.",
+      "reasonPlaceholder": "Example: Tenant omitted payment code; verified for Room 101 December rent",
+      "confirmAllocate": "Confirm allocation"
+    },
     "historyTitle": "Receipts and refunds",
     "sepay": "SePay transfer",
     "adjust": "Adjust receipt",
@@ -297,7 +313,10 @@
     "refundAmountInvalid": "Refund amount must be a positive integer (VND).",
     "refundAmountExceedsExcess": "Refund amount cannot exceed the remaining unrefunded excess.",
     "refundReasonRequired": "Enter the refund reason and evidence.",
-    "refundReasonMax": "Refund reason cannot exceed 500 characters."
+    "refundReasonMax": "Refund reason cannot exceed 500 characters.",
+    "allocateInvoiceRequired": "Please select a target invoice.",
+    "allocateReasonRequired": "Enter a reason for allocating this transaction.",
+    "allocateReasonMax": "Allocation reason cannot exceed 500 characters."
   },
   "apiSuccess": {
     "INVOICES_GENERATED": "Invoices generated for the selected period.",
@@ -307,11 +326,13 @@
     "INVOICE_MARKED_PAID": "Invoice has been marked as paid.",
     "PAYMENT_MANUAL_RECEIPT_RECORDED": "Manual receipt recorded.",
     "PAYMENT_MANUAL_ADJUSTMENT_RECORDED": "Manual receipt adjustment recorded.",
-    "PAYMENT_REFUND_RECORDED": "Excess refund recorded."
+    "PAYMENT_REFUND_RECORDED": "Excess refund recorded.",
+    "PAYMENT_RECEIPT_ALLOCATED": "Transaction allocated to the invoice."
   },
   "apiErrors": {
     "INVOICE_NOT_FOUND": "Invoice not found.",
     "RECEIPT_NOT_FOUND": "Receipt not found.",
+    "RECEIPT_ALREADY_ALLOCATED": "This transaction has already been allocated to an invoice.",
     "RECEIPT_NOT_MANUAL": "Only manual receipts can be adjusted; SePay receipts cannot be edited.",
     "ADJUSTMENT_EXCEEDS_RECEIPT": "Negative adjustment exceeds the remaining value of this receipt.",
     "ADJUSTMENT_CONFLICTS_REFUND": "Cannot reduce this receipt because its excess has already been refunded.",

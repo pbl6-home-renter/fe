@@ -9,6 +9,7 @@ import { InvoiceGenerateResultDialog } from '../components/invoice-generate-resu
 import { InvoiceIssueDialog } from '../components/invoice-issue-dialog';
 import { InvoiceListTable } from '../components/invoice-list-table';
 import { InvoiceMarkPaidDialog } from '../components/invoice-mark-paid-dialog';
+import { UnmatchedReceiptsReviewCard } from '../components/unmatched-receipts-review-card';
 import { useInvoiceList } from '../hooks/use-invoice-list';
 
 export const InvoiceListPage = () => {
@@ -108,6 +109,8 @@ export const InvoiceListPage = () => {
         isError={isError}
         onRetry={() => void refetch()}
       />
+
+      <UnmatchedReceiptsReviewCard isReadOnly={isLocked} />
 
       <InvoiceGenerateDialog
         open={generateDialogOpen}
