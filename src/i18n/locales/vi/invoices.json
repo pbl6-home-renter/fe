@@ -56,8 +56,24 @@
     "reason": "Lý do và chứng từ",
     "recordRefund": "Ghi nhận đã hoàn",
     "reviewTitle": "Giao dịch cần tra soát",
-    "allocateHere": "Gắn vào hóa đơn này",
-    "allocated": "Đã phân bổ giao dịch",
+    "reviewQueue": {
+      "subtitle": "Các giao dịch chuyển khoản SePay chưa khớp tự động với hóa đơn nào. Chọn hóa đơn đích và nhập lý do để phân bổ.",
+      "refresh": "Làm mới",
+      "emptyTitle": "Không có giao dịch nào cần tra soát",
+      "emptyDesc": "Tất cả các giao dịch chuyển khoản SePay của bạn đều đã được khớp hoặc phân bổ.",
+      "errorTitle": "Không tải được danh sách giao dịch cần tra soát",
+      "errorDesc": "Đã có lỗi xảy ra khi tải hàng chờ tra soát. Vui lòng thử lại.",
+      "noContent": "Không có nội dung chuyển khoản",
+      "allocateAction": "Phân bổ vào hóa đơn",
+      "allocateDialogTitle": "Phân bổ giao dịch vào hóa đơn",
+      "allocateDialogDesc": "Chọn hóa đơn đã phát hành cần cộng khoản tiền này và ghi rõ lý do đối chiếu.",
+      "targetInvoiceLabel": "Hóa đơn đích (đã phát hành)",
+      "targetInvoicePlaceholder": "Chọn hóa đơn cần phân bổ...",
+      "loadingInvoices": "Đang tải danh sách hóa đơn...",
+      "noIssuedInvoices": "Hiện chưa có hóa đơn nào ở trạng thái Đã phát hành để phân bổ.",
+      "reasonPlaceholder": "Ví dụ: Khách chuyển khoản thiếu mã thanh toán, đã đối chiếu đúng tiền phòng 101 tháng 12",
+      "confirmAllocate": "Xác nhận phân bổ"
+    },
     "historyTitle": "Lịch sử khoản thu và hoàn tiền",
     "sepay": "Chuyển khoản SePay",
     "adjust": "Điều chỉnh khoản thu",
@@ -297,7 +313,10 @@
     "refundAmountInvalid": "Số tiền hoàn phải là số nguyên dương (VND).",
     "refundAmountExceedsExcess": "Số tiền hoàn không được vượt quá số tiền thừa chưa hoàn.",
     "refundReasonRequired": "Nhập lý do và chứng từ hoàn tiền.",
-    "refundReasonMax": "Lý do hoàn tiền không vượt quá 500 ký tự."
+    "refundReasonMax": "Lý do hoàn tiền không vượt quá 500 ký tự.",
+    "allocateInvoiceRequired": "Vui lòng chọn hóa đơn cần phân bổ.",
+    "allocateReasonRequired": "Nhập lý do phân bổ giao dịch.",
+    "allocateReasonMax": "Lý do phân bổ không vượt quá 500 ký tự."
   },
   "apiSuccess": {
     "INVOICES_GENERATED": "Đã lập hóa đơn cho kỳ đã chọn.",
@@ -307,11 +326,13 @@
     "INVOICE_MARKED_PAID": "Đã đánh dấu hóa đơn là đã thu.",
     "PAYMENT_MANUAL_RECEIPT_RECORDED": "Đã ghi nhận khoản thu ngoài SePay.",
     "PAYMENT_MANUAL_ADJUSTMENT_RECORDED": "Đã ghi nhận điều chỉnh khoản thu.",
-    "PAYMENT_REFUND_RECORDED": "Đã ghi nhận khoản hoàn tiền thừa."
+    "PAYMENT_REFUND_RECORDED": "Đã ghi nhận khoản hoàn tiền thừa.",
+    "PAYMENT_RECEIPT_ALLOCATED": "Đã phân bổ giao dịch vào hóa đơn thành công."
   },
   "apiErrors": {
     "INVOICE_NOT_FOUND": "Không tìm thấy hóa đơn.",
     "RECEIPT_NOT_FOUND": "Không tìm thấy khoản thu này.",
+    "RECEIPT_ALREADY_ALLOCATED": "Giao dịch này đã được phân bổ vào hóa đơn trước đó.",
     "RECEIPT_NOT_MANUAL": "Chỉ có thể điều chỉnh khoản thu ghi tay, không thể sửa giao dịch SePay.",
     "ADJUSTMENT_EXCEEDS_RECEIPT": "Số tiền giảm vượt quá giá trị còn lại của khoản thu.",
     "ADJUSTMENT_CONFLICTS_REFUND": "Không thể điều chỉnh giảm vì khoản tiền thừa tương ứng đã được hoàn.",

@@ -44,11 +44,27 @@ export interface PaymentHistoryQueryParams {
   cursor?: string;
 }
 
-export interface ReviewReceiptDto {
+export interface PaymentReviewItemDto {
   id: string;
   amount: string;
   occurredAt: string;
-  note: string | null;
+  bankCode: string;
+  content: string | null;
+}
+
+export interface PaymentReviewListResponseDto {
+  items: PaymentReviewItemDto[];
+  nextCursor: string | null;
+}
+
+export interface PaymentReviewQueryParams {
+  limit?: number;
+  cursor?: string;
+}
+
+export interface ReceiptAllocateRequestDto {
+  invoiceId: string;
+  reason: string;
 }
 
 export interface ManualReceiptRequestDto {

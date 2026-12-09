@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useDisclosure } from '@/hooks/use-disclosure';
 import { getApiErrorMessage } from '@/lib/api/api-messages';
 import { getApiErrorCode } from '@/lib/api/errors';
 import { useNotify } from '@/lib/notifications/use-notify';
-import { paymentInvoiceApi } from '../api/payment-invoice.api';
 import { INVOICE_PAYMENT_QUERY_KEYS } from '../constants/invoices.constants';
 import { InvoiceStatus } from '../enums/invoice-status.enum';
 import { CollectionStatus } from '../enums/payment-collection.enum';
@@ -27,7 +26,6 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   const client = useQueryClient();
 
   const [qrOpen, setQrOpen] = useState(false);
-  const [reviewReason, setReviewReason] = useState('');
   const [adjustTarget, setAdjustTarget] = useState<PaymentHistoryItemDto | null>(null);
   const refundDialog = useDisclosure(false);
 
@@ -60,13 +58,6 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
     enabled: qrOpen && canShowQr,
   });
 
-  const review = useQuery({
-    queryKey: INVOICE_PAYMENT_QUERY_KEYS.REVIEW(),
-    queryFn: paymentInvoiceApi.review,
-    enabled: canManagePayments,
-    retry: false,
-  });
-
   const collectedAmount = summary.data?.collectedAmount;
   const remainingAmount = summary.data?.remainingAmount;
 
@@ -85,12 +76,6 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
     }
     prevRemainingRef.current = remainingAmount;
   }, [canShowQr, client, invoiceId, qrOpen, remainingAmount]);
-
-  const refresh = useCallback(() => {
-    void client.invalidateQueries({ queryKey: INVOICE_PAYMENT_QUERY_KEYS.SUMMARY(invoiceId) });
-    void client.invalidateQueries({ queryKey: INVOICE_PAYMENT_QUERY_KEYS.HISTORY(invoiceId) });
-    void client.invalidateQueries({ queryKey: INVOICE_PAYMENT_QUERY_KEYS.REVIEW() });
-  }, [client, invoiceId]);
 
   const handleToggleQr = useCallback(() => {
     setQrOpen((prev) => !prev);
@@ -111,16 +96,6 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
   const handleCloseAdjustDialog = useCallback(() => {
     setAdjustTarget(null);
   }, []);
-
-  const allocate = useMutation({
-    meta: { globalLoading: true },
-    mutationFn: (receiptId: string) => paymentInvoiceApi.allocate(receiptId, invoiceId, reviewReason),
-    onSuccess: () => {
-      setReviewReason('');
-      refresh();
-      notify.success(t('payment.allocated'));
-    },
-  });
 
   const qrErrorCode = qr.isError ? getApiErrorCode(qr.error) : null;
   const qrErrorMessage = qr.isError
@@ -148,9 +123,5 @@ export const useInvoicePayment = (invoiceId: string, isLandlord: boolean, option
     setAdjustTarget,
     handleCloseAdjustDialog,
     refundDialog,
-    review,
-    reviewReason,
-    setReviewReason,
-    allocate,
   };
 };

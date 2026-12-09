@@ -9,7 +9,9 @@ import type {
   PaymentHistoryQueryParams,
   PaymentHistoryResponseDto,
   PaymentReceiptResponseDto,
-  ReviewReceiptDto,
+  PaymentReviewListResponseDto,
+  PaymentReviewQueryParams,
+  ReceiptAllocateRequestDto,
 } from '../types/payment-invoice.dto';
 
 export const paymentInvoiceApi = {
@@ -32,10 +34,11 @@ export const paymentInvoiceApi = {
       headers: { 'Idempotency-Key': key },
     }),
 
-  review: (): Promise<ReviewReceiptDto[]> => http.get<ReviewReceiptDto[]>('/payments/receipts/review'),
+  review: (params?: PaymentReviewQueryParams): Promise<PaymentReviewListResponseDto> =>
+    http.get<PaymentReviewListResponseDto>('/payments/receipts/review', { params }),
 
-  allocate: (receiptId: string, invoiceId: string, reason: string) =>
-    http.post(`/payments/receipts/${receiptId}/allocations`, { invoiceId, reason }),
+  allocate: (receiptId: string, payload: ReceiptAllocateRequestDto): Promise<PaymentReceiptResponseDto> =>
+    http.post<PaymentReceiptResponseDto>(`/payments/receipts/${receiptId}/allocations`, payload),
 
   adjust: (receiptId: string, payload: ManualAdjustmentRequestDto, key: string): Promise<PaymentHistoryItemDto> =>
     http.post<PaymentHistoryItemDto>(`/payments/manual-receipts/${receiptId}/adjustments`, payload, {

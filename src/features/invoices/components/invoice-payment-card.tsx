@@ -10,7 +10,6 @@ import type { PaymentHistoryItemDto } from '../types/payment-invoice.dto';
 import { InvoiceManualAdjustmentDialog } from './invoice-manual-adjustment-dialog';
 import { InvoiceManualReceiptSection } from './invoice-manual-receipt-section';
 import { InvoicePaymentHistorySection } from './invoice-payment-history-section';
-import { InvoicePaymentLandlordActions } from './invoice-payment-landlord-actions';
 import { InvoicePaymentQrSection } from './invoice-payment-qr-section';
 import { InvoicePaymentSummarySection } from './invoice-payment-summary-section';
 import { InvoiceRefundDialog } from './invoice-refund-dialog';
@@ -105,8 +104,6 @@ export const InvoicePaymentCard = ({
           )}
 
           {payment.canManagePayments && <InvoiceManualReceiptSection invoiceId={invoiceId} />}
-
-          {payment.canManagePayments && <InvoicePaymentLandlordActions payment={payment} />}
         </CardContent>
       </Card>
 
