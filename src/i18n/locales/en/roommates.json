@@ -9,10 +9,7 @@
     "emptyTitle": "No roommates found",
     "emptyDesc": "There are no public roommate profiles yet. Create your profile so others can find you!",
     "filteredEmptyTitle": "No matching results",
-    "filteredEmptyDesc": "No roommate matches your selected filters. Try broadening your search criteria.",
-    "pageInfo": "Page {{page}} of {{total}}",
-    "prevPage": "Previous",
-    "nextPage": "Next"
+    "filteredEmptyDesc": "No roommate matches your selected filters. Try broadening your search criteria."
   },
   "filter": {
     "title": "Search Filters",

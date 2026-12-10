@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@/components/feedback/skeleton';
 import { EmptyState } from '@/components/feedback/empty-state';
 import { ErrorState } from '@/components/feedback/error-state';
-import { Button } from '@/components/ui/button';
+import { Pagination } from '@/components/ui/pagination/pagination';
 import { RoommateCard, type CandidateMatchStatus } from './roommate-card';
 import type { PublicRoommateProfileDto } from '../../types/roommate.dto';
 
@@ -98,33 +98,14 @@ export const RoommateSearchGrid = ({
             ))}
           </div>
 
-          {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-rentify-divider">
-              <span className="text-xs text-rentify-text-secondary">
-                {t('page.pageInfo', { page: pageNo, total: totalPages })}
-              </span>
-
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => onPageChange(pageNo - 1)}
-                  disabled={pageNo <= 1 || isFetching}
-                >
-                  {t('page.prevPage')}
-                </Button>
-                <span className="text-xs font-semibold tabular-nums text-rentify-text-primary px-1">{pageNo}</span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => onPageChange(pageNo + 1)}
-                  disabled={pageNo >= totalPages || isFetching}
-                >
-                  {t('page.nextPage')}
-                </Button>
-              </div>
-            </div>
+            <Pagination
+              className="border-t border-rentify-divider pt-4"
+              page={pageNo}
+              totalPages={totalPages}
+              onPageChange={onPageChange}
+              disabled={isFetching}
+            />
           )}
         </div>
       )}

@@ -41,11 +41,7 @@
     "compact": "Compact",
     "standard": "Standard",
     "comfortable": "Comfortable",
-    "range": "{{from}}–{{to}} of {{total}} results",
     "rowsPerPage": "Rows",
-    "pagination": "Pagination",
-    "previousPage": "Previous page",
-    "nextPage": "Next page",
     "selectedOnPage": "{{count}} rows selected on this page",
     "clearSelection": "Clear selection",
     "selectPage": "Select all rows on this page",
@@ -294,5 +290,12 @@
   "lockedAccountLabels": {
     "landlordLocked": "Landlord account is locked",
     "userLocked": "Account is locked"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "pageInfo": "Page {{page}} of {{total}}",
+    "range": "{{from}}–{{to}} of {{total}} results",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
   }
 }

@@ -4,7 +4,7 @@ import { EmptyState } from '@/components/feedback/empty-state';
 import { ErrorState } from '@/components/feedback/error-state';
 import { Skeleton } from '@/components/feedback/skeleton';
 import { PageHeader } from '@/components/ui/page-header';
-import { Button } from '@/components/ui/button';
+import { Pagination } from '@/components/ui/pagination/pagination';
 import { ROUTES } from '@/config/routes.config';
 import { TenantRoomCards } from '../../components/tenant/tenant-room-cards';
 import { useRoomHubQuery } from '../../hooks/use-room-hub-query';
@@ -61,35 +61,13 @@ export const TenantRoomsPage = () => {
           <TenantRoomCards rooms={rooms} />
 
           {totalPages > 1 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-rentify-divider">
-              <span className="text-xs text-rentify-text-secondary">
-                {t('tenantRoom.pageInfo', { page: pageNo, total: totalPages })}
-              </span>
-
-              <div className="flex items-center gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handlePageChange(pageNo - 1)}
-                  disabled={pageNo <= 1 || isFetching}
-                  className="text-xs rounded-xl"
-                >
-                  {t('tenantRoom.prevPage')}
-                </Button>
-                <span className="text-xs font-bold tabular-nums text-rentify-primary px-2">{pageNo}</span>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handlePageChange(pageNo + 1)}
-                  disabled={pageNo >= totalPages || isFetching}
-                  className="text-xs rounded-xl"
-                >
-                  {t('tenantRoom.nextPage')}
-                </Button>
-              </div>
-            </div>
+            <Pagination
+              className="border-t border-rentify-divider pt-6"
+              page={pageNo}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+              disabled={isFetching}
+            />
           )}
         </div>
       )}
