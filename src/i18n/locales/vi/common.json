@@ -41,11 +41,7 @@
     "compact": "Gọn",
     "standard": "Tiêu chuẩn",
     "comfortable": "Thoải mái",
-    "range": "{{from}}–{{to}} / {{total}} kết quả",
     "rowsPerPage": "Số dòng",
-    "pagination": "Phân trang",
-    "previousPage": "Trang trước",
-    "nextPage": "Trang sau",
     "selectedOnPage": "Đã chọn {{count}} dòng trên trang này",
     "clearSelection": "Bỏ chọn",
     "selectPage": "Chọn tất cả dòng trên trang này",
@@ -294,5 +290,12 @@
   "lockedAccountLabels": {
     "landlordLocked": "Tài khoản chủ trọ đã bị khóa",
     "userLocked": "Tài khoản đã bị khóa"
+  },
+  "pagination": {
+    "label": "Phân trang",
+    "pageInfo": "Trang {{page}} / {{total}}",
+    "range": "{{from}}–{{to}} / {{total}} kết quả",
+    "previousPage": "Trang trước",
+    "nextPage": "Trang sau"
   }
 }

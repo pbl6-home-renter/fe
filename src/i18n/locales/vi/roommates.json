@@ -9,10 +9,7 @@
     "emptyTitle": "Chưa có bạn ở ghép nào",
     "emptyDesc": "Hiện chưa có hồ sơ bạn ở ghép nào được đăng tải công khai. Hãy tạo hồ sơ để người khác tìm thấy bạn!",
     "filteredEmptyTitle": "Không tìm thấy kết quả phù hợp",
-    "filteredEmptyDesc": "Không có bạn ở ghép nào phù hợp với bộ lọc đã chọn. Hãy thử nới lỏng các tiêu chí tìm kiếm.",
-    "pageInfo": "Trang {{page}} / {{total}}",
-    "prevPage": "Trang trước",
-    "nextPage": "Trang sau"
+    "filteredEmptyDesc": "Không có bạn ở ghép nào phù hợp với bộ lọc đã chọn. Hãy thử nới lỏng các tiêu chí tìm kiếm."
   },
   "filter": {
     "title": "Bộ lọc tìm kiếm",
