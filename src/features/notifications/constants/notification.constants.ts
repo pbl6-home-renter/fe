@@ -1,5 +1,9 @@
 export const NOTIFICATION_PAGE_SIZE = 20;
 
+export const PAYMENT_NOTIFICATION_MESSAGE_KEYS = {
+  RECEIVED: 'payment.received',
+} as const;
+
 export const NOTIFICATION_API_ROUTES = {
   LIST: '/notifications',
   MARK_ALL_READ: '/notifications/mark-all-read',

@@ -11,6 +11,12 @@
   "markAllRead": "Đánh dấu tất cả đã đọc",
   "filters": { "label": "Lọc thông báo", "all": "Tất cả", "unread": "Chưa đọc" },
   "categories": { "chat": "Tin nhắn", "invoice": "Hóa đơn", "issue": "Sự cố", "system": "Hệ thống" },
+  "paymentEvents": {
+    "received": {
+      "title": "Đã nhận khoản thu",
+      "body": "Đã ghi nhận khoản thu {{amount}} cho hóa đơn của bạn."
+    }
+  },
   "contractMemberEvents": {
     "unknownMember": "Thành viên",
     "unknownRoom": "phòng thuê",

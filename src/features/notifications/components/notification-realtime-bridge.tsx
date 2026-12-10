@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSocket } from '@/features/realtime/hooks/use-socket';
 import { useNotify } from '@/lib/notifications/use-notify';
-import { NOTIFICATION_QUERY_KEY, NOTIFICATION_SOCKET_EVENTS } from '../constants/notification.constants';
+import {
+  NOTIFICATION_QUERY_KEY,
+  NOTIFICATION_SOCKET_EVENTS,
+  PAYMENT_NOTIFICATION_MESSAGE_KEYS,
+} from '../constants/notification.constants';
 import { useNotificationPreferencesQuery } from '../hooks/use-notification-preferences-query';
 import { useMarkNotificationReadMutation } from '../hooks/use-mark-notification-read-mutation';
 import { BusinessNotificationToast } from './business-notification-toast';
@@ -13,6 +17,7 @@ import { ISSUE_QUERY_KEYS } from '@/features/issues/constants/issue.constants';
 import { useTranslation } from 'react-i18next';
 import { getNotificationContent, getNotificationDestination } from '../utils/notification-registry';
 import { useAuth } from '@/features/auth/hooks/use-auth';
+import { INVOICES_QUERY_KEYS, INVOICE_PAYMENT_QUERY_KEYS } from '@/features/invoices/constants/invoices.constants';
 
 export const NotificationRealtimeBridge = () => {
   const { socket } = useSocket();
@@ -36,6 +41,13 @@ export const NotificationRealtimeBridge = () => {
       sync();
       if (!isNotificationCreatedEvent(payload) || seenIds.current.has(payload.notificationId)) return;
       if (payload.type === 'issue') void client.invalidateQueries({ queryKey: ISSUE_QUERY_KEYS.ALL });
+      if (payload.data?.messageKey === PAYMENT_NOTIFICATION_MESSAGE_KEYS.RECEIVED) {
+        const invoiceId = payload.data.invoiceId;
+        if (typeof invoiceId === 'string' && invoiceId.trim()) {
+          void client.invalidateQueries({ queryKey: INVOICE_PAYMENT_QUERY_KEYS.BY_INVOICE(invoiceId.trim()) });
+          void client.invalidateQueries({ queryKey: INVOICES_QUERY_KEYS.ALL });
+        }
+      }
       seenIds.current.add(payload.notificationId);
       if (seenIds.current.size > 500) {
         const oldestId = seenIds.current.values().next().value;

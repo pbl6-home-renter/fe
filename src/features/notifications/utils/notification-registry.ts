@@ -2,7 +2,8 @@ import type { ParseKeys, TFunction } from 'i18next';
 import { ROUTES } from '@/config/routes.config';
 import type { Role } from '@/types/role';
 import { Role as UserRole } from '@/types/role';
-import { formatDate } from '@/lib/utils/format';
+import { formatDate, formatVnd } from '@/lib/utils/format';
+import { PAYMENT_NOTIFICATION_MESSAGE_KEYS } from '../constants/notification.constants';
 
 type NotificationData = Record<string, unknown>;
 type NotificationI18nKey = ParseKeys<'notifications'>;
@@ -62,11 +63,28 @@ const contractMemberParams = (data: NotificationData, t: TFunction<'notification
   leftOn: formatDate(readString(data, 'leftOn')),
 });
 
+const paymentRoute = (data: NotificationData, role: Role | null) => {
+  const invoiceId = readString(data, 'invoiceId');
+  if (!invoiceId) return null;
+  return role === UserRole.TENANT ? ROUTES.TENANT.INVOICE_DETAIL(invoiceId) : ROUTES.LANDLORD.INVOICE_DETAIL(invoiceId);
+};
+
+const paymentParams = (data: NotificationData) => {
+  const amount = readString(data, 'amount');
+  return { amount: amount ? formatVnd(amount) : '' };
+};
+
 /**
  * One entry per `data.messageKey` (see community-service `docs/notifications.md`).
  * Adding a notification = add an entry here + its `vi`/`en` keys in `notifications.json`.
  */
 export const NOTIFICATION_REGISTRY: Record<string, NotificationDefinition> = {
+  [PAYMENT_NOTIFICATION_MESSAGE_KEYS.RECEIVED]: {
+    titleKey: 'paymentEvents.received.title',
+    bodyKey: 'paymentEvents.received.body',
+    params: paymentParams,
+    route: paymentRoute,
+  },
   'contract.member_added': {
     titleKey: 'contractMemberEvents.added.title',
     bodyKey: 'contractMemberEvents.added.body',
