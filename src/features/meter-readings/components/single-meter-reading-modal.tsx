@@ -165,7 +165,7 @@ export const SingleMeterReadingModal = ({
                   size="sm"
                   onClick={openCameraPicker}
                   disabled={isProcessing}
-                  className="absolute inset-0 h-full w-full rounded-xl bg-rentify-text-primary/60 p-0 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-rentify-text-primary/70 hover:text-white focus-visible:opacity-100"
+                  className="absolute inset-0 h-full w-full rounded-xl bg-rentify-text-primary/60 p-0 text-xs text-rentify-on-primary opacity-0 transition-opacity group-hover:opacity-100 hover:bg-rentify-text-primary/70 hover:text-rentify-on-primary focus-visible:opacity-100"
                 >
                   {t('actions.retake')}
                 </Button>
@@ -184,14 +184,14 @@ export const SingleMeterReadingModal = ({
               </Button>
             )}
             {(evidenceMediaId || previewUrl) && (
-              <span className="text-[11px] text-rentify-success font-medium inline-flex items-center gap-1">
+              <span className="text-xs text-rentify-success font-medium inline-flex items-center gap-1">
                 <ImageIcon className="w-3.5 h-3.5" />
                 <span>{t('status.photoAttached')}</span>
               </span>
             )}
           </div>
-          {ocrWarning && <p className="text-[11px] text-rentify-warning font-medium">{ocrWarning}</p>}
-          {formError && <p className="text-[11px] text-rentify-error font-semibold">{formError}</p>}
+          {ocrWarning && <p className="text-xs text-rentify-warning font-medium">{ocrWarning}</p>}
+          {formError && <p className="text-xs text-rentify-error font-semibold">{formError}</p>}
         </div>
       </div>
     </Dialog>

@@ -54,7 +54,7 @@ export const TenantDashboardFullState = ({ contracts, activeCount }: TenantDashb
             <Home className="w-5 h-5 text-rentify-primary" />
           </div>
           <div className="mt-4">
-            <span className="text-2xl font-bold text-rentify-text-primary tracking-tight">{activeCount}</span>
+            <span className="text-2xl font-bold text-rentify-text-rentify-primary tracking-tight">{activeCount}</span>
           </div>
         </Card>
 
@@ -87,7 +87,7 @@ export const TenantDashboardFullState = ({ contracts, activeCount }: TenantDashb
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-bold text-rentify-text-primary">{t('tenant.myRoomsTitle')}</h2>
+            <h2 className="text-lg font-bold text-rentify-text-rentify-primary">{t('tenant.myRoomsTitle')}</h2>
             <span className="rounded-full bg-rentify-surface-container-low px-2.5 py-0.5 text-xs font-semibold text-rentify-text-secondary border border-rentify-divider">
               {t('tenant.previewCount', { count: activeCount })}
             </span>

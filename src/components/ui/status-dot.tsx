@@ -29,7 +29,7 @@ export const StatusDot = ({ variant = 'neutral', label, pulse = false, className
         {pulse && (
           <span className={cn('absolute inline-flex w-full h-full rounded-full opacity-75 animate-ping', dotColor)} />
         )}
-        <span className={cn('relative inline-flex w-[7px] h-[7px] rounded-full shrink-0', dotColor)} />
+        <span className={cn('relative inline-flex w-2 h-2 rounded-full shrink-0', dotColor)} />
       </span>
 
       {label && <span className="text-xs sm:text-sm font-medium text-rentify-text-primary leading-none">{label}</span>}

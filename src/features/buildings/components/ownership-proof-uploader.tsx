@@ -75,7 +75,7 @@ export const OwnershipProofUploader = ({ onChange, disabled = false, buildingId 
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-3 rounded-lg border border-rentify-border bg-white text-sm"
+                  className="flex items-center justify-between p-3 rounded-lg border border-rentify-border bg-rentify-surface text-sm"
                 >
                   <div className="flex items-center gap-3 min-w-0 pr-2">
                     <div className="w-8 h-8 rounded bg-surface-container-low flex items-center justify-center shrink-0 text-rentify-text-secondary">
@@ -87,7 +87,7 @@ export const OwnershipProofUploader = ({ onChange, disabled = false, buildingId 
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-rentify-text-primary truncate">{item.file.name}</p>
-                      <p className="text-[11px] text-rentify-text-secondary">{sizeInMb} MB</p>
+                      <p className="text-xs text-rentify-text-secondary">{sizeInMb} MB</p>
                     </div>
                   </div>
 

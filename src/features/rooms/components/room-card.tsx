@@ -35,7 +35,7 @@ export const RoomCard = ({ room, buildingId }: RoomCardProps) => {
               </h4>
               {room.activeIssuesCount > 0 && (
                 <span
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-rentify-error bg-rentify-error/10 border border-rentify-error/20 px-1.5 py-0.5 rounded-md"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-rentify-error bg-rentify-error/10 border border-rentify-error/20 px-1.5 py-0.5 rounded-md"
                   title={t('activeIssuesTooltip', {
                     count: room.activeIssuesCount,
                   })}
@@ -58,11 +58,11 @@ export const RoomCard = ({ room, buildingId }: RoomCardProps) => {
         <div className="pt-2 border-t border-rentify-divider/60 flex items-center justify-between text-xs">
           <div className="font-bold text-rentify-primary text-sm">
             {formatPrice(room.rentPrice)}
-            <span className="text-[11px] font-normal text-rentify-text-secondary ml-1">{t('units.perMonth')}</span>
+            <span className="text-xs font-normal text-rentify-text-secondary ml-1">{t('units.perMonth')}</span>
           </div>
 
           {room.currentTenantName ? (
-            <div className="flex items-center gap-1 text-rentify-text-secondary text-[11px] truncate max-w-[140px]">
+            <div className="flex items-center gap-1 text-rentify-text-secondary text-xs truncate max-w-[140px]">
               <User className="w-3 h-3 shrink-0" />
               <span className="truncate">{room.currentTenantName}</span>
             </div>

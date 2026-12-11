@@ -36,7 +36,7 @@ const PhotoThumbnail = ({ file, isCover, onRemove, disabled }: PhotoThumbnailPro
     <div className="relative group aspect-square rounded-xl overflow-hidden border border-rentify-divider bg-surface-container-low">
       <img src={previewUrl} alt={file.name} className="w-full h-full object-cover" />
       {isCover && (
-        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-rentify-primary text-white shadow-sm">
+        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-xs font-bold rounded-md bg-rentify-primary text-rentify-on-primary shadow-xs">
           {t('uploader.coverBadge')}
         </span>
       )}
@@ -51,13 +51,13 @@ const PhotoThumbnail = ({ file, isCover, onRemove, disabled }: PhotoThumbnailPro
             e.stopPropagation();
             onRemove();
           }}
-          className="h-6 w-6 rounded-full bg-rentify-surface text-rentify-text-primary hover:bg-rentify-error hover:text-white border-rentify-divider shadow-sm"
+          className="h-6 w-6 rounded-full bg-rentify-surface text-rentify-text-primary hover:bg-rentify-error hover:text-rentify-on-primary border-rentify-divider shadow-xs"
         >
           <X className="w-3.5 h-3.5" />
         </IconButton>
       </div>
-      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-1.5">
-        <p className="text-[10px] text-white truncate font-medium">{file.name}</p>
+      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-rentify-text-primary/70 to-transparent p-1.5">
+        <p className="text-xs text-rentify-on-primary truncate font-medium">{file.name}</p>
       </div>
     </div>
   );
@@ -94,7 +94,7 @@ export const RoomPhotosUploader = ({
           <label className="text-xs font-semibold text-rentify-text-primary">
             {t('uploader.title')} <span className="text-rentify-error">*</span>
           </label>
-          <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-rentify-error/10 text-rentify-error border border-rentify-error/20">
+          <span className="text-xs font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-rentify-error/10 text-rentify-error border border-rentify-error/20">
             {t('uploader.requiredBadge')}
           </span>
         </div>
@@ -121,7 +121,7 @@ export const RoomPhotosUploader = ({
           <UploadCloud className="w-5 h-5" />
         </div>
         <p className="text-xs font-medium text-rentify-text-primary mb-1">{t('uploader.dragDropOrBrowse')}</p>
-        <p className="text-[11px] text-rentify-text-secondary mb-2">{t('uploader.photosHint')}</p>
+        <p className="text-xs text-rentify-text-secondary mb-2">{t('uploader.photosHint')}</p>
         <Button
           type="button"
           variant="outline"

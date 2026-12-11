@@ -36,7 +36,7 @@ export const RoommateSearchFilterSidebar = ({
   };
 
   return (
-    <Card className="w-full lg:w-76 shrink-0 p-5 space-y-5 rounded-2xl bg-rentify-card border border-rentify-divider shadow-sm">
+    <Card className="w-full lg:w-76 shrink-0 p-5 space-y-5 rounded-2xl bg-rentify-card border border-rentify-divider shadow-xs">
       <div className="flex items-center justify-between pb-3 border-b border-rentify-divider">
         <div className="flex items-center gap-2">
           <SlidersHorizontal className="h-4 w-4 text-rentify-primary" />

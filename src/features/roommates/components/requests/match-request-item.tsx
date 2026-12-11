@@ -53,7 +53,7 @@ export const MatchRequestItem = ({
             <span className="font-bold text-sm text-rentify-text-primary truncate group-hover:text-rentify-primary transition-colors">
               {displayName}
             </span>
-            <Badge variant={statusCfg.variant} className="text-[10px] py-0 px-1.5">
+            <Badge variant={statusCfg.variant} className="text-xs py-0 px-1.5">
               {t(statusCfg.labelKey)}
             </Badge>
           </div>
@@ -61,7 +61,7 @@ export const MatchRequestItem = ({
             <Clock className="h-3 w-3 shrink-0" />
             <span>{formatDate(req.respondedAt || req.createdAt)}</span>
             {candidate && (
-              <span className="text-[11px] text-rentify-primary font-medium hover:underline ml-1">
+              <span className="text-xs text-rentify-primary font-medium hover:underline ml-1">
                 • {t('card.viewDetail')}
               </span>
             )}

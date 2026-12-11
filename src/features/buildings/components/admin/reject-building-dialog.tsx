@@ -56,7 +56,7 @@ export const RejectBuildingDialog = ({
 
         {/* Preset Reason Chips */}
         <div className="space-y-2">
-          <label className="text-[11px] font-semibold text-rentify-text-secondary uppercase tracking-wider block">
+          <label className="text-xs font-semibold text-rentify-text-secondary uppercase tracking-wider block">
             {t('admin.presetReasonsLabel')}
           </label>
           <div className="flex flex-wrap gap-1.5">

@@ -12,7 +12,7 @@ import {
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronDown, Search, X } from 'lucide-react';
+import { AlertCircle, Check, ChevronDown, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { MOTION_DURATION, MOTION_EASE, MOTION_EXIT_EASE } from '@/lib/motion';
 import { IconButton } from './icon-button';
@@ -172,7 +172,7 @@ export const SelectDropdown = ({
   return (
     <div ref={containerRef} className={cn('relative flex w-full flex-col gap-1.5 text-left', containerClassName)}>
       {label && (
-        <label htmlFor={inputId} className="select-none text-xs font-semibold text-rentify-text-primary sm:text-sm">
+        <label htmlFor={inputId} className="select-none text-sm font-medium text-rentify-text-primary">
           {label}
         </label>
       )}
@@ -235,14 +235,20 @@ export const SelectDropdown = ({
           </IconButton>
         )}
       </div>
-      {(error || helperText) && (
-        <span
+      {error ? (
+        <p
           id={messageId}
-          className={cn('mt-0.5 text-xs', error ? 'font-medium text-rentify-error' : 'text-rentify-text-secondary')}
+          role="alert"
+          className="mt-0.5 flex items-start gap-1.5 text-xs font-medium text-rentify-error"
         >
-          {error || helperText}
-        </span>
-      )}
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
+        </p>
+      ) : helperText ? (
+        <p id={messageId} className="mt-0.5 text-xs text-rentify-text-secondary">
+          {helperText}
+        </p>
+      ) : null}
 
       <AnimatePresence>
         {isOpen && !disabled && (
@@ -263,7 +269,7 @@ export const SelectDropdown = ({
               transition: { duration: MOTION_DURATION.menuExit, ease: MOTION_EXIT_EASE },
             }}
             onKeyDown={handlePopupKeyDown}
-            className="absolute left-0 right-0 top-full z-50 mt-1.5 overflow-hidden rounded-xl border border-rentify-divider bg-rentify-surface py-1.5 shadow-spotlight"
+            className="absolute left-0 right-0 top-full z-50 mt-1.5 overflow-hidden rounded-xl border border-rentify-divider bg-rentify-surface py-1.5 shadow-modal"
           >
             {shouldSearch && (
               <div className="border-b border-rentify-divider px-2.5 pb-2 pt-1">

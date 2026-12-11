@@ -63,29 +63,45 @@
   --color-rentify-on-primary: #ffffff;
   --color-rentify-primary-container: #eef2ff;
   --color-rentify-on-primary-container: #312e81;
+  --color-rentify-primary-fixed: #e0e7ff;
   --color-rentify-background: #f8fafc;
   --color-rentify-surface: #ffffff;
   --color-rentify-card: #ffffff;
   --color-rentify-surface-container-low: #f8fafc;
+  --color-rentify-skeleton: #e8eef7;
   --color-rentify-text-primary: #0f172a;
   --color-rentify-text-secondary: #475569;
   --color-rentify-text-muted: #64748b;
   --color-rentify-divider: #e2e8f0;
   --color-rentify-border: #e2e8f0;
   --color-rentify-outline: #64748b;
+  --color-rentify-outline-variant: #cbd5e1;
   --color-rentify-success: #16a34a;
   --color-rentify-warning: #f59e0b;
   --color-rentify-error: #dc2626;
   --color-rentify-danger: #dc2626;
   --color-rentify-neutral: #64748b;
 
-  /* Border Radius Scale */
+  /* Seeded Avatar Palette (WCAG AA contrast with white/on-primary text) */
+  --color-rentify-avatar-1: #4f46e5;
+  --color-rentify-avatar-2: #006876;
+  --color-rentify-avatar-3: #7c3aed;
+  --color-rentify-avatar-4: #dc2626;
+  --color-rentify-avatar-5: #d97706;
+  --color-rentify-avatar-6: #16a34a;
+  --color-rentify-avatar-7: #be185d;
+  --color-rentify-avatar-8: #334155;
+
+  /* Border Radius Scale (4px grid) */
   --radius-xs: 4px;
-  --radius-tag: 7px;
+  --radius-tag: 8px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-card: 14px;
+  --radius-xl: 12px;
+  --radius-card: 16px;
   --radius-lg: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
   --radius-hero: 24px;
   --radius-full: 9999px;
 
@@ -93,6 +109,8 @@
   --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
   --shadow-spotlight: 0 12px 24px -4px rgba(79, 70, 229, 0.12), 0 4px 8px -2px rgba(79, 70, 229, 0.04);
   --shadow-modal: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+  --shadow-pinned-left: -4px 0 4px -4px rgba(15, 23, 42, 0.18) inset;
+  --shadow-pinned-right: 4px 0 4px -4px rgba(15, 23, 42, 0.18) inset;
 
   /* Font Family - Plus Jakarta Sans */
   --font-sans:
@@ -130,6 +148,11 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Ensure Sonner toast notifications inherit Plus Jakarta Sans */
+[data-sonner-toaster] {
+  font-family: var(--font-sans) !important;
+}
+
 /* Tabular Numerals for Financial Data & Meters */
 .tabular-nums {
   font-feature-settings:
@@ -140,7 +163,7 @@ body,
 
 /* Scrim Blur for Modals & Overlays */
 .scrim-underlay {
-  background: rgba(20, 42, 76, 0.35);
+  background: color-mix(in srgb, var(--color-rentify-text-primary) 35%, transparent);
   backdrop-filter: blur(2px);
 }
 
@@ -163,10 +186,10 @@ body,
 @keyframes chat-message-highlight {
   0%,
   35% {
-    box-shadow: 0 0 0 3px rgba(30, 111, 217, 0.45);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-rentify-primary) 45%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 3px rgba(30, 111, 217, 0);
+    box-shadow: 0 0 0 3px transparent;
   }
 }
 
@@ -219,7 +242,7 @@ body,
 .ui-skeleton {
   position: relative;
   overflow: hidden;
-  background-color: #e8eef7;
+  background-color: var(--color-rentify-skeleton);
 }
 
 .ui-skeleton::after {
@@ -242,7 +265,7 @@ body,
   }
 
   .chat-message-highlight {
-    box-shadow: 0 0 0 3px rgba(30, 111, 217, 0.45);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-rentify-primary) 45%, transparent);
   }
 }
 

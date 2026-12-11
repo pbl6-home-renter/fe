@@ -144,7 +144,7 @@ export const ContractMembersCard = ({ contract }: ContractMembersCardProps) => {
                       <Badge variant="secondary">{t('members.leftBadge')}</Badge>
                     </div>
                     <p className="text-rentify-text-secondary">{member.tenantPhone || '—'}</p>
-                    <p className="text-[11px] text-rentify-text-secondary">
+                    <p className="text-xs text-rentify-text-secondary">
                       {t('members.stayDuration', {
                         from: formatDate(member.joinedAt),
                         to: member.leftAt ? formatDate(member.leftAt) : '—',

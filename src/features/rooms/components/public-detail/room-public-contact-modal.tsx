@@ -98,7 +98,7 @@ export const RoomPublicContactModal = ({
           </div>
           {landlordPhone && (
             <div className="flex items-center justify-between pt-2 border-t border-rentify-divider text-sm">
-              <span className="font-mono font-bold text-rentify-primary text-base">{landlordPhone}</span>
+              <span className="tabular-nums font-bold text-rentify-primary text-base">{landlordPhone}</span>
               <Button variant="ghost" size="sm" onClick={handleCopy} className="h-8 gap-1 text-xs">
                 <Copy className="h-3.5 w-3.5" />
                 <span>{t('detail.contactModal.copyAction')}</span>

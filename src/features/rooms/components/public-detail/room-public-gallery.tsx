@@ -46,7 +46,7 @@ export const RoomPublicGallery = ({
           )}
         </div>
 
-        <div className="absolute bottom-4 right-4 bg-rentify-card/85 backdrop-blur-md px-3 py-1 rounded-full text-xs font-mono text-rentify-text-primary border border-rentify-divider shadow-xs">
+        <div className="absolute bottom-4 right-4 bg-rentify-card/85 backdrop-blur-md px-3 py-1 rounded-full text-xs tabular-nums text-rentify-text-primary border border-rentify-divider shadow-xs">
           {selectedPhotoIndex + 1} / {photos.length}
         </div>
       </div>

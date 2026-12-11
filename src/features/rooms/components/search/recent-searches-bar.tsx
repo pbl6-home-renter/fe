@@ -48,7 +48,7 @@ export const RecentSearchesBar = ({ searches, onSelect, onRemove, onClearAll }: 
       <button
         type="button"
         onClick={onClearAll}
-        className="inline-flex items-center gap-1 text-[11px] font-medium text-rentify-text-secondary hover:text-rentify-error transition-colors shrink-0 ml-1"
+        className="inline-flex items-center gap-1 text-xs font-medium text-rentify-text-secondary hover:text-rentify-error transition-colors shrink-0 ml-1"
       >
         <Trash2 className="w-3 h-3" />
         <span>{t('search.clearAll')}</span>

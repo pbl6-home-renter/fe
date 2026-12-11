@@ -20,7 +20,7 @@ export const TenantRoomCardItem = ({ room }: TenantRoomCardItemProps) => {
   const fullAddress = [room.address, room.ward, room.province].filter(Boolean).join(', ');
 
   return (
-    <Card className="rounded-3xl border border-rentify-divider bg-rentify-card shadow-sm p-6 sm:p-8 space-y-6 overflow-hidden">
+    <Card className="rounded-3xl border border-rentify-divider bg-rentify-card shadow-xs p-6 sm:p-8 space-y-6 overflow-hidden">
       {/* Room Header Row */}
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-rentify-divider">
         <div className="flex items-start gap-4 min-w-0">

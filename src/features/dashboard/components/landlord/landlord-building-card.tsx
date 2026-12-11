@@ -29,7 +29,7 @@ export const LandlordBuildingCard = ({ building }: LandlordBuildingCardProps) =>
                 <Building2 className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-bold text-sm text-rentify-text-primary group-hover:text-rentify-primary transition-colors truncate">
+                <h3 className="font-bold text-sm text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors truncate">
                   {building.name}
                 </h3>
                 <div className="flex items-center gap-1.5 text-xs text-rentify-text-secondary mt-0.5 truncate">

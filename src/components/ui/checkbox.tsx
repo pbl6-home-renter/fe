@@ -34,13 +34,14 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             disabled={disabled}
             onChange={onChange}
             className={cn(
-              'peer appearance-none w-[18px] h-[18px] rounded-[4px] border border-rentify-divider',
+              'peer appearance-none w-[18px] h-[18px] rounded-xs border border-rentify-divider',
               'bg-rentify-surface transition-[background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none',
               'checked:bg-rentify-primary checked:border-rentify-primary',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rentify-primary/30 focus-visible:ring-offset-1',
               'group-hover:border-rentify-primary/60',
               indeterminate && 'border-rentify-primary bg-rentify-primary',
-              disabled && 'border-outline-variant checked:bg-rentify-neutral group-hover:border-outline-variant',
+              disabled &&
+                'border-rentify-outline-variant checked:bg-rentify-neutral group-hover:border-rentify-outline-variant',
               className,
             )}
             {...props}
@@ -49,7 +50,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           {/* Checked Tick Icon */}
           <Check
             className={cn(
-              'w-3.5 h-3.5 text-white pointer-events-none absolute transition-opacity duration-150 stroke-[3]',
+              'w-3.5 h-3.5 text-rentify-on-primary pointer-events-none absolute transition-opacity duration-150 stroke-[3]',
               indeterminate ? 'opacity-0' : 'opacity-0 peer-checked:opacity-100',
             )}
             aria-hidden="true"
@@ -58,7 +59,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           {/* Indeterminate Minus Icon */}
           {indeterminate && (
             <Minus
-              className="w-3.5 h-3.5 text-white pointer-events-none absolute opacity-100 stroke-[3]"
+              className="w-3.5 h-3.5 text-rentify-on-primary pointer-events-none absolute opacity-100 stroke-[3]"
               aria-hidden="true"
             />
           )}

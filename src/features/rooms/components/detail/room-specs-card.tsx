@@ -23,18 +23,18 @@ export const RoomSpecsCard = ({ room }: RoomSpecsCardProps) => {
       {/* Grid of specs */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
         <div className="p-3 rounded-xl bg-surface-container-low/70 space-y-1">
-          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-[11px]">
+          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-xs">
             <DollarSign className="w-3.5 h-3.5 text-rentify-primary" />
             <span>{t('form.rentPrice')}</span>
           </span>
           <p className="font-bold text-sm text-rentify-primary">
             {formatPrice(room.rentPrice)}
-            <span className="text-[11px] font-normal text-rentify-text-secondary ml-1">{t('units.monthSuffix')}</span>
+            <span className="text-xs font-normal text-rentify-text-secondary ml-1">{t('units.monthSuffix')}</span>
           </p>
         </div>
 
         <div className="p-3 rounded-xl bg-surface-container-low/70 space-y-1">
-          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-[11px]">
+          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-xs">
             <ShieldCheck className="w-3.5 h-3.5 text-rentify-primary" />
             <span>{t('form.depositAmount')}</span>
           </span>
@@ -42,7 +42,7 @@ export const RoomSpecsCard = ({ room }: RoomSpecsCardProps) => {
         </div>
 
         <div className="p-3 rounded-xl bg-surface-container-low/70 space-y-1">
-          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-[11px]">
+          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-xs">
             <Square className="w-3.5 h-3.5 text-rentify-primary" />
             <span>{t('form.area')}</span>
           </span>
@@ -52,7 +52,7 @@ export const RoomSpecsCard = ({ room }: RoomSpecsCardProps) => {
         </div>
 
         <div className="p-3 rounded-xl bg-surface-container-low/70 space-y-1">
-          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-[11px]">
+          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-xs">
             <Layers className="w-3.5 h-3.5 text-rentify-primary" />
             <span>{t('form.floorNumber')}</span>
           </span>
@@ -62,7 +62,7 @@ export const RoomSpecsCard = ({ room }: RoomSpecsCardProps) => {
         </div>
 
         <div className="p-3 rounded-xl bg-surface-container-low/70 space-y-1">
-          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-[11px]">
+          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-xs">
             <Users className="w-3.5 h-3.5 text-rentify-primary" />
             <span>{t('form.maxOccupancy')}</span>
           </span>
@@ -72,7 +72,7 @@ export const RoomSpecsCard = ({ room }: RoomSpecsCardProps) => {
         </div>
 
         <div className="p-3 rounded-xl bg-surface-container-low/70 space-y-1">
-          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-[11px]">
+          <span className="text-rentify-text-secondary flex items-center gap-1.5 text-xs">
             <Sparkles className="w-3.5 h-3.5 text-rentify-primary" />
             <span>{t('form.genderPolicy')}</span>
           </span>

@@ -46,12 +46,12 @@ export const DualRangeSlider = ({
       {/* Values Display */}
       <div className="flex items-center justify-between text-xs">
         <div className="flex flex-col">
-          <span className="text-[11px] text-rentify-text-secondary font-medium">{minLabel}</span>
+          <span className="text-xs text-rentify-text-secondary font-medium">{minLabel}</span>
           <span className="text-sm font-bold text-rentify-text-primary tabular-nums">{formatVnd(minValue)}</span>
         </div>
         <span className="text-rentify-text-muted font-bold">—</span>
         <div className="flex flex-col text-right">
-          <span className="text-[11px] text-rentify-text-secondary font-medium">{maxLabel}</span>
+          <span className="text-xs text-rentify-text-secondary font-medium">{maxLabel}</span>
           <span className="text-sm font-bold text-rentify-text-primary tabular-nums">{formatVnd(maxValue)}</span>
         </div>
       </div>
@@ -80,7 +80,7 @@ export const DualRangeSlider = ({
           value={minValue}
           onChange={handleMinChange}
           aria-label={minLabel}
-          className="pointer-events-none absolute inset-0 w-full appearance-none bg-transparent opacity-0 z-20 cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-rentify-primary [&::-webkit-slider-thumb]:ring-4 [&::-webkit-slider-thumb]:ring-white [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-rentify-primary [&::-moz-range-thumb]:ring-4 [&::-moz-range-thumb]:ring-white [&::-moz-range-thumb]:shadow-md"
+          className="pointer-events-none absolute inset-0 w-full appearance-none bg-transparent opacity-0 z-20 cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-rentify-primary [&::-webkit-slider-thumb]:ring-4 [&::-webkit-slider-thumb]:ring-rentify-surface [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-rentify-primary [&::-moz-range-thumb]:ring-4 [&::-moz-range-thumb]:ring-rentify-surface [&::-moz-range-thumb]:shadow-md"
         />
 
         {/* Max Input Slider */}
@@ -93,16 +93,16 @@ export const DualRangeSlider = ({
           value={maxValue}
           onChange={handleMaxChange}
           aria-label={maxLabel}
-          className="pointer-events-none absolute inset-0 w-full appearance-none bg-transparent opacity-0 z-20 cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-rentify-primary [&::-webkit-slider-thumb]:ring-4 [&::-webkit-slider-thumb]:ring-white [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-rentify-primary [&::-moz-range-thumb]:ring-4 [&::-moz-range-thumb]:ring-white [&::-moz-range-thumb]:shadow-md"
+          className="pointer-events-none absolute inset-0 w-full appearance-none bg-transparent opacity-0 z-20 cursor-pointer [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-rentify-primary [&::-webkit-slider-thumb]:ring-4 [&::-webkit-slider-thumb]:ring-rentify-surface [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-rentify-primary [&::-moz-range-thumb]:ring-4 [&::-moz-range-thumb]:ring-rentify-surface [&::-moz-range-thumb]:shadow-md"
         />
 
         {/* Visual Knobs */}
         <div
-          className="absolute h-5 w-5 -ml-2.5 rounded-full bg-rentify-primary border-2 border-white shadow-md pointer-events-none z-10"
+          className="absolute h-5 w-5 -ml-2.5 rounded-full bg-rentify-primary border-2 border-rentify-surface shadow-md pointer-events-none z-10"
           style={{ left: `${minPercent}%` }}
         />
         <div
-          className="absolute h-5 w-5 -ml-2.5 rounded-full bg-rentify-primary border-2 border-white shadow-md pointer-events-none z-10"
+          className="absolute h-5 w-5 -ml-2.5 rounded-full bg-rentify-primary border-2 border-rentify-surface shadow-md pointer-events-none z-10"
           style={{ left: `${maxPercent}%` }}
         />
       </div>

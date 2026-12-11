@@ -72,7 +72,7 @@ export const LandlordHeaderNav = ({ unreadChatCount = 0 }: LandlordHeaderNavProp
           >
             <span>{item.label}</span>
             {item.badge && (
-              <span className="rounded-full bg-rentify-primary-container text-rentify-primary px-1.5 py-0.5 text-[10px] font-bold leading-none">
+              <span className="rounded-full bg-rentify-primary-container text-rentify-primary px-1.5 py-0.5 text-xs font-bold leading-none">
                 {item.badge}
               </span>
             )}

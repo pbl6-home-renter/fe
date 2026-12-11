@@ -87,7 +87,7 @@ const SortableColumnItem = <TData,>({ column }: SortableColumnItemProps<TData>) 
       >
         <span className="truncate">{columnLabel}</span>
         {(isRequired || pinned) && (
-          <span className="ml-auto rounded-md bg-surface-container-low px-1.5 py-0.5 text-[10px] font-semibold text-rentify-text-secondary">
+          <span className="ml-auto rounded-sm bg-rentify-surface-container-low px-1.5 py-0.5 text-xs font-semibold text-rentify-text-secondary">
             {isRequired ? t('dataTable.requiredColumn') : t('dataTable.unpinToHide')}
           </span>
         )}

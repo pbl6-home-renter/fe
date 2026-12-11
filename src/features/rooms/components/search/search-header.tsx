@@ -49,7 +49,7 @@ export const SearchHeader = ({
             onChange={(e) => onKeywordChange(e.target.value)}
             placeholder={t('search.searchPlaceholder')}
             aria-label={t('search.searchPlaceholder')}
-            className="w-full h-11 pl-10 pr-9 rounded-full bg-rentify-background border border-rentify-divider text-xs sm:text-sm text-rentify-text-primary placeholder:text-rentify-text-muted focus:outline-none focus:border-rentify-primary focus:ring-2 focus:ring-rentify-primary/20 transition-all"
+            className="w-full h-11 pl-10 pr-9 rounded-full bg-rentify-background border border-rentify-divider text-sm text-rentify-text-primary placeholder:text-rentify-text-muted focus:outline-none focus:border-rentify-primary focus:ring-2 focus:ring-rentify-primary/20 transition-all"
           />
 
           {keyword && (
@@ -83,7 +83,7 @@ export const SearchHeader = ({
           <span className="hidden sm:inline">{t('search.filterBadge')}</span>
 
           {activeFilterCount > 0 && (
-            <span className="flex h-5 min-w-5 px-1 items-center justify-center rounded-full bg-rentify-primary text-white text-[10px] font-bold">
+            <span className="flex h-5 min-w-5 px-1 items-center justify-center rounded-full bg-rentify-primary text-rentify-on-primary text-xs font-bold">
               {activeFilterCount}
             </span>
           )}

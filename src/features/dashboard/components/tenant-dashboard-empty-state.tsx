@@ -17,7 +17,9 @@ export const TenantDashboardEmptyState = () => {
         </div>
 
         <div className="space-y-2 max-w-md">
-          <h1 className="text-2xl font-bold text-rentify-text-primary tracking-tight">{t('tenant.emptyTitle')}</h1>
+          <h1 className="text-2xl font-bold text-rentify-text-rentify-primary tracking-tight">
+            {t('tenant.emptyTitle')}
+          </h1>
           <p className="text-sm text-rentify-text-secondary leading-relaxed">{t('tenant.emptyDesc')}</p>
         </div>
 

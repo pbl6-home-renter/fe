@@ -41,7 +41,7 @@ export const ContractInfoCard = ({ contract }: ContractInfoCardProps) => {
           <div className="flex items-center gap-2 flex-wrap">
             <p className="font-semibold text-rentify-text-primary">{displayRoomName}</p>
             {room?.status && (
-              <Badge variant={isMaintenance ? 'warning' : 'secondary'} className="text-[10px] py-0 px-2">
+              <Badge variant={isMaintenance ? 'warning' : 'secondary'} className="text-xs py-0 px-2">
                 {t(`roomStatus.${room.status}`)}
               </Badge>
             )}
@@ -72,7 +72,7 @@ export const ContractInfoCard = ({ contract }: ContractInfoCardProps) => {
             {contract.tenantId ? (
               <Badge
                 variant="success"
-                className="text-[10px] py-0 px-1.5"
+                className="text-xs py-0 px-1.5"
                 leadingIcon={<UserCheck className="w-2.5 h-2.5" />}
               >
                 {t('members.linkedBadge')}
@@ -80,7 +80,7 @@ export const ContractInfoCard = ({ contract }: ContractInfoCardProps) => {
             ) : (
               <Badge
                 variant="secondary"
-                className="text-[10px] py-0 px-1.5 text-rentify-text-secondary"
+                className="text-xs py-0 px-1.5 text-rentify-text-secondary"
                 leadingIcon={<UserX className="w-2.5 h-2.5" />}
               >
                 {t('members.unlinkedBadge')}

@@ -121,7 +121,7 @@ export const Dialog = ({
                 className={cn(
                   'fixed left-1/2 top-1/2 z-50 w-[calc(100vw-1.5rem)] -translate-x-1/2 -translate-y-1/2',
                   'max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-rentify-divider bg-rentify-surface',
-                  'shadow-modal p-6 sm:p-7 flex flex-col gap-4 text-left focus:outline-none',
+                  'shadow-modal p-6 flex flex-col gap-4 text-left focus:outline-none',
                   maxWidthMap[maxWidth],
                   className,
                 )}

@@ -58,7 +58,7 @@ export const AdminTenancyStatsSection = ({
   if (isError || !data) {
     return (
       <section className="space-y-4" aria-labelledby="tenancy-stats-heading">
-        <h2 id="tenancy-stats-heading" className="text-lg font-bold text-rentify-text-primary tracking-tight">
+        <h2 id="tenancy-stats-heading" className="text-lg font-bold text-rentify-text-rentify-primary tracking-tight">
           {t('admin.buildingsSectionTitle')}
         </h2>
         <Card className="p-6 rounded-2xl bg-rentify-surface border border-rentify-divider shadow-xs">
@@ -81,7 +81,7 @@ export const AdminTenancyStatsSection = ({
     <section className="space-y-4" aria-labelledby="tenancy-stats-heading">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
         <div>
-          <h2 id="tenancy-stats-heading" className="text-lg font-bold text-rentify-text-primary tracking-tight">
+          <h2 id="tenancy-stats-heading" className="text-lg font-bold text-rentify-text-rentify-primary tracking-tight">
             {t('admin.buildingsSectionTitle')}
           </h2>
           <p className="text-xs text-rentify-text-secondary mt-0.5">{t('admin.buildingsSectionSubtitle')}</p>
@@ -96,10 +96,10 @@ export const AdminTenancyStatsSection = ({
             <Building2 className="w-4 h-4 text-rentify-primary" />
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
               {totalBuildings}
             </span>
-            <span className="text-[11px] font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
               {t('full.statusActiveTag')}
             </span>
           </div>
@@ -119,7 +119,7 @@ export const AdminTenancyStatsSection = ({
             <span className="text-2xl sm:text-3xl font-extrabold text-rentify-warning tracking-tight tabular-nums">
               {pendingApprovalBuildings}
             </span>
-            <span className="text-[11px] font-semibold text-rentify-warning bg-rentify-warning/10 px-2 py-0.5 rounded-full flex items-center gap-0.5 group-hover:bg-rentify-warning/15 transition-colors">
+            <span className="text-xs font-semibold text-rentify-warning bg-rentify-warning/10 px-2 py-0.5 rounded-full flex items-center gap-0.5 group-hover:bg-rentify-warning/15 transition-colors">
               {t('admin.reviewQueueTag')}
               <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </span>
@@ -136,7 +136,7 @@ export const AdminTenancyStatsSection = ({
             <span className="text-2xl sm:text-3xl font-extrabold text-rentify-error tracking-tight tabular-nums">
               {rejectedBuildings}
             </span>
-            <span className="text-[11px] font-semibold text-rentify-error bg-rentify-error/10 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-rentify-error bg-rentify-error/10 px-2 py-0.5 rounded-full">
               {t('admin.rejectedTag')}
             </span>
           </div>
@@ -149,10 +149,10 @@ export const AdminTenancyStatsSection = ({
             <Home className="w-4 h-4 text-rentify-primary" />
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
               {totalRooms}
             </span>
-            <span className="text-[11px] font-semibold text-rentify-primary bg-primary-container/20 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-rentify-primary bg-rentify-primary-container/20 px-2 py-0.5 rounded-full">
               {t('admin.allTag')}
             </span>
           </div>
@@ -168,7 +168,7 @@ export const AdminTenancyStatsSection = ({
             <span className="text-2xl sm:text-3xl font-extrabold text-rentify-primary tracking-tight tabular-nums">
               {formattedOccupancy}
             </span>
-            <span className="text-[11px] font-semibold text-rentify-primary bg-primary-container/20 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-rentify-primary bg-rentify-primary-container/20 px-2 py-0.5 rounded-full">
               {occupancyRate >= 70 ? t('admin.occupancyHighTag') : t('admin.occupancyNormalTag')}
             </span>
           </div>

@@ -33,13 +33,13 @@ export const RoomPublicPricingCard = ({
   // If the tenant is currently renting this room
   if (myContract) {
     return (
-      <Card className="p-6 sm:p-7 rounded-3xl space-y-6 bg-rentify-card border border-rentify-divider shadow-sm">
+      <Card className="p-6 sm:p-7 rounded-3xl space-y-6 bg-rentify-card border border-rentify-divider shadow-xs">
         {/* Rented Status Header */}
         <div className="flex items-center justify-between gap-2 pb-4 border-b border-rentify-divider">
           <Badge variant="success" leadingIcon={<CheckCircle2 className="h-3.5 w-3.5" />}>
             {t('tenantRoom.activeRent')}
           </Badge>
-          <span className="text-xs font-mono text-rentify-text-secondary">
+          <span className="text-xs tabular-nums text-rentify-text-secondary">
             {t('tenantRoom.contractCode', { code: myContract.contractCode })}
           </span>
         </div>
@@ -67,7 +67,7 @@ export const RoomPublicPricingCard = ({
 
         {/* Landlord Information Box */}
         <div className="p-4 rounded-2xl bg-rentify-surface-container-low/70 border border-rentify-divider/50 space-y-3">
-          <span className="text-[11px] font-bold text-rentify-text-secondary uppercase tracking-wider block">
+          <span className="text-xs font-bold text-rentify-text-secondary uppercase tracking-wider block">
             {t('detail.pricing.landlordTitle')}
           </span>
           <div className="flex items-center justify-between gap-3">
@@ -123,7 +123,7 @@ export const RoomPublicPricingCard = ({
         </div>
 
         {/* Notice */}
-        <div className="flex items-start gap-2 text-[11px] text-rentify-text-secondary leading-relaxed pt-2 border-t border-rentify-divider">
+        <div className="flex items-start gap-2 text-xs text-rentify-text-secondary leading-relaxed pt-2 border-t border-rentify-divider">
           <FileCheck className="h-4 w-4 text-rentify-success shrink-0 mt-0.5" />
           <span>{t('tenantRoom.contractVerifiedNotice')}</span>
         </div>
@@ -132,7 +132,7 @@ export const RoomPublicPricingCard = ({
   }
 
   return (
-    <Card className="p-6 sm:p-7 rounded-3xl space-y-6 bg-rentify-card border border-rentify-divider shadow-sm">
+    <Card className="p-6 sm:p-7 rounded-3xl space-y-6 bg-rentify-card border border-rentify-divider shadow-xs">
       {/* Price section */}
       <div>
         <span className="text-xs text-rentify-text-secondary font-medium">{t('detail.pricing.listedPrice')}</span>
@@ -148,7 +148,7 @@ export const RoomPublicPricingCard = ({
 
       {/* Landlord Information Box */}
       <div className="p-4 rounded-2xl bg-rentify-surface-container-low/70 border border-rentify-divider/50 space-y-3">
-        <span className="text-[11px] font-bold text-rentify-text-secondary uppercase tracking-wider block">
+        <span className="text-xs font-bold text-rentify-text-secondary uppercase tracking-wider block">
           {t('detail.pricing.landlordTitle')}
         </span>
         <div className="flex items-center gap-3">
@@ -166,7 +166,7 @@ export const RoomPublicPricingCard = ({
 
       {/* Actions */}
       <div className="space-y-2.5">
-        <Button variant="primary" className="w-full h-11 text-sm font-bold shadow-sm gap-2" onClick={onChatClick}>
+        <Button variant="primary" className="w-full h-11 text-sm font-bold shadow-xs gap-2" onClick={onChatClick}>
           <MessageSquare className="h-4 w-4" />
           <span>{t('detail.pricing.chatAction')}</span>
         </Button>
@@ -180,7 +180,7 @@ export const RoomPublicPricingCard = ({
       </div>
 
       {/* Notice */}
-      <div className="flex items-start gap-2 text-[11px] text-rentify-text-secondary leading-relaxed pt-2 border-t border-rentify-divider">
+      <div className="flex items-start gap-2 text-xs text-rentify-text-secondary leading-relaxed pt-2 border-t border-rentify-divider">
         <FileCheck className="h-4 w-4 text-rentify-primary shrink-0 mt-0.5" />
         <span>{t('detail.pricing.contractNotice')}</span>
       </div>

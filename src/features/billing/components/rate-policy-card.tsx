@@ -111,7 +111,7 @@ export const RatePolicyCard = ({
             >
               <div className="flex items-center justify-between">
                 <RateItemBadge type={rate.type} />
-                <span className="text-[11px] text-rentify-text-secondary font-medium">
+                <span className="text-xs text-rentify-text-secondary font-medium">
                   {t(`rateKinds.${rate.rateKind}`)}
                 </span>
               </div>
@@ -141,7 +141,7 @@ export const RatePolicyCard = ({
                 </div>
               )}
 
-              <span className="text-[11px] text-rentify-text-secondary truncate">{rate.name}</span>
+              <span className="text-xs text-rentify-text-secondary truncate">{rate.name}</span>
             </div>
           ))}
         </div>

@@ -33,10 +33,10 @@ export const LandlordKpiGrid = ({ metrics }: LandlordKpiGridProps) => {
           <Building2 className="w-4 h-4 text-rentify-primary" />
         </div>
         <div className="mt-3 flex items-baseline justify-between">
-          <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+          <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
             {metrics.total}
           </span>
-          <span className="text-[11px] font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
+          <span className="text-xs font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
             {t('full.statusActiveTag')}
           </span>
         </div>
@@ -49,11 +49,11 @@ export const LandlordKpiGrid = ({ metrics }: LandlordKpiGridProps) => {
           <Home className="w-4 h-4 text-rentify-primary" />
         </div>
         <div className="mt-3 flex items-baseline justify-between">
-          <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+          <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
             {occupiedCount}
           </span>
           {totalRoomsCount > 0 && (
-            <span className="text-[11px] font-semibold text-rentify-primary bg-primary-container/20 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-rentify-primary bg-rentify-primary-container/20 px-2 py-0.5 rounded-full">
               {occupancyPercentage}%
             </span>
           )}
@@ -82,13 +82,13 @@ export const LandlordKpiGrid = ({ metrics }: LandlordKpiGridProps) => {
         <div className="mt-3 flex items-baseline justify-between">
           <span
             className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${
-              openIssues > 0 ? 'text-rentify-warning' : 'text-rentify-text-primary'
+              openIssues > 0 ? 'text-rentify-warning' : 'text-rentify-text-rentify-primary'
             }`}
           >
             {openIssues}
           </span>
           <span
-            className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+            className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
               openIssues > 0
                 ? 'text-rentify-warning bg-rentify-warning/10'
                 : 'text-rentify-success bg-rentify-success/10'

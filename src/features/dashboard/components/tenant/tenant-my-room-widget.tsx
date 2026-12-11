@@ -59,7 +59,9 @@ export const TenantMyRoomWidget = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">{t('tenantHome.myRoomTitle')}</h2>
+        <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">
+          {t('tenantHome.myRoomTitle')}
+        </h2>
 
         {/* Carousel controls if ≥ 2 rooms */}
         {contracts.length > 1 && (
@@ -104,7 +106,7 @@ export const TenantMyRoomWidget = ({
           </div>
 
           <div className="absolute bottom-3 left-3">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-rentify-success shadow-xs border border-rentify-divider">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rentify-surface text-rentify-success shadow-xs border border-rentify-divider">
               <span className="h-1.5 w-1.5 rounded-full bg-rentify-success" />
               <span>{t('tenantHome.rentingBadge')}</span>
             </span>
@@ -115,7 +117,7 @@ export const TenantMyRoomWidget = ({
         <div className="flex-1 flex flex-col justify-between space-y-4 min-w-0">
           {/* Header row */}
           <div>
-            <h3 className="text-lg sm:text-xl font-extrabold text-rentify-text-primary tracking-tight truncate">
+            <h3 className="text-lg sm:text-xl font-extrabold text-rentify-text-rentify-primary tracking-tight truncate">
               {activeContract.roomName} · {activeContract.buildingName}
             </h3>
             <div className="flex flex-wrap items-center gap-2 text-xs text-rentify-text-secondary mt-1">
@@ -139,7 +141,7 @@ export const TenantMyRoomWidget = ({
           <div className="space-y-1.5 pt-1">
             <div className="flex items-center justify-between text-xs text-rentify-text-secondary">
               <span>{t('tenantHome.rentalDuration')}</span>
-              <span className="font-semibold text-rentify-text-primary">
+              <span className="font-semibold text-rentify-text-rentify-primary">
                 {t('tenantHome.contractUntil', { date: formatDate(activeContract.endDate) })}
               </span>
             </div>

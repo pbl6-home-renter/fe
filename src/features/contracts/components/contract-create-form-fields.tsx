@@ -78,7 +78,7 @@ export const ContractCreateFormFields = ({ form }: ContractCreateFormFieldsProps
             error={getFieldError(errors.tenantPhone, t)}
             {...register('tenantPhone')}
           />
-          <p className="mt-1 text-[11px] text-rentify-text-secondary leading-tight">{t('form.tenantPhoneHint')}</p>
+          <p className="mt-1 text-xs text-rentify-text-secondary leading-tight">{t('form.tenantPhoneHint')}</p>
         </div>
       </div>
 
@@ -133,7 +133,7 @@ export const ContractCreateFormFields = ({ form }: ContractCreateFormFieldsProps
             setValueAs: (v) => (v === '' || v === null ? null : Number(v)),
           })}
         />
-        <p className="text-[11px] text-rentify-text-secondary">{t('form.vehicleCountHint')}</p>
+        <p className="text-xs text-rentify-text-secondary">{t('form.vehicleCountHint')}</p>
       </div>
     </div>
   );

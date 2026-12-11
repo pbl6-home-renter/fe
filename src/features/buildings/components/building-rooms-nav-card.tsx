@@ -13,9 +13,9 @@ export const BuildingRoomsNavCard = ({ buildingId }: BuildingRoomsNavCardProps) 
   const navigate = useNavigate();
 
   return (
-    <div className="bg-rentify-primary rounded-2xl p-6 text-white shadow-sm flex flex-col justify-between">
+    <div className="bg-rentify-primary rounded-2xl p-6 text-rentify-on-primary shadow-xs flex flex-col justify-between">
       <div className="space-y-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-rentify-primary-container">
+        <span className="text-xs font-bold uppercase tracking-wider text-rentify-primary-container">
           {t('detail.roomsNavTag')}
         </span>
         <h3 className="text-xl font-bold">{t('detail.roomsNavTitle')}</h3>

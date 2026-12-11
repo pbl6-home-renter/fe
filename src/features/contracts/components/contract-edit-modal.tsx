@@ -84,7 +84,7 @@ export const ContractEditModal = ({ open, onClose, contract, onSuccess }: Contra
               setValueAs: (v) => (v === '' || v === null ? null : Number(v)),
             })}
           />
-          <p className="text-[11px] text-rentify-text-secondary">{t('form.vehicleCountHint')}</p>
+          <p className="text-xs text-rentify-text-secondary">{t('form.vehicleCountHint')}</p>
         </div>
 
         <Textarea

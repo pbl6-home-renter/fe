@@ -32,7 +32,7 @@ export const SegmentedControl = <T extends string | number>({
   <div
     role="group"
     aria-label={label}
-    className={cn('inline-flex items-center gap-1 rounded-xl bg-surface-container-low p-1', className)}
+    className={cn('inline-flex items-center gap-1 rounded-xl bg-rentify-surface-container-low p-1', className)}
   >
     {options.map((option) => (
       <Button

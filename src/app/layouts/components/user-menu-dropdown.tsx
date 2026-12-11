@@ -46,7 +46,7 @@ export const UserMenuDropdown = ({ onOpenLogoutModal }: UserMenuDropdownProps) =
           <span className="truncate text-sm font-semibold leading-tight text-rentify-text-primary">
             {user?.name || t('user')}
           </span>
-          <span className="truncate text-[11px] leading-tight text-rentify-text-secondary">
+          <span className="truncate text-xs leading-tight text-rentify-text-secondary">
             {t(portalMeta.portalNameKey, portalMeta.fallbackPortalName)}
           </span>
         </span>

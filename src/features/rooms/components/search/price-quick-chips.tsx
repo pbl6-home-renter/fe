@@ -20,7 +20,7 @@ export const PriceQuickChips = ({ activeChipId, onSelect }: PriceQuickChipsProps
             onClick={() => onSelect(chip)}
             className={`py-1.5 px-2 rounded-xl text-xs font-semibold border transition-all text-center ${
               isSelected
-                ? 'border-rentify-primary bg-rentify-primary text-white shadow-xs'
+                ? 'border-rentify-primary bg-rentify-primary text-rentify-on-primary shadow-xs'
                 : 'border-rentify-divider bg-rentify-surface text-rentify-text-secondary hover:border-rentify-primary/40'
             }`}
           >

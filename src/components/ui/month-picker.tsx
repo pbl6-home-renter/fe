@@ -62,7 +62,7 @@ export const MonthPicker = ({
         type="button"
         onClick={openPicker}
         disabled={disabled}
-        className="ui-press flex min-w-28 flex-1 cursor-pointer items-center gap-1.5 text-left text-xs font-medium text-rentify-text-primary disabled:cursor-not-allowed"
+        className="ui-press flex min-w-28 flex-1 cursor-pointer items-center gap-1.5 text-left text-sm font-medium text-rentify-text-primary disabled:cursor-not-allowed"
       >
         <Calendar className="h-4 w-4 shrink-0 text-rentify-primary" aria-hidden="true" />
         <span className="truncate">{value ? formatMonth(value) : placeholder}</span>

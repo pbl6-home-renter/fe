@@ -20,12 +20,12 @@ export const AdminRoomDistributionChart = ({ totalRooms, roomsByStatus }: AdminR
     <Card className="p-5 sm:p-6 rounded-2xl bg-rentify-surface border border-rentify-divider shadow-xs flex flex-col justify-between space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-sm sm:text-base font-bold text-rentify-text-primary tracking-tight">
+          <h3 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary tracking-tight">
             {t('admin.roomDistribution')}
           </h3>
           <p className="text-xs text-rentify-text-secondary mt-0.5">{t('admin.roomDistributionDesc')}</p>
         </div>
-        <span className="text-xs font-semibold text-rentify-primary bg-primary-container/20 px-3 py-1 rounded-full">
+        <span className="text-xs font-semibold text-rentify-primary bg-rentify-primary-container/20 px-3 py-1 rounded-full">
           {t('admin.totalRoomsCount', { count: totalRooms })}
         </span>
       </div>
@@ -73,7 +73,7 @@ export const AdminRoomDistributionChart = ({ totalRooms, roomsByStatus }: AdminR
               <span className="w-3 h-3 rounded-full bg-rentify-primary shrink-0 shadow-xs" aria-hidden="true" />
               <div className="flex flex-col">
                 <span className="text-xs font-medium text-rentify-text-secondary">{t('admin.roomOccupied')}</span>
-                <span className="text-base font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+                <span className="text-base font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
                   {occupied} <span className="text-xs font-medium text-rentify-text-secondary">({occupiedPct}%)</span>
                 </span>
               </div>
@@ -84,7 +84,7 @@ export const AdminRoomDistributionChart = ({ totalRooms, roomsByStatus }: AdminR
               <span className="w-3 h-3 rounded-full bg-rentify-success shrink-0 shadow-xs" aria-hidden="true" />
               <div className="flex flex-col">
                 <span className="text-xs font-medium text-rentify-text-secondary">{t('admin.roomAvailable')}</span>
-                <span className="text-base font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+                <span className="text-base font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
                   {available} <span className="text-xs font-medium text-rentify-text-secondary">({availablePct}%)</span>
                 </span>
               </div>
@@ -95,7 +95,7 @@ export const AdminRoomDistributionChart = ({ totalRooms, roomsByStatus }: AdminR
               <span className="w-3 h-3 rounded-full bg-rentify-warning shrink-0 shadow-xs" aria-hidden="true" />
               <div className="flex flex-col">
                 <span className="text-xs font-medium text-rentify-text-secondary">{t('admin.roomMaintenance')}</span>
-                <span className="text-base font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+                <span className="text-base font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
                   {maintenance}{' '}
                   <span className="text-xs font-medium text-rentify-text-secondary">({maintenancePct}%)</span>
                 </span>

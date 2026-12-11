@@ -15,14 +15,14 @@ export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const SEEDED_COLORS = [
-  'bg-[#1e6fd9]',
-  'bg-[#0f9d8a]',
-  'bg-[#7c4dcc]',
-  'bg-[#d9534f]',
-  'bg-[#e08a1e]',
-  'bg-[#2f855a]',
-  'bg-[#c2417f]',
-  'bg-[#3d5a98]',
+  'bg-rentify-avatar-1',
+  'bg-rentify-avatar-2',
+  'bg-rentify-avatar-3',
+  'bg-rentify-avatar-4',
+  'bg-rentify-avatar-5',
+  'bg-rentify-avatar-6',
+  'bg-rentify-avatar-7',
+  'bg-rentify-avatar-8',
 ];
 
 const seededColor = (seed: string): string => {
@@ -93,7 +93,7 @@ export const Avatar = ({
       ) : initials ? (
         <div
           className={cn(
-            'w-full h-full rounded-full text-white flex items-center justify-center font-bold tracking-tight',
+            'w-full h-full rounded-full text-rentify-on-primary flex items-center justify-center font-bold tracking-tight',
             colorSeed ? seededColor(colorSeed) : 'bg-rentify-primary',
           )}
         >
@@ -108,7 +108,7 @@ export const Avatar = ({
       {status && (
         <span
           className={cn(
-            'absolute bottom-0 right-0 rounded-full ring-2 ring-white',
+            'absolute bottom-0 right-0 rounded-full ring-2 ring-rentify-surface',
             sizeConfig.dot,
             statusColorMap[status],
           )}

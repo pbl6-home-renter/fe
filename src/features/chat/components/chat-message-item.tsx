@@ -45,15 +45,15 @@ const useLocale = () => {
 /** Bubble corners: the side facing the sender tightens between messages of one cluster. */
 const bubbleCorners = (isOwn: boolean, startsCluster: boolean, endsCluster: boolean) =>
   cn(
-    'rounded-[18px]',
+    'rounded-2xl',
     isOwn ? !startsCluster && 'rounded-tr-md' : !startsCluster && 'rounded-tl-md',
     isOwn ? !endsCluster && 'rounded-br-md' : !endsCluster && 'rounded-bl-md',
   );
 
 const bubbleTone = (isOwn: boolean) =>
   isOwn
-    ? 'bg-rentify-primary text-white'
-    : 'bg-rentify-surface text-rentify-text-primary shadow-[0_1px_2px_rgba(20,42,76,0.08)] ring-1 ring-rentify-divider/60';
+    ? 'bg-rentify-primary text-rentify-on-primary'
+    : 'bg-rentify-surface text-rentify-text-primary shadow-xs ring-1 ring-rentify-divider/60';
 
 export const ChatMessageItem = (props: ChatMessageItemProps) =>
   props.kind === 'pending' ? <PendingMessageItem {...props} /> : <PersistedMessageItem {...props} />;
@@ -148,7 +148,7 @@ const PersistedMessageItem = (props: Extract<ChatMessageItemProps, { kind: 'mess
             {text && (
               <p
                 className={cn(
-                  'max-w-full whitespace-pre-wrap break-words px-3.5 py-2 text-[15px] leading-snug',
+                  'max-w-full whitespace-pre-wrap break-words px-3.5 py-2 text-sm leading-snug',
                   corners,
                   bubbleTone(isOwn),
                 )}
@@ -172,7 +172,7 @@ const PersistedMessageItem = (props: Extract<ChatMessageItemProps, { kind: 'mess
           )}
         </div>
         {endsCluster && (
-          <time dateTime={message.createdAt} className="mt-1 px-1 text-[11px] text-rentify-neutral">
+          <time dateTime={message.createdAt} className="mt-1 px-1 text-xs text-rentify-neutral">
             {time}
           </time>
         )}
@@ -196,11 +196,11 @@ const ReplyQuote = ({ reply, isOwn, onJump }: { reply: ChatReplyReference; isOwn
       disabled={reply.isUnavailable}
       onClick={onJump}
       className={cn(
-        'ui-press -mb-3 flex max-w-full flex-col rounded-[18px] px-3.5 pb-4 pt-2 text-left text-xs outline-none focus-visible:ring-2 focus-visible:ring-rentify-primary enabled:cursor-pointer enabled:hover:brightness-[0.97] disabled:cursor-default',
+        'ui-press -mb-3 flex max-w-full flex-col rounded-2xl px-3.5 pb-4 pt-2 text-left text-xs outline-none focus-visible:ring-2 focus-visible:ring-rentify-primary enabled:cursor-pointer enabled:hover:brightness-[0.97] disabled:cursor-default',
         isOwn ? 'items-end bg-rentify-primary-container' : 'items-start bg-rentify-surface-container-low',
       )}
     >
-      <span className="mb-0.5 flex items-center gap-1 text-[11px] text-rentify-text-secondary">
+      <span className="mb-0.5 flex items-center gap-1 text-xs text-rentify-text-secondary">
         <Reply className="h-3 w-3" aria-hidden="true" />
         {t('repliedTo', { name: reply.senderName ?? t('replyUnavailableShort') })}
       </span>
@@ -216,8 +216,8 @@ const PendingMessageItem = ({ pending, onRetry }: Extract<ChatMessageItemProps, 
     <div className="chat-message-in mb-3 flex w-full justify-end">
       <div className="flex max-w-[min(36rem,78%)] flex-col items-end gap-0.5">
         {pending.replyTo && (
-          <span className="-mb-3 flex max-w-full flex-col items-end rounded-[18px] bg-rentify-primary-container px-3.5 pb-4 pt-2 text-xs text-rentify-text-secondary">
-            <span className="text-[11px]">
+          <span className="-mb-3 flex max-w-full flex-col items-end rounded-2xl bg-rentify-primary-container px-3.5 pb-4 pt-2 text-xs text-rentify-text-secondary">
+            <span className="text-xs">
               {t('repliedTo', { name: pending.replyTo.senderName ?? t('replyUnavailableShort') })}
             </span>
             <span className="line-clamp-2">
@@ -240,7 +240,7 @@ const PendingMessageItem = ({ pending, onRetry }: Extract<ChatMessageItemProps, 
         {pending.content && (
           <p
             className={cn(
-              'relative z-[1] max-w-full whitespace-pre-wrap break-words rounded-[18px] px-3.5 py-2 text-[15px] leading-snug text-white',
+              'relative z-[1] max-w-full whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm leading-snug text-rentify-on-primary',
               failed ? 'bg-rentify-error/85' : 'bg-rentify-primary/70',
             )}
           >
@@ -254,7 +254,7 @@ const PendingMessageItem = ({ pending, onRetry }: Extract<ChatMessageItemProps, 
         )}
         <div
           className={cn(
-            'mt-1 flex items-center gap-2 px-1 text-[11px]',
+            'mt-1 flex items-center gap-2 px-1 text-xs',
             failed ? 'text-rentify-error' : 'text-rentify-neutral',
           )}
         >
@@ -270,7 +270,7 @@ const PendingMessageItem = ({ pending, onRetry }: Extract<ChatMessageItemProps, 
               variant="ghost"
               size="sm"
               onClick={() => onRetry(pending)}
-              className="h-auto min-h-0 p-0 text-[11px] font-semibold text-rentify-primary hover:bg-transparent"
+              className="h-auto min-h-0 p-0 text-xs font-semibold text-rentify-primary hover:bg-transparent"
             >
               {t('retry')}
             </Button>

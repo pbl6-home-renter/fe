@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
+import { SelectDropdown } from '@/components/ui/select-dropdown';
 import { ErrorState } from '@/components/feedback/error-state';
 import { formatDate, formatMonth, formatVnd } from '@/lib/utils/format';
 import { useBotReminder } from '../hooks/use-bot-reminder';
@@ -39,18 +40,17 @@ export const BotReminderDialog = ({
       }
     >
       <div className="space-y-4">
-        <label className="block space-y-1 text-sm font-medium">
-          <span>{t('reminder.template')}</span>
-          <select
-            className="w-full rounded-lg border border-rentify-divider bg-rentify-surface p-2 text-rentify-text-primary"
-            value={reminder.template}
-            onChange={(event) => reminder.setTemplate(event.target.value as 'invoice' | 'contract_expiring')}
-            disabled={reminder.isSending}
-          >
-            <option value="invoice">{t('reminder.invoice')}</option>
-            <option value="contract_expiring">{t('reminder.contract')}</option>
-          </select>
-        </label>
+        <SelectDropdown
+          label={t('reminder.template')}
+          value={reminder.template}
+          searchable={false}
+          disabled={reminder.isSending}
+          options={[
+            { value: 'invoice', label: t('reminder.invoice') },
+            { value: 'contract_expiring', label: t('reminder.contract') },
+          ]}
+          onChange={(event) => reminder.setTemplate(event.target.value as 'invoice' | 'contract_expiring')}
+        />
         {reminder.template === 'invoice' ? (
           invoices.isLoading ? (
             <p>{t('reminder.loading')}</p>
@@ -59,24 +59,18 @@ export const BotReminderDialog = ({
           ) : !invoices.data?.items.length ? (
             <p>{t('reminder.noInvoices')}</p>
           ) : (
-            <>
-              <label className="block space-y-1 text-sm font-medium">
-                <span>{t('reminder.selectInvoice')}</span>
-                <select
-                  className="w-full rounded-lg border border-rentify-divider bg-rentify-surface p-2 text-rentify-text-primary"
-                  value={reminder.invoiceId}
-                  onChange={(event) => reminder.setInvoiceId(event.target.value)}
-                  disabled={reminder.isSending}
-                >
-                  <option value="">{t('reminder.chooseInvoice')}</option>
-                  {invoices.data.items.map((invoice) => (
-                    <option value={invoice.id} key={invoice.id}>
-                      {invoice.code} · {formatMonth(invoice.period)} · {formatVnd(invoice.totalAmount)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </>
+            <SelectDropdown
+              label={t('reminder.selectInvoice')}
+              placeholder={t('reminder.chooseInvoice')}
+              value={reminder.invoiceId}
+              disabled={reminder.isSending}
+              clearable
+              options={invoices.data.items.map((invoice) => ({
+                value: invoice.id,
+                label: `${invoice.code} · ${formatMonth(invoice.period)} · ${formatVnd(invoice.totalAmount)}`,
+              }))}
+              onChange={(event) => reminder.setInvoiceId(event.target.value)}
+            />
           )
         ) : contract.isLoading ? (
           <p>{t('reminder.loading')}</p>

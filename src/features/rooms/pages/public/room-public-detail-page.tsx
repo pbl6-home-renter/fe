@@ -113,9 +113,7 @@ export const RoomPublicDetailPage = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-rentify-text-primary tracking-tight">
-                {room.name}
-              </h1>
+              <h1 className="text-2xl sm:text-3xl font-bold text-rentify-text-primary tracking-tight">{room.name}</h1>
               {isMyRentedRoom && (
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rentify-primary-container/30 text-rentify-primary border border-rentify-primary/30">
                   <span className="h-2 w-2 rounded-full bg-rentify-primary" />

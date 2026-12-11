@@ -151,7 +151,7 @@ export const MeterReadingTable = ({
                   e.stopPropagation();
                   handlersRef.current.onOpenSingleModal(row.original, MeterType.ELECTRICITY);
                 }}
-                className="h-8 gap-1 text-[11px] text-rentify-primary hover:bg-rentify-primary/10 whitespace-nowrap inline-flex"
+                className="h-8 gap-1 text-xs text-rentify-primary hover:bg-rentify-primary/10 whitespace-nowrap inline-flex"
               >
                 <Eye className="w-3.5 h-3.5 shrink-0" />
                 <span>{isSaved ? t('actions.viewDetails') : t('actions.detailEntry')}</span>

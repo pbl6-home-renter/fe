@@ -47,7 +47,7 @@ export const AdminUserStatsSection = ({
   if (isError || !data) {
     return (
       <section className="space-y-4" aria-labelledby="user-stats-heading">
-        <h2 id="user-stats-heading" className="text-lg font-bold text-rentify-text-primary tracking-tight">
+        <h2 id="user-stats-heading" className="text-lg font-bold text-rentify-text-rentify-primary tracking-tight">
           {t('admin.usersSectionTitle')}
         </h2>
         <Card className="p-6 rounded-2xl bg-rentify-surface border border-rentify-divider shadow-xs">
@@ -63,7 +63,7 @@ export const AdminUserStatsSection = ({
     <section className="space-y-4" aria-labelledby="user-stats-heading">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
         <div>
-          <h2 id="user-stats-heading" className="text-lg font-bold text-rentify-text-primary tracking-tight">
+          <h2 id="user-stats-heading" className="text-lg font-bold text-rentify-text-rentify-primary tracking-tight">
             {t('admin.usersSectionTitle')}
           </h2>
           <p className="text-xs text-rentify-text-secondary mt-0.5">{t('admin.usersSectionSubtitle')}</p>
@@ -78,10 +78,10 @@ export const AdminUserStatsSection = ({
             <Users className="w-4 h-4 text-rentify-primary" />
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
               {totalUsers}
             </span>
-            <span className="text-[11px] font-semibold text-rentify-primary bg-primary-container/20 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-rentify-primary bg-rentify-primary-container/20 px-2 py-0.5 rounded-full">
               {t('admin.allTag')}
             </span>
           </div>
@@ -94,7 +94,7 @@ export const AdminUserStatsSection = ({
             <KeyRound className="w-4 h-4 text-rentify-primary" />
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
               {byRole.landlord}
             </span>
           </div>
@@ -107,7 +107,7 @@ export const AdminUserStatsSection = ({
             <UserCheck className="w-4 h-4 text-rentify-primary" />
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-primary tracking-tight tabular-nums">
+            <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
               {byRole.tenant}
             </span>
           </div>
@@ -123,7 +123,7 @@ export const AdminUserStatsSection = ({
             <span className="text-2xl sm:text-3xl font-extrabold text-rentify-success tracking-tight tabular-nums">
               {byStatus.active}
             </span>
-            <span className="text-[11px] font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
               {t('full.statusActiveTag')}
             </span>
           </div>
@@ -143,7 +143,7 @@ export const AdminUserStatsSection = ({
             <span className="text-2xl sm:text-3xl font-extrabold text-rentify-error tracking-tight tabular-nums">
               {byStatus.locked}
             </span>
-            <span className="text-[11px] font-semibold text-rentify-error bg-rentify-error/10 px-2 py-0.5 rounded-full flex items-center gap-0.5 group-hover:bg-rentify-error/15 transition-colors">
+            <span className="text-xs font-semibold text-rentify-error bg-rentify-error/10 px-2 py-0.5 rounded-full flex items-center gap-0.5 group-hover:bg-rentify-error/15 transition-colors">
               {t('admin.viewListTag')}
               <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </span>
@@ -160,7 +160,7 @@ export const AdminUserStatsSection = ({
             <span className="text-2xl sm:text-3xl font-extrabold text-rentify-warning tracking-tight tabular-nums">
               {byStatus.pendingVerification}
             </span>
-            <span className="text-[11px] font-semibold text-rentify-warning bg-rentify-warning/10 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-semibold text-rentify-warning bg-rentify-warning/10 px-2 py-0.5 rounded-full">
               {t('admin.unverifiedTag')}
             </span>
           </div>

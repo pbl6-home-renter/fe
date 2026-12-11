@@ -15,14 +15,14 @@ export const CreateWizardIndicator = ({ step }: CreateWizardIndicatorProps) => {
           <div
             className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 transition-all ${
               step === 1
-                ? 'bg-rentify-primary text-white shadow-xs'
+                ? 'bg-rentify-primary text-rentify-on-primary shadow-xs'
                 : 'bg-rentify-success/10 text-rentify-success border border-rentify-success/30'
             }`}
           >
             {step > 1 ? <Check className="w-4 h-4" /> : '1'}
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="text-[10px] font-bold text-rentify-primary uppercase tracking-wider">
+            <span className="text-xs font-bold text-rentify-primary uppercase tracking-wider">
               {t('wizard.step1Badge')}
             </span>
             <span className="font-semibold text-xs text-rentify-text-primary truncate">{t('wizard.step1Title')}</span>
@@ -33,14 +33,14 @@ export const CreateWizardIndicator = ({ step }: CreateWizardIndicatorProps) => {
           <div
             className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 transition-all ${
               step === 2
-                ? 'bg-rentify-primary text-white shadow-xs'
+                ? 'bg-rentify-primary text-rentify-on-primary shadow-xs'
                 : 'bg-surface-container-low text-rentify-text-secondary border border-rentify-divider'
             }`}
           >
             2
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="text-[10px] font-bold text-rentify-text-secondary uppercase tracking-wider">
+            <span className="text-xs font-bold text-rentify-text-secondary uppercase tracking-wider">
               {t('wizard.step2Badge')}
             </span>
             <span className="font-semibold text-xs text-rentify-text-primary truncate">{t('wizard.step2Title')}</span>

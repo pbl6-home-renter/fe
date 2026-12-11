@@ -25,7 +25,7 @@ export const ContractMemberRow = ({ member, isActiveContract, onLeave }: Contrac
             {member.tenantId ? (
               <Badge
                 variant="success"
-                className="text-[10px] py-0 px-1.5"
+                className="text-xs py-0 px-1.5"
                 leadingIcon={<UserCheck className="w-2.5 h-2.5" />}
               >
                 {t('members.linkedBadge')}
@@ -33,7 +33,7 @@ export const ContractMemberRow = ({ member, isActiveContract, onLeave }: Contrac
             ) : (
               <Badge
                 variant="secondary"
-                className="text-[10px] py-0 px-1.5 text-rentify-text-secondary"
+                className="text-xs py-0 px-1.5 text-rentify-text-secondary"
                 leadingIcon={<UserX className="w-2.5 h-2.5" />}
               >
                 {t('members.unlinkedBadge')}
@@ -41,7 +41,7 @@ export const ContractMemberRow = ({ member, isActiveContract, onLeave }: Contrac
             )}
           </div>
           <p className="text-xs text-rentify-text-secondary">{member.tenantPhone || '—'}</p>
-          <p className="text-[11px] text-rentify-text-secondary">
+          <p className="text-xs text-rentify-text-secondary">
             {t('members.joinedDate')}:{' '}
             <span className="font-medium text-rentify-text-primary">{formatDate(member.joinedAt)}</span>
           </p>

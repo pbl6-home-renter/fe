@@ -18,7 +18,7 @@ export const LandlordQuickActions = ({ layout = 'vertical', onOpenCreateModal }:
       title: t('full.quickMeters'),
       description: t('full.quickMetersDesc'),
       icon: Gauge,
-      iconBg: 'bg-primary-container text-rentify-primary',
+      iconBg: 'bg-rentify-primary-container text-rentify-primary',
       onClick: () => navigate(ROUTES.LANDLORD.METER_READINGS),
     },
     {
@@ -32,7 +32,7 @@ export const LandlordQuickActions = ({ layout = 'vertical', onOpenCreateModal }:
       title: t('full.quickContracts'),
       description: t('full.quickContractsDesc'),
       icon: FileText,
-      iconBg: 'bg-primary-container text-rentify-primary',
+      iconBg: 'bg-rentify-primary-container text-rentify-primary',
       onClick: () => navigate(ROUTES.LANDLORD.CONTRACTS),
     },
     ...(onOpenCreateModal
@@ -41,7 +41,7 @@ export const LandlordQuickActions = ({ layout = 'vertical', onOpenCreateModal }:
             title: t('full.addNewBuilding'),
             description: t('empty.addFirstBuilding'),
             icon: Plus,
-            iconBg: 'bg-primary-container text-rentify-primary',
+            iconBg: 'bg-rentify-primary-container text-rentify-primary',
             onClick: onOpenCreateModal,
           },
         ]
@@ -51,7 +51,7 @@ export const LandlordQuickActions = ({ layout = 'vertical', onOpenCreateModal }:
   if (layout === 'vertical') {
     return (
       <Card className="p-5 rounded-2xl bg-rentify-surface border border-rentify-divider shadow-xs flex flex-col justify-between h-full space-y-2">
-        <h2 className="text-sm font-bold text-rentify-text-primary px-1 pb-1">{t('full.quickActionsTitle')}</h2>
+        <h2 className="text-sm font-bold text-rentify-text-rentify-primary px-1 pb-1">{t('full.quickActionsTitle')}</h2>
 
         <div className="space-y-1">
           {actions.map((action, idx) => {
@@ -68,10 +68,10 @@ export const LandlordQuickActions = ({ layout = 'vertical', onOpenCreateModal }:
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-rentify-text-primary group-hover:text-rentify-primary transition-colors truncate">
+                    <p className="text-xs font-bold text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors truncate">
                       {action.title}
                     </p>
-                    <p className="text-[11px] text-rentify-text-secondary truncate mt-0.5">{action.description}</p>
+                    <p className="text-xs text-rentify-text-secondary truncate mt-0.5">{action.description}</p>
                   </div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-rentify-text-muted group-hover:text-rentify-primary transition-colors shrink-0 ml-2" />
@@ -85,7 +85,9 @@ export const LandlordQuickActions = ({ layout = 'vertical', onOpenCreateModal }:
 
   return (
     <div className="space-y-3">
-      <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">{t('full.quickActionsTitle')}</h2>
+      <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">
+        {t('full.quickActionsTitle')}
+      </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {actions.map((action, idx) => {
@@ -102,10 +104,10 @@ export const LandlordQuickActions = ({ layout = 'vertical', onOpenCreateModal }:
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-rentify-text-primary group-hover:text-rentify-primary transition-colors truncate">
+                  <p className="text-xs font-bold text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors truncate">
                     {action.title}
                   </p>
-                  <p className="text-[11px] text-rentify-text-secondary truncate mt-0.5">{action.description}</p>
+                  <p className="text-xs text-rentify-text-secondary truncate mt-0.5">{action.description}</p>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-rentify-text-muted group-hover:text-rentify-primary transition-colors shrink-0 ml-2" />

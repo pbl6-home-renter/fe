@@ -100,7 +100,7 @@ export const Sidebar = ({ open, onClose }: SidebarProps) => {
         className={cn(
           'fixed inset-y-0 left-0 z-50 w-64 bg-rentify-surface border-r border-rentify-divider',
           'ui-mobile-drawer flex flex-col md:hidden',
-          open && 'shadow-2xl',
+          open && 'shadow-modal',
         )}
       >
         <div className="flex flex-col flex-1 overflow-y-auto">
@@ -123,7 +123,7 @@ export const Sidebar = ({ open, onClose }: SidebarProps) => {
 
           {/* Navigation Links */}
           <nav aria-label={t('menuTitle')} className="p-3.5 space-y-1">
-            <p className="px-3 py-1.5 text-[11px] font-bold text-rentify-neutral uppercase tracking-wider">
+            <p className="px-3 py-1.5 text-xs font-bold text-rentify-neutral uppercase tracking-wider">
               {t('menuTitle')}
             </p>
 
@@ -139,7 +139,7 @@ export const Sidebar = ({ open, onClose }: SidebarProps) => {
                     cn(
                       'flex min-h-10 items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-[background-color,color,box-shadow] duration-150 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rentify-primary focus-visible:ring-offset-2',
                       isActive
-                        ? 'bg-rentify-primary text-rentify-on-primary shadow-sm font-semibold'
+                        ? 'bg-rentify-primary text-rentify-on-primary shadow-xs font-semibold'
                         : 'text-rentify-text-secondary hover:text-rentify-text-primary hover:bg-rentify-background',
                     )
                   }
