@@ -1,4 +1,5 @@
 import { forwardRef, type TextareaHTMLAttributes, useState, useId, type ChangeEvent } from 'react';
+import { AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -78,7 +79,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             'placeholder:text-rentify-neutral',
             'transition-[border-color,box-shadow] duration-150 outline-none resize-y motion-reduce:transition-none',
             'focus:border-rentify-primary focus:ring-2 focus:ring-rentify-primary/20',
-            disabled && 'bg-surface-container-low opacity-60 cursor-not-allowed',
+            disabled && 'bg-rentify-surface-container-low opacity-60 cursor-not-allowed',
             error && 'border-rentify-error focus:border-rentify-error focus:ring-rentify-error/20',
             className,
           )}
@@ -86,8 +87,13 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         />
 
         {error ? (
-          <p id={errorId} role="alert" className="text-xs font-medium text-rentify-error mt-0.5">
-            {error}
+          <p
+            id={errorId}
+            role="alert"
+            className="flex items-start gap-1.5 text-xs font-medium text-rentify-error mt-0.5"
+          >
+            <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{error}</span>
           </p>
         ) : helperText ? (
           <p id={helperId} className="text-xs text-rentify-text-secondary mt-0.5">

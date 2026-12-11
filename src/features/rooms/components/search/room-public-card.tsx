@@ -132,7 +132,7 @@ export const RoomPublicCard = ({ room, onRequireAuth }: RoomPublicCardProps) => 
             <ShieldCheck className="h-3.5 w-3.5 text-rentify-success" />
             <span>{t('search.verifiedLandlord')}</span>
           </div>
-          <span className="text-[11px] text-rentify-outline">{t('search.availableBadge')}</span>
+          <span className="text-xs text-rentify-outline">{t('search.availableBadge')}</span>
         </div>
 
         <Button

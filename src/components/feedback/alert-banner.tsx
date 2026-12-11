@@ -1,6 +1,7 @@
 import { useState, type ReactNode, type HTMLAttributes } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, AlertTriangle, AlertCircle, Info, X } from 'lucide-react';
+import { IconButton } from '@/components/ui/icon-button';
 import { cn } from '@/lib/utils/cn';
 
 export type AlertVariant = 'success' | 'error' | 'warning' | 'info';
@@ -82,14 +83,16 @@ export const AlertBanner = ({
       {action && <div className="shrink-0 ml-2">{action}</div>}
 
       {dismissible && (
-        <button
+        <IconButton
           type="button"
+          variant="ghost"
+          size="sm"
           onClick={handleDismiss}
-          className="inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-md opacity-60 hover:opacity-100 hover:bg-black/5 transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rentify-primary"
+          className="text-current opacity-70 hover:opacity-100"
           aria-label={t('closeAlert')}
         >
           <X className="w-4 h-4" aria-hidden="true" />
-        </button>
+        </IconButton>
       )}
     </div>
   );

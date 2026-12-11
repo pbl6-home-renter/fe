@@ -32,7 +32,7 @@ export const AppProvider = ({ children }: AppProviderProps) => {
           </LazyMotion>
         </MotionConfig>
         <GlobalMutationOverlay />
-        <Toaster richColors position="top-right" closeButton />
+        <Toaster richColors position="top-right" closeButton toastOptions={{ className: 'font-sans' }} />
       </QueryClientProvider>
     </I18nextProvider>
   );

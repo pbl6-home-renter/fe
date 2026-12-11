@@ -23,8 +23,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
         'bg-transparent text-rentify-text-secondary hover:text-rentify-text-primary hover:bg-rentify-primary-container/60',
       outline:
         'border border-rentify-divider bg-rentify-surface text-rentify-text-secondary hover:text-rentify-text-primary hover:bg-rentify-background hover:border-rentify-primary/40',
-      primary: 'bg-rentify-primary text-white hover:bg-rentify-primary-hover shadow-sm',
-      secondary: 'bg-rentify-primary-container text-rentify-on-primary-container hover:bg-primary-fixed',
+      primary: 'bg-rentify-primary text-rentify-on-primary hover:bg-rentify-primary-hover shadow-xs',
+      secondary: 'bg-rentify-primary-container text-rentify-on-primary-container hover:bg-rentify-primary-fixed',
     };
 
     const sizeStyles: Record<IconButtonSize, string> = {

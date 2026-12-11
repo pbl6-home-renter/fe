@@ -231,7 +231,7 @@ const GroupName = ({ group, name }: { group: GroupState; name: string }) => {
           <X className="h-4 w-4" aria-hidden="true" />
         </IconButton>
       </div>
-      <p className="text-[11px] text-rentify-text-secondary">{t('groupInfo.renameHint')}</p>
+      <p className="text-xs text-rentify-text-secondary">{t('groupInfo.renameHint')}</p>
     </div>
   );
 };
@@ -285,7 +285,7 @@ const QuickAction = ({
       className={cn(
         'flex h-10 w-10 items-center justify-center rounded-full transition-colors',
         active
-          ? 'bg-rentify-primary text-white'
+          ? 'bg-rentify-primary text-rentify-on-primary'
           : 'bg-rentify-surface-container-low text-rentify-text-primary group-hover:bg-rentify-primary-container',
       )}
     >

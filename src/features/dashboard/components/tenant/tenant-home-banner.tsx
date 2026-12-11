@@ -30,31 +30,33 @@ export const TenantHomeBanner = ({
   return (
     <div className="relative w-full">
       {/* 1. Gradient Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-primary-gradient px-6 py-8 sm:px-12 sm:pt-12 sm:pb-24 text-white shadow-card">
+      <div className="relative overflow-hidden rounded-3xl bg-primary-gradient px-6 py-8 sm:px-12 sm:pt-12 sm:pb-24 text-rentify-on-primary shadow-card">
         {/* Decorative subtle ambient circles */}
-        <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
-        <div className="pointer-events-none absolute -left-12 -bottom-12 h-64 w-64 rounded-full bg-white/5 blur-xl" />
+        <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-rentify-surface/10 blur-2xl" />
+        <div className="pointer-events-none absolute -left-12 -bottom-12 h-64 w-64 rounded-full bg-rentify-surface/5 blur-xl" />
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="max-w-2xl space-y-2">
             {isAuthenticated ? (
               <>
-                <p className="text-xs sm:text-sm font-medium tracking-wide text-white/80">
+                <p className="text-xs sm:text-sm font-medium tracking-wide text-rentify-on-primary/80">
                   {t('tenantHome.greeting', { name: userDisplayName })}
                 </p>
-                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-rentify-on-primary">
                   {t('tenantHome.howAreYou')}
                 </h1>
-                <p className="text-xs sm:text-sm text-white/80 pt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm text-rentify-on-primary/80 pt-1 leading-relaxed">
                   {t('tenantHome.loggedSubtitle')}
                 </p>
               </>
             ) : (
               <>
-                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-rentify-on-primary">
                   {t('tenantHome.guestTitle')}
                 </h1>
-                <p className="text-xs sm:text-sm text-white/80 pt-1 leading-relaxed">{t('tenantHome.guestSubtitle')}</p>
+                <p className="text-xs sm:text-sm text-rentify-on-primary/80 pt-1 leading-relaxed">
+                  {t('tenantHome.guestSubtitle')}
+                </p>
               </>
             )}
           </div>
@@ -67,11 +69,11 @@ export const TenantHomeBanner = ({
                 size="md"
                 onClick={() => navigate(ROUTES.NOTIFICATIONS)}
                 aria-label={t('tenantHome.notifications')}
-                className="relative bg-white/15 text-white hover:bg-white/25 hover:text-white rounded-full border border-white/20 backdrop-blur-xs"
+                className="relative bg-rentify-surface/15 text-rentify-on-primary hover:bg-rentify-surface/25 hover:text-rentify-on-primary rounded-full border border-rentify-surface/20 backdrop-blur-xs"
               >
                 <Bell className="w-5 h-5" />
                 {hasUnreadNotifications && (
-                  <span className="absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-rentify-error ring-2 ring-white" />
+                  <span className="absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-rentify-error ring-2 ring-rentify-surface" />
                 )}
               </IconButton>
             </div>
@@ -89,7 +91,7 @@ export const TenantHomeBanner = ({
           <div className="flex-1 w-full flex items-center gap-3 px-3 py-1.5 min-w-0">
             <Search className="w-4 h-4 text-rentify-primary shrink-0" />
             <div className="flex flex-col min-w-0 flex-1">
-              <span className="text-[11px] font-bold text-rentify-text-primary tracking-tight">
+              <span className="text-xs font-bold text-rentify-text-rentify-primary tracking-tight">
                 {t('tenantHome.searchLabel')}
               </span>
               <input
@@ -98,7 +100,7 @@ export const TenantHomeBanner = ({
                 onChange={(e) => onKeywordChange(e.target.value)}
                 placeholder={t('tenantHome.searchPlaceholder')}
                 aria-label={t('tenantHome.searchPlaceholder')}
-                className="text-xs text-rentify-text-secondary bg-transparent focus:outline-none placeholder:text-rentify-text-muted truncate w-full"
+                className="text-sm text-rentify-text-primary bg-transparent focus:outline-none placeholder:text-rentify-text-muted truncate w-full"
               />
             </div>
           </div>
@@ -112,7 +114,7 @@ export const TenantHomeBanner = ({
             aria-label={t('tenantHome.areaLabel')}
             className="hidden sm:flex flex-col text-left px-3 py-1.5 rounded-xl hover:bg-rentify-background transition-colors"
           >
-            <span className="text-[11px] font-bold text-rentify-text-primary tracking-tight">
+            <span className="text-xs font-bold text-rentify-text-rentify-primary tracking-tight">
               {t('tenantHome.areaLabel')}
             </span>
             <span className="text-xs text-rentify-text-secondary truncate">{t('tenantHome.allAreas')}</span>
@@ -127,7 +129,7 @@ export const TenantHomeBanner = ({
             aria-label={t('tenantHome.priceLabel')}
             className="hidden sm:flex flex-col text-left px-3 py-1.5 rounded-xl hover:bg-rentify-background transition-colors"
           >
-            <span className="text-[11px] font-bold text-rentify-text-primary tracking-tight">
+            <span className="text-xs font-bold text-rentify-text-rentify-primary tracking-tight">
               {t('tenantHome.priceLabel')}
             </span>
             <span className="text-xs text-rentify-text-secondary truncate">{t('tenantHome.allPrices')}</span>

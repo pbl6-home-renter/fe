@@ -32,9 +32,9 @@ const getPinnedStyles = <TData,>(column: Column<TData, unknown>): CSSProperties 
     zIndex: pinned ? 2 : 0,
     boxShadow:
       pinned === 'left' && column.getIsLastColumn('left')
-        ? '-4px 0 4px -4px rgba(20, 42, 76, 0.24) inset'
+        ? 'var(--shadow-pinned-left)'
         : pinned === 'right' && column.getIsFirstColumn('right')
-          ? '4px 0 4px -4px rgba(20, 42, 76, 0.24) inset'
+          ? 'var(--shadow-pinned-right)'
           : undefined,
     width: column.getSize(),
   };
@@ -85,7 +85,7 @@ export const DataTableDesktop = <TData,>({
         <caption className="sr-only">{caption}</caption>
         <thead className={cn(maxHeight && 'sticky top-0 z-10')}>
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} className="h-11 border-b border-rentify-divider bg-surface-container-low">
+            <tr key={headerGroup.id} className="h-11 border-b border-rentify-divider bg-rentify-surface-container-low">
               {withFiller<ReactNode>(
                 headerGroup.headers.map((header) => {
                   const sorted = header.column.getIsSorted();

@@ -42,7 +42,7 @@ export const TenantRecommendedRooms = ({
   if (isLoading) {
     return (
       <div className="space-y-4" role="status">
-        <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">{title}</h2>
+        <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">{title}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {Array.from({ length: 8 }, (_, idx) => (
             <Card key={idx} className="p-0 overflow-hidden rounded-2xl h-72">
@@ -66,7 +66,7 @@ export const TenantRecommendedRooms = ({
   if (rooms.length === 0) {
     return (
       <div className="space-y-4">
-        <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">{title}</h2>
+        <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">{title}</h2>
         <EmptyState title={t('tenantHome.noRoomsTitle')} description={t('tenantHome.noRoomsDesc')} />
       </div>
     );
@@ -74,7 +74,7 @@ export const TenantRecommendedRooms = ({
 
   return (
     <div className="space-y-4">
-      <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">{title}</h2>
+      <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">{title}</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {rooms.map((room) => {
@@ -114,7 +114,7 @@ export const TenantRecommendedRooms = ({
                         size="sm"
                         onClick={(e) => onFavoriteClick(e, room.id)}
                         aria-label={t('tenantHome.savedRooms')}
-                        className={`h-8 w-8 rounded-full bg-white/90 backdrop-blur-xs shadow-xs border border-rentify-divider hover:bg-white ${
+                        className={`h-8 w-8 rounded-full bg-rentify-surface/90 backdrop-blur-xs shadow-xs border border-rentify-divider hover:bg-rentify-surface ${
                           room.isFavorited
                             ? 'text-rentify-error fill-rentify-error'
                             : 'text-rentify-text-secondary hover:text-rentify-error'
@@ -128,7 +128,7 @@ export const TenantRecommendedRooms = ({
 
                 {/* Card Content */}
                 <div className="p-4 space-y-1">
-                  <h3 className="text-sm sm:text-base font-bold text-rentify-text-primary group-hover:text-rentify-primary transition-colors line-clamp-1">
+                  <h3 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors line-clamp-1">
                     {room.name}
                   </h3>
 

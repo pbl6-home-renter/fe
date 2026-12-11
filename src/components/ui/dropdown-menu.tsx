@@ -19,7 +19,7 @@ export const DropdownMenuContent = forwardRef<
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
       className={cn(
-        'z-50 min-w-52 rounded-xl border border-rentify-divider bg-rentify-surface p-1.5 text-rentify-text-primary shadow-spotlight',
+        'z-50 min-w-52 rounded-xl border border-rentify-divider bg-rentify-surface p-1.5 text-rentify-text-primary shadow-modal',
         'ui-menu-surface',
         className,
       )}
@@ -143,7 +143,7 @@ export const DropdownMenuSubContent = forwardRef<
       ref={ref}
       collisionPadding={collisionPadding}
       className={cn(
-        'ui-menu-surface z-50 min-w-44 rounded-xl border border-rentify-divider bg-rentify-surface p-1.5 shadow-spotlight',
+        'ui-menu-surface z-50 min-w-44 rounded-xl border border-rentify-divider bg-rentify-surface p-1.5 shadow-modal',
         className,
       )}
       {...props}

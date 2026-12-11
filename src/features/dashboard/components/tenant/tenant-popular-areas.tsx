@@ -16,7 +16,7 @@ export const TenantPopularAreas = ({ onSelectArea }: TenantPopularAreasProps) =>
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">
+        <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">
           {t('tenantHome.popularAreasTitle')}
         </h2>
 
@@ -44,10 +44,10 @@ export const TenantPopularAreas = ({ onSelectArea }: TenantPopularAreasProps) =>
             </div>
 
             <div className="min-w-0">
-              <span className="block text-[11px] font-medium text-rentify-text-secondary leading-none">
+              <span className="block text-xs font-medium text-rentify-text-secondary leading-none">
                 {t('tenantHome.city')}
               </span>
-              <span className="block text-xs sm:text-sm font-bold text-rentify-text-primary group-hover:text-rentify-primary transition-colors truncate mt-1">
+              <span className="block text-xs sm:text-sm font-bold text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors truncate mt-1">
                 {area.name}
               </span>
             </div>

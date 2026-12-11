@@ -39,7 +39,7 @@ export const BuildingRatePoliciesCard = ({ ratePolicies }: BuildingRatePoliciesC
                 </span>
                 <span className="text-xs text-rentify-text-secondary">đ / {policy.unit}</span>
               </div>
-              <span className="text-[11px] text-rentify-text-secondary">{policy.category || policy.rateKind}</span>
+              <span className="text-xs text-rentify-text-secondary">{policy.category || policy.rateKind}</span>
             </div>
           ))
         ) : (
@@ -53,7 +53,7 @@ export const BuildingRatePoliciesCard = ({ ratePolicies }: BuildingRatePoliciesC
                 <span className="text-2xl font-bold text-rentify-text-primary">3.800</span>
                 <span className="text-xs text-rentify-text-secondary">{t('detail.electricityUnit')}</span>
               </div>
-              <span className="text-[11px] text-rentify-text-secondary">{t('detail.electricityNote')}</span>
+              <span className="text-xs text-rentify-text-secondary">{t('detail.electricityNote')}</span>
             </div>
 
             <div className="bg-canvas-base border border-rentify-divider/60 rounded-xl p-4 flex flex-col gap-1.5">
@@ -65,7 +65,7 @@ export const BuildingRatePoliciesCard = ({ ratePolicies }: BuildingRatePoliciesC
                 <span className="text-2xl font-bold text-rentify-text-primary">25.000</span>
                 <span className="text-xs text-rentify-text-secondary">{t('detail.waterUnit')}</span>
               </div>
-              <span className="text-[11px] text-rentify-text-secondary">{t('detail.waterNote')}</span>
+              <span className="text-xs text-rentify-text-secondary">{t('detail.waterNote')}</span>
             </div>
 
             <div className="bg-canvas-base border border-rentify-divider/60 rounded-xl p-4 flex flex-col gap-1.5">
@@ -77,7 +77,7 @@ export const BuildingRatePoliciesCard = ({ ratePolicies }: BuildingRatePoliciesC
                 <span className="text-2xl font-bold text-rentify-text-primary">100.000</span>
                 <span className="text-xs text-rentify-text-secondary">{t('detail.internetUnit')}</span>
               </div>
-              <span className="text-[11px] text-rentify-text-secondary">{t('detail.internetNote')}</span>
+              <span className="text-xs text-rentify-text-secondary">{t('detail.internetNote')}</span>
             </div>
           </>
         )}

@@ -74,17 +74,17 @@ export const RoommateCard = ({
             </h3>
             <div className="flex flex-wrap items-center gap-1.5 mt-1">
               {getGenderLabelKey(profile.gender) && (
-                <Badge variant="secondary" className="text-[11px] py-0.5 px-2">
+                <Badge variant="secondary" className="text-xs py-0.5 px-2">
                   {t(getGenderLabelKey(profile.gender)!)}
                 </Badge>
               )}
               {age && (
-                <Badge variant="secondary" className="text-[11px] py-0.5 px-2">
+                <Badge variant="secondary" className="text-xs py-0.5 px-2">
                   {t('card.age', { age })}
                 </Badge>
               )}
               {profile.occupation && (
-                <Badge variant="secondary" className="text-[11px] py-0.5 px-2 truncate max-w-[120px]">
+                <Badge variant="secondary" className="text-xs py-0.5 px-2 truncate max-w-[120px]">
                   <Briefcase className="h-3 w-3 mr-1 shrink-0" />
                   <span className="truncate">{profile.occupation}</span>
                 </Badge>
@@ -100,7 +100,7 @@ export const RoommateCard = ({
             <span className="truncate">{locationDisplay}</span>
           </div>
           <div className="flex items-baseline justify-between pt-1 border-t border-rentify-divider/50">
-            <span className="text-rentify-text-secondary text-[11px]">{t('card.budgetLabel')}</span>
+            <span className="text-rentify-text-secondary text-xs">{t('card.budgetLabel')}</span>
             <span className="font-bold text-rentify-primary text-sm tabular-nums">{budgetDisplay}</span>
           </div>
         </div>
@@ -117,7 +117,7 @@ export const RoommateCard = ({
               return (
                 <span
                   key={item.key}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-rentify-primary-container/15 text-rentify-primary border border-rentify-primary/20"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rentify-primary-container/15 text-rentify-primary border border-rentify-primary/20"
                 >
                   <Icon className="h-3 w-3" />
                   <span>{t(item.labelKey)}</span>

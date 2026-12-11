@@ -49,7 +49,7 @@ export const RoomPhotosCard = ({ photos = [] }: RoomPhotosCardProps) => {
           className="w-full h-full object-cover transition-all duration-300"
         />
         {selectedIndex === 0 && (
-          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-bold rounded-lg bg-rentify-primary text-white shadow-sm">
+          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-bold rounded-lg bg-rentify-primary text-rentify-on-primary shadow-xs">
             {t('uploader.coverBadge')}
           </span>
         )}
@@ -64,7 +64,7 @@ export const RoomPhotosCard = ({ photos = [] }: RoomPhotosCardProps) => {
               onClick={() => setSelectedIndex(idx)}
               className={`relative shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 transition ${
                 idx === selectedIndex
-                  ? 'border-rentify-primary shadow-sm scale-95'
+                  ? 'border-rentify-primary shadow-xs scale-95'
                   : 'border-transparent opacity-70 hover:opacity-100'
               }`}
             >

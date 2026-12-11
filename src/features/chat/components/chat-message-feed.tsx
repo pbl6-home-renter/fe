@@ -193,7 +193,7 @@ const DateSeparator = ({ date, locale }: { date: Date; locale: string }) => (
     <span className="h-px flex-1 bg-rentify-divider/70" />
     <time
       dateTime={date.toISOString()}
-      className="text-[11px] font-medium uppercase tracking-wide text-rentify-text-secondary"
+      className="text-xs font-medium uppercase tracking-wide text-rentify-text-secondary"
     >
       {date.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}
     </time>
@@ -224,7 +224,7 @@ const MessageSkeleton = () => {
           {!row.own && <Skeleton variant="circular" className="h-8 w-8 shrink-0" />}
           <div className={`flex max-w-[78%] flex-col gap-1 ${row.own ? 'items-end' : 'items-start'}`}>
             {row.widths.map((width, line) => (
-              <Skeleton key={line} className={`h-9 max-w-full rounded-[18px] ${width}`} />
+              <Skeleton key={line} className={`h-9 max-w-full rounded-2xl ${width}`} />
             ))}
           </div>
         </div>

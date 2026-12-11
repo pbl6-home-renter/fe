@@ -19,7 +19,7 @@ export const LandlordPostUnlockBanner = () => {
     <div className="w-full max-w-[1440px] mx-auto mb-6">
       <AlertBanner variant="info" title={t('postUnlock.title')}>
         <div className="mt-1 space-y-3">
-          <p className="text-sm text-rentify-text-primary">{t('postUnlock.description')}</p>
+          <p className="text-sm text-rentify-text-rentify-primary">{t('postUnlock.description')}</p>
           <div className="flex flex-wrap items-center gap-2">
             <Button
               type="button"

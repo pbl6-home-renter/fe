@@ -69,12 +69,12 @@ export const MeterReadingCellInput = ({
 
   return (
     <div className="flex flex-col gap-1.5 p-1 min-w-[200px]">
-      <div className="flex items-center justify-between text-[11px] text-rentify-text-secondary">
+      <div className="flex items-center justify-between text-xs text-rentify-text-secondary">
         <span>
           {t('columns.previous')}: <strong className="text-rentify-text-primary">{previousReading || '0'}</strong>
         </span>
         {consumption !== '0' && (
-          <Badge variant="success" className="px-1.5 py-0.5 text-[10px] font-semibold">
+          <Badge variant="success" className="px-1.5 py-0.5 text-xs font-semibold">
             +{consumption} {unit}
           </Badge>
         )}
@@ -131,15 +131,15 @@ export const MeterReadingCellInput = ({
         </IconButton>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1 text-[10px]">
+      <div className="flex flex-wrap items-center gap-1 text-xs">
         {source === 'ocr' && ocrValue && (
-          <Badge variant="primary" leadingIcon={<Sparkles className="w-3 h-3" />} className="px-1.5 py-0.5 text-[10px]">
+          <Badge variant="primary" leadingIcon={<Sparkles className="w-3 h-3" />} className="px-1.5 py-0.5 text-xs">
             AI: {ocrValue} {ocrConfidence ? `(${Math.round(ocrConfidence * 100)}%)` : ''}
           </Badge>
         )}
 
         {isSaved && (
-          <Badge variant="success" leadingIcon={<Check className="w-3 h-3" />} className="px-1.5 py-0.5 text-[10px]">
+          <Badge variant="success" leadingIcon={<Check className="w-3 h-3" />} className="px-1.5 py-0.5 text-xs">
             {t('status.saved')}
           </Badge>
         )}

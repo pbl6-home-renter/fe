@@ -24,7 +24,7 @@ export const TenantQuickActions = ({
       title: t('tenantHome.nearMe'),
       desc: t('tenantHome.nearMeDesc'),
       icon: MapPin,
-      iconBg: 'bg-primary-container text-rentify-primary',
+      iconBg: 'bg-rentify-primary-container text-rentify-primary',
       requiresAuth: false,
       badge: false,
     },
@@ -64,7 +64,9 @@ export const TenantQuickActions = ({
   if (layout === 'vertical') {
     return (
       <Card className="p-5 rounded-2xl bg-rentify-surface border border-rentify-divider shadow-xs flex flex-col justify-between h-full space-y-2">
-        <h2 className="text-sm font-bold text-rentify-text-primary px-1 pb-1">{t('tenantHome.quickActionsTitle')}</h2>
+        <h2 className="text-sm font-bold text-rentify-text-rentify-primary px-1 pb-1">
+          {t('tenantHome.quickActionsTitle')}
+        </h2>
 
         <div className="space-y-1">
           {items.map((item) => {
@@ -85,14 +87,14 @@ export const TenantQuickActions = ({
                   >
                     <Icon className="w-5 h-5" />
                     {item.badge && (
-                      <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-rentify-error ring-2 ring-white" />
+                      <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-rentify-error ring-2 ring-rentify-surface" />
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-rentify-text-primary group-hover:text-rentify-primary transition-colors truncate">
+                    <p className="text-xs font-bold text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors truncate">
                       {item.title}
                     </p>
-                    <p className="text-[11px] text-rentify-text-secondary truncate mt-0.5">{item.desc}</p>
+                    <p className="text-xs text-rentify-text-secondary truncate mt-0.5">{item.desc}</p>
                   </div>
                 </div>
 
@@ -107,7 +109,9 @@ export const TenantQuickActions = ({
 
   return (
     <div className="space-y-3">
-      <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">{t('tenantHome.quickActionsTitle')}</h2>
+      <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">
+        {t('tenantHome.quickActionsTitle')}
+      </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {items.map((item) => {
@@ -130,14 +134,14 @@ export const TenantQuickActions = ({
                 >
                   <Icon className="w-5 h-5" />
                   {item.badge && (
-                    <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-rentify-error ring-2 ring-white" />
+                    <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-rentify-error ring-2 ring-rentify-surface" />
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-xs sm:text-sm font-bold text-rentify-text-primary group-hover:text-rentify-primary transition-colors truncate">
+                  <h3 className="text-xs sm:text-sm font-bold text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors truncate">
                     {item.title}
                   </h3>
-                  <p className="text-[11px] text-rentify-text-secondary truncate mt-0.5">{item.desc}</p>
+                  <p className="text-xs text-rentify-text-secondary truncate mt-0.5">{item.desc}</p>
                 </div>
               </div>
 

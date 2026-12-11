@@ -61,7 +61,7 @@ export const MatchRequestsDialog = ({ open, onClose, candidateMap, onViewCandida
             <ArrowDownLeft className="h-3.5 w-3.5" />
             <span>{t('requests.tabIncoming')}</span>
             {pendingIncomingCount > 0 && (
-              <Badge variant="error" className="ml-1 text-[10px] py-0 px-1.5 rounded-full">
+              <Badge variant="error" className="ml-1 text-xs py-0 px-1.5 rounded-full">
                 {pendingIncomingCount}
               </Badge>
             )}
@@ -86,7 +86,7 @@ export const MatchRequestsDialog = ({ open, onClose, candidateMap, onViewCandida
             <Users className="h-3.5 w-3.5" />
             <span>{t('requests.tabConnected')}</span>
             {connectedCount > 0 && (
-              <Badge variant="success" className="ml-1 text-[10px] py-0 px-1.5 rounded-full">
+              <Badge variant="success" className="ml-1 text-xs py-0 px-1.5 rounded-full">
                 {connectedCount}
               </Badge>
             )}

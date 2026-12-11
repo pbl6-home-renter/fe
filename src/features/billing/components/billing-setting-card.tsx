@@ -77,7 +77,7 @@ export const BillingSettingCard = ({ setting, scope, isLoading, onConfigure }: B
               <span className="text-2xl font-bold text-rentify-text-primary">{setting?.paymentDueDay ?? 5}</span>
               <span className="text-xs text-rentify-text-secondary">{t('setting.dayOfMonth')}</span>
             </div>
-            <span className="text-[11px] text-rentify-text-secondary">{t('setting.dueDayHelp')}</span>
+            <span className="text-xs text-rentify-text-secondary">{t('setting.dueDayHelp')}</span>
           </div>
 
           <div className="bg-canvas-base border border-rentify-divider/60 rounded-xl p-4 flex flex-col gap-1.5">
@@ -91,7 +91,7 @@ export const BillingSettingCard = ({ setting, scope, isLoading, onConfigure }: B
                 <span className="text-xs text-rentify-text-secondary">{t('setting.dayOfMonth')}</span>
               )}
             </div>
-            <span className="text-[11px] text-rentify-text-secondary">
+            <span className="text-xs text-rentify-text-secondary">
               {setting?.remindDay ? t('setting.remindDayHelp') : t('setting.noRemindHelp')}
             </span>
           </div>
@@ -106,7 +106,7 @@ export const BillingSettingCard = ({ setting, scope, isLoading, onConfigure }: B
                 {setting?.botEnabled !== false ? t('setting.botEnabled') : t('setting.botDisabled')}
               </span>
             </div>
-            <span className="text-[11px] text-rentify-text-secondary">{t('setting.botHelp')}</span>
+            <span className="text-xs text-rentify-text-secondary">{t('setting.botHelp')}</span>
           </div>
         </div>
       )}

@@ -23,12 +23,14 @@ export const TenantMyRoomInvoice = ({ invoice, fallbackRentPrice, onInvoiceActio
   return (
     <div className="p-3.5 rounded-xl bg-rentify-background border border-rentify-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div className="space-y-1">
-        <span className="text-[11px] font-semibold text-rentify-text-secondary uppercase tracking-wider">
+        <span className="text-xs font-semibold text-rentify-text-secondary uppercase tracking-wider">
           {t('tenantHome.invoiceMonth', { month: currentMonth })}
         </span>
         {isInvoiceIssued ? (
           <>
-            <div className="text-lg font-bold text-rentify-text-primary tabular-nums">{formatVnd(invoiceAmount)}</div>
+            <div className="text-lg font-bold text-rentify-text-rentify-primary tabular-nums">
+              {formatVnd(invoiceAmount)}
+            </div>
             <div className="flex items-center gap-1.5 text-xs">
               {daysDiff < 0 ? (
                 <span className="text-rentify-error font-semibold flex items-center gap-1">

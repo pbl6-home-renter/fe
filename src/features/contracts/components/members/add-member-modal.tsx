@@ -61,7 +61,7 @@ export const AddMemberModal = ({ contract, open, onClose, onSuccess }: AddMember
             error={getFieldError(errors.tenantPhone, t)}
             {...register('tenantPhone')}
           />
-          <p className="mt-1 text-[11px] text-rentify-text-secondary leading-tight">{t('members.phoneHint')}</p>
+          <p className="mt-1 text-xs text-rentify-text-secondary leading-tight">{t('members.phoneHint')}</p>
         </div>
 
         <Input

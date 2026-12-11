@@ -32,7 +32,7 @@ export const TenantDetailHeader = ({ tenant, phone, onCopyPhone, onReport }: Ten
           />
           <div className="space-y-2 min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-rentify-text-primary truncate">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-rentify-text-primary truncate">
                 {displayName}
               </h1>
               <TenantScopeBadge scope={tenant.scope} />
@@ -47,7 +47,7 @@ export const TenantDetailHeader = ({ tenant, phone, onCopyPhone, onReport }: Ten
               {phone && (
                 <>
                   <span>•</span>
-                  <span className="font-mono text-rentify-text-primary font-semibold">{phone}</span>
+                  <span className="tabular-nums text-rentify-text-primary font-semibold">{phone}</span>
                 </>
               )}
             </div>

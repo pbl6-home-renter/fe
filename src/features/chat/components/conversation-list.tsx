@@ -141,7 +141,7 @@ const ConversationRow = ({ conversation, selected, disabled, onSelect }: Convers
           {conversation.lastMessage && (
             <time
               className={cn(
-                'shrink-0 text-[11px]',
+                'shrink-0 text-xs',
                 hasUnread ? 'font-semibold text-rentify-primary' : 'text-rentify-neutral',
               )}
             >
@@ -166,7 +166,7 @@ const ConversationRow = ({ conversation, selected, disabled, onSelect }: Convers
 };
 
 const UnreadBadge = ({ count }: { count: number }) => (
-  <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-rentify-primary px-1.5 text-[10px] font-bold text-white">
+  <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-rentify-primary px-1.5 text-xs font-bold text-rentify-on-primary">
     {count > CHAT_UNREAD_BADGE_MAX ? `${CHAT_UNREAD_BADGE_MAX}+` : count}
   </span>
 );

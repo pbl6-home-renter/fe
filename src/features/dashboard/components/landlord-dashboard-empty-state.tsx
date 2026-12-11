@@ -18,7 +18,9 @@ export const LandlordDashboardEmptyState = ({ onOpenCreateModal }: LandlordDashb
         </div>
 
         <div className="space-y-2 max-w-md">
-          <h1 className="text-2xl font-bold text-rentify-text-primary tracking-tight">{t('empty.welcomeTitle')}</h1>
+          <h1 className="text-2xl font-bold text-rentify-text-rentify-primary tracking-tight">
+            {t('empty.welcomeTitle')}
+          </h1>
           <p className="text-sm text-rentify-text-secondary leading-relaxed">{t('empty.welcomeDesc')}</p>
         </div>
 

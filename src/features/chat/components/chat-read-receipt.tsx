@@ -29,7 +29,7 @@ export const ChatReadReceipt = ({ isGroup, readers, totalRecipients }: ChatReadR
 
   if (readers.length === 0) {
     return (
-      <p className="mt-0.5 flex items-center gap-1 px-1 text-[11px] text-rentify-neutral">
+      <p className="mt-0.5 flex items-center gap-1 px-1 text-xs text-rentify-neutral">
         <Check className="h-3 w-3" aria-hidden="true" />
         {t('sent')}
       </p>
@@ -38,7 +38,7 @@ export const ChatReadReceipt = ({ isGroup, readers, totalRecipients }: ChatReadR
 
   if (!isGroup) {
     return (
-      <p className="mt-0.5 flex items-center gap-1 px-1 text-[11px] text-rentify-text-secondary">
+      <p className="mt-0.5 flex items-center gap-1 px-1 text-xs text-rentify-text-secondary">
         <ReaderAvatar reader={readers[0]} />
         {t('seen')}
       </p>
@@ -54,7 +54,7 @@ export const ChatReadReceipt = ({ isGroup, readers, totalRecipients }: ChatReadR
         onClick={() => setOpen(true)}
         aria-label={label}
         title={label}
-        className="ui-press mt-0.5 flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-[11px] text-rentify-text-secondary hover:bg-rentify-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rentify-primary"
+        className="ui-press mt-0.5 flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-xs text-rentify-text-secondary hover:bg-rentify-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rentify-primary"
       >
         <span className="flex -space-x-1">
           {stacked.map((reader) => (

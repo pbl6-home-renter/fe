@@ -47,7 +47,7 @@ export const TenantHeaderNav = ({ unreadChatCount = 0 }: TenantHeaderNavProps) =
         >
           <span>{t('navigation.chat')}</span>
           {unreadChatCount > 0 && (
-            <span className="rounded-full bg-rentify-primary-container text-rentify-primary px-1.5 py-0.5 text-[10px] font-bold leading-none">
+            <span className="rounded-full bg-rentify-primary-container text-rentify-primary px-1.5 py-0.5 text-xs font-bold leading-none">
               {unreadChatCount > 99 ? '99+' : unreadChatCount}
             </span>
           )}

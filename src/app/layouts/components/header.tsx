@@ -113,7 +113,7 @@ export const Header = ({ sidebarOpen, onToggleSidebar, onOpenLogoutModal }: Head
           >
             <Bell className="w-4 h-4" />
             {hasUnreadNotifications && (
-              <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-rentify-error ring-2 ring-white" />
+              <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-rentify-error ring-2 ring-rentify-surface" />
             )}
           </IconButton>
 

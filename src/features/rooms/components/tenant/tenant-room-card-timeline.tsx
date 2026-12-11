@@ -19,7 +19,7 @@ export const TenantRoomCardTimeline = ({ startDate, endDate }: TenantRoomCardTim
           <Calendar className="h-4 w-4 text-rentify-primary" />
           <span>{t('tenantRoom.contractTimelineTitle')}</span>
         </div>
-        <span className="font-mono text-xs text-rentify-text-secondary">
+        <span className="tabular-nums text-xs text-rentify-text-secondary">
           {formatDate(startDate)} — {formatDate(endDate)}
         </span>
       </div>

@@ -18,7 +18,11 @@ Table.displayName = 'Table';
 
 export const TableHeader = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSectionElement>>(
   ({ className, ...props }, ref) => (
-    <thead ref={ref} className={cn('border-b border-rentify-divider bg-surface-container-low', className)} {...props} />
+    <thead
+      ref={ref}
+      className={cn('border-b border-rentify-divider bg-rentify-surface-container-low', className)}
+      {...props}
+    />
   ),
 );
 TableHeader.displayName = 'TableHeader';
@@ -34,7 +38,7 @@ export const TableFooter = forwardRef<HTMLTableSectionElement, HTMLAttributes<HT
   ({ className, ...props }, ref) => (
     <tfoot
       ref={ref}
-      className={cn('border-t border-rentify-divider bg-surface-container-low font-medium', className)}
+      className={cn('border-t border-rentify-divider bg-rentify-surface-container-low font-medium', className)}
       {...props}
     />
   ),
@@ -46,7 +50,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, HTMLAttributes<HTMLTable
     <tr
       ref={ref}
       className={cn(
-        'transition-colors duration-150 hover:bg-surface-container-low/60 motion-reduce:transition-none',
+        'transition-colors duration-150 hover:bg-rentify-surface-container-low/60 motion-reduce:transition-none',
         className,
       )}
       {...props}

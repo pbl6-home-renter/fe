@@ -77,7 +77,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       onBlur?.(e);
     };
 
-    const suffix = unitSuffix || (formatVnd ? '₫' : undefined);
+    const suffix = unitSuffix || (formatVnd ? 'đ' : undefined);
 
     return (
       <Input

@@ -37,7 +37,7 @@ export const MeterReadingMobileCard = ({
           variant="ghost"
           size="sm"
           onClick={() => onOpenSingleModal(row, MeterType.ELECTRICITY)}
-          className="h-7 text-[11px] gap-1 text-rentify-primary hover:bg-rentify-primary/10"
+          className="h-7 text-xs gap-1 text-rentify-primary hover:bg-rentify-primary/10"
         >
           <Eye className="w-3.5 h-3.5" />
           <span>{isSaved ? t('actions.viewDetails') : t('actions.detailEntry')}</span>

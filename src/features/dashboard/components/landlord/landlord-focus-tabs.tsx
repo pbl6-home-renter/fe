@@ -36,7 +36,7 @@ export const LandlordFocusTabs = ({ issues, invoices, isIssuesLoading, isInvoice
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === 'issues'
                   ? 'bg-rentify-surface text-rentify-primary shadow-xs'
-                  : 'text-rentify-text-secondary hover:text-rentify-text-primary'
+                  : 'text-rentify-text-secondary hover:text-rentify-text-rentify-primary'
               }`}
             >
               <AlertCircle className="w-3.5 h-3.5" />
@@ -49,7 +49,7 @@ export const LandlordFocusTabs = ({ issues, invoices, isIssuesLoading, isInvoice
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === 'invoices'
                   ? 'bg-rentify-surface text-rentify-primary shadow-xs'
-                  : 'text-rentify-text-secondary hover:text-rentify-text-primary'
+                  : 'text-rentify-text-secondary hover:text-rentify-text-rentify-primary'
               }`}
             >
               <Receipt className="w-3.5 h-3.5" />
@@ -79,7 +79,7 @@ export const LandlordFocusTabs = ({ issues, invoices, isIssuesLoading, isInvoice
             ) : issues.length === 0 ? (
               <div className="py-10 text-center space-y-2">
                 <CheckCircle2 className="w-10 h-10 text-rentify-success mx-auto" />
-                <p className="text-sm font-bold text-rentify-text-primary">{t('full.noRecentIssues')}</p>
+                <p className="text-sm font-bold text-rentify-text-rentify-primary">{t('full.noRecentIssues')}</p>
                 <p className="text-xs text-rentify-text-secondary">{t('full.noRecentIssuesDesc')}</p>
               </div>
             ) : (
@@ -92,14 +92,14 @@ export const LandlordFocusTabs = ({ issues, invoices, isIssuesLoading, isInvoice
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-rentify-text-primary group-hover:text-rentify-primary transition-colors truncate">
+                        <span className="text-xs font-bold text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors truncate">
                           {issue.title}
                         </span>
-                        <Badge variant="warning" className="text-[10px] shrink-0">
+                        <Badge variant="warning" className="text-xs shrink-0">
                           {issue.urgency}
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-rentify-text-secondary mt-0.5 truncate">
+                      <p className="text-xs text-rentify-text-secondary mt-0.5 truncate">
                         {issue.buildingName} · {issue.roomName}
                         {issue.createdAt ? ` · ${formatDate(issue.createdAt)}` : ''}
                       </p>
@@ -117,7 +117,7 @@ export const LandlordFocusTabs = ({ issues, invoices, isIssuesLoading, isInvoice
           ) : invoices.length === 0 ? (
             <div className="py-10 text-center space-y-2">
               <Receipt className="w-10 h-10 text-rentify-text-muted mx-auto" />
-              <p className="text-sm font-bold text-rentify-text-primary">{t('full.noRecentInvoices')}</p>
+              <p className="text-sm font-bold text-rentify-text-rentify-primary">{t('full.noRecentInvoices')}</p>
               <p className="text-xs text-rentify-text-secondary">{t('full.noRecentInvoicesDesc')}</p>
             </div>
           ) : (
@@ -130,17 +130,17 @@ export const LandlordFocusTabs = ({ issues, invoices, isIssuesLoading, isInvoice
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-rentify-text-primary group-hover:text-rentify-primary transition-colors">
+                      <span className="font-mono text-xs font-bold text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors">
                         {invoice.code}
                       </span>
                       <InvoiceStatusBadge status={invoice.invoiceStatus} />
                     </div>
-                    <p className="text-[11px] text-rentify-text-secondary mt-0.5 truncate">
+                    <p className="text-xs text-rentify-text-secondary mt-0.5 truncate">
                       {invoice.roomName}
                       {invoice.tenantName ? ` · ${invoice.tenantName}` : ''}
                     </p>
                   </div>
-                  <span className="text-xs font-extrabold text-rentify-text-primary tabular-nums shrink-0">
+                  <span className="text-xs font-extrabold text-rentify-text-rentify-primary tabular-nums shrink-0">
                     {formatVnd(invoice.totalAmount)}
                   </span>
                 </div>

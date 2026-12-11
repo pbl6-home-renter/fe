@@ -74,7 +74,7 @@ export const DesignSystemShowcasePage = () => {
           <CardTitle>1. Buttons & IconButtons (Variants & Sizes)</CardTitle>
           <CardDescription>
             Các biến thể nút bấm chuẩn: Primary, Secondary, Outline, Ghost, Destructive; kích thước sm (32px), md
-            (42px), lg (48px); trạng thái loading và disabled.
+            (44px), lg (48px); trạng thái loading và disabled.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -99,7 +99,7 @@ export const DesignSystemShowcasePage = () => {
             </h4>
             <div className="flex flex-wrap gap-3 items-center">
               <Button size="sm">Small (32px)</Button>
-              <Button size="md">Medium (42px)</Button>
+              <Button size="md">Medium (44px)</Button>
               <Button size="lg">Large (48px)</Button>
               <Button isLoading size="md">
                 Đang lưu...
@@ -337,7 +337,7 @@ export const DesignSystemShowcasePage = () => {
               variant="error"
               title="Chưa kết nối tài khoản ngân hàng thụ hưởng"
               action={
-                <Button size="sm" variant="outline" className="bg-white/80">
+                <Button size="sm" variant="outline" className="bg-rentify-surface/80">
                   Cài đặt ngay
                 </Button>
               }

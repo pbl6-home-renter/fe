@@ -47,13 +47,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={!!error}
             aria-describedby={errorId || helperId}
             className={cn(
-              'w-full min-h-10.5 px-3.5 py-2.5 text-sm rounded-xl',
+              'w-full min-h-11 px-3.5 py-2.5 text-sm rounded-xl',
               'bg-rentify-surface text-rentify-text-primary',
               'border border-rentify-divider',
               'placeholder:text-rentify-neutral',
               'transition-[border-color,box-shadow] duration-150 outline-none motion-reduce:transition-none',
               'focus:border-rentify-primary focus:ring-2 focus:ring-rentify-primary/20',
-              disabled && 'bg-surface-container-low opacity-60 cursor-not-allowed',
+              disabled && 'bg-rentify-surface-container-low opacity-60 cursor-not-allowed',
               leadingIcon && 'pl-10',
               trailingIcon && 'pr-10',
               error &&

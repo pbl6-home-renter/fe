@@ -32,7 +32,7 @@ const ApprovalDocumentItem = ({ doc, index }: ApprovalDocumentItemProps) => {
           <p className="text-xs font-semibold text-rentify-text-primary truncate group-hover:text-rentify-primary transition-colors">
             {doc.name || `Tài liệu xác minh #${index + 1}`}
           </p>
-          <p className="text-[11px] text-rentify-text-secondary">
+          <p className="text-xs text-rentify-text-secondary">
             {doc.uploadedAt ? new Date(doc.uploadedAt).toLocaleDateString('vi-VN') : 'PDF / Image'}
           </p>
         </div>
