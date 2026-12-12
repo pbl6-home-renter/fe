@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatVnd } from '@/lib/utils/format';
+import { GenderPolicy } from '../enums/gender-policy.enum';
 import type { RoomSearchFiltersState } from './use-room-search-url-params';
 import type { ActiveChipItem } from '../components/search/active-filter-chips';
 
@@ -75,10 +76,11 @@ export const useActiveSearchChips = ({
     }
 
     if (appliedFilters.genderPolicy) {
+      const normalizedGender = appliedFilters.genderPolicy.toLowerCase();
       list.push({
         id: 'gender',
         label: t('search.chipGender', {
-          gender: appliedFilters.genderPolicy === 'MALE' ? t('search.genderMale') : t('search.genderFemale'),
+          gender: normalizedGender === GenderPolicy.MALE ? t('search.genderMale') : t('search.genderFemale'),
         }),
         onRemove: onRemoveGender,
       });

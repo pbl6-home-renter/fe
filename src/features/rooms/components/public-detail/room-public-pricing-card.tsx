@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, FileCheck, FileText, Heart, MessageSquare, Receipt, Shield, Wrench } from 'lucide-react';
+import { CheckCircle2, FileCheck, FileText, Heart, MessageSquare, Phone, Receipt, Shield, Wrench } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -77,6 +77,12 @@ export const RoomPublicPricingCard = ({
                 <div className="text-sm font-bold text-rentify-text-primary">
                   {room.landlord?.name || t('search.verifiedLandlord')}
                 </div>
+                {room.landlord?.phone && (
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-rentify-text-secondary tabular-nums">
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-rentify-primary" aria-hidden="true" />
+                    <span>{room.landlord.phone}</span>
+                  </div>
+                )}
                 <Badge variant="success" leadingIcon={<Shield className="h-3 w-3" />}>
                   {t('detail.pricing.verifiedBadge')}
                 </Badge>
@@ -157,6 +163,12 @@ export const RoomPublicPricingCard = ({
             <div className="text-sm font-bold text-rentify-text-primary">
               {room.landlord?.name || t('search.verifiedLandlord')}
             </div>
+            {room.landlord?.phone && (
+              <div className="flex items-center gap-1.5 text-xs font-medium text-rentify-text-secondary tabular-nums">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-rentify-primary" aria-hidden="true" />
+                <span>{room.landlord.phone}</span>
+              </div>
+            )}
             <Badge variant="success" leadingIcon={<Shield className="h-3 w-3" />}>
               {t('detail.pricing.verifiedBadge')}
             </Badge>

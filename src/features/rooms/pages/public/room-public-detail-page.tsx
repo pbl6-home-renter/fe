@@ -122,9 +122,9 @@ export const RoomPublicDetailPage = () => {
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs text-rentify-text-secondary pt-1">
-              <MapPin className="h-4 w-4 shrink-0 text-rentify-outline" />
-              <span>{room.buildingName}</span>
+            <div className="flex items-center gap-1.5 text-sm text-rentify-text-secondary pt-1">
+              <MapPin className="h-4 w-4 shrink-0 text-rentify-outline" aria-hidden="true" />
+              <span>{[room.address, room.ward, room.province].filter(Boolean).join(', ') || room.buildingName}</span>
             </div>
           </div>
 

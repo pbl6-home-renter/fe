@@ -42,6 +42,7 @@ export const roomUpdateSchema = z.object({
     })
     .optional()
     .nullable(),
+  genderPolicy: z.enum([GenderPolicy.ANY, GenderPolicy.MALE, GenderPolicy.FEMALE]).optional(),
 });
 
 export type RoomUpdateFormData = z.infer<typeof roomUpdateSchema>;

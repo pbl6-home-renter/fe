@@ -3,8 +3,12 @@ import { Edit3 } from 'lucide-react';
 import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useRoomEditForm } from '../forms/use-room-edit-form';
+import { SelectDropdown } from '@/components/ui/select-dropdown';
 import { getFieldError } from '@/lib/form';
+import { useRoomEditForm } from '../hooks/use-room-edit-form';
+import { GENDER_POLICY_OPTIONS } from '../constants/room.constants';
+import { RoomPhotosUploader } from './room-photos-uploader';
+import type { GenderPolicy } from '../enums/gender-policy.enum';
 import type { RoomDetailDto } from '../types/room.dto';
 
 interface RoomEditModalProps {
@@ -16,7 +20,18 @@ interface RoomEditModalProps {
 
 export const RoomEditModal = ({ open, onClose, room, onSuccess }: RoomEditModalProps) => {
   const { t } = useTranslation('rooms');
-  const { form, onSubmit, isSubmitting } = useRoomEditForm({
+  const {
+    form,
+    existingPhotos,
+    newPhotos,
+    uploadStep,
+    addPhotos,
+    removeExistingPhoto,
+    removeNewPhoto,
+    onSubmit,
+    isSubmitting,
+  } = useRoomEditForm({
+    open,
     room,
     onSuccess: (updated) => {
       onClose();
@@ -27,6 +42,8 @@ export const RoomEditModal = ({ open, onClose, room, onSuccess }: RoomEditModalP
 
   const {
     register,
+    watch,
+    setValue,
     formState: { errors },
   } = form;
 
@@ -34,11 +51,11 @@ export const RoomEditModal = ({ open, onClose, room, onSuccess }: RoomEditModalP
     <Dialog
       open={open}
       onClose={onClose}
-      maxWidth="md"
+      maxWidth="lg"
       title={
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-surface-container-low text-rentify-primary flex items-center justify-center shrink-0">
-            <Edit3 className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-xl bg-rentify-surface-container-low text-rentify-primary flex items-center justify-center shrink-0">
+            <Edit3 className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <h3 className="font-bold text-base text-rentify-text-primary truncate">
@@ -60,13 +77,21 @@ export const RoomEditModal = ({ open, onClose, room, onSuccess }: RoomEditModalP
             isLoading={isSubmitting}
             disabled={isSubmitting}
           >
-            {t('edit.submitAction')}
+            {uploadStep
+              ? t('create.uploadingStep', { current: uploadStep.current, total: uploadStep.total })
+              : t('edit.submitAction')}
           </Button>
         </div>
       }
     >
       <form id="room-edit-form" onSubmit={onSubmit} className="space-y-4 py-1">
-        <Input label={t('form.name')} required error={getFieldError(errors.name, t)} {...register('name')} />
+        <Input
+          label={t('form.name')}
+          required
+          disabled={isSubmitting}
+          error={getFieldError(errors.name, t)}
+          {...register('name')}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
@@ -75,6 +100,7 @@ export const RoomEditModal = ({ open, onClose, room, onSuccess }: RoomEditModalP
             min={0}
             step={50000}
             required
+            disabled={isSubmitting}
             error={getFieldError(errors.rentPrice, t)}
             {...register('rentPrice', { valueAsNumber: true })}
           />
@@ -82,10 +108,33 @@ export const RoomEditModal = ({ open, onClose, room, onSuccess }: RoomEditModalP
           <Input
             label={t('form.area')}
             placeholder="25.0"
+            disabled={isSubmitting}
             error={getFieldError(errors.area, t)}
             {...register('area')}
           />
         </div>
+
+        <SelectDropdown
+          label={t('form.genderPolicy')}
+          disabled={isSubmitting}
+          searchable={false}
+          options={GENDER_POLICY_OPTIONS.map((opt) => ({
+            value: opt.value,
+            label: t(opt.labelKey),
+          }))}
+          value={watch('genderPolicy')}
+          onChange={(e) => setValue('genderPolicy', e.target.value as GenderPolicy, { shouldValidate: true })}
+        />
+
+        <RoomPhotosUploader
+          existingPhotos={existingPhotos}
+          onRemoveExistingPhoto={removeExistingPhoto}
+          photos={newPhotos}
+          onAddPhotos={addPhotos}
+          onRemovePhoto={removeNewPhoto}
+          required={false}
+          disabled={isSubmitting}
+        />
       </form>
     </Dialog>
   );

@@ -7,13 +7,64 @@ import { cn } from '@/lib/utils/cn';
 import { getMediaAccept } from '@/features/media/constants/media.constants';
 import { MediaPurpose } from '@/features/media/types/media.dto';
 
+export interface ExistingRoomPhoto {
+  id: string;
+  url: string;
+}
+
 export interface RoomPhotosUploaderProps {
+  existingPhotos?: ExistingRoomPhoto[];
+  onRemoveExistingPhoto?: (id: string) => void;
   photos: File[];
   onAddPhotos: (files: FileList | File[]) => void;
   onRemovePhoto: (index: number) => void;
+  required?: boolean;
   error?: string | null;
   disabled?: boolean;
 }
+
+interface ExistingPhotoThumbnailProps {
+  photo: ExistingRoomPhoto;
+  index: number;
+  isCover: boolean;
+  onRemove: () => void;
+  disabled: boolean;
+}
+
+const ExistingPhotoThumbnail = ({ photo, index, isCover, onRemove, disabled }: ExistingPhotoThumbnailProps) => {
+  const { t } = useTranslation('rooms');
+
+  return (
+    <div className="relative group aspect-square rounded-xl overflow-hidden border border-rentify-divider bg-rentify-surface-container-low">
+      <img
+        src={photo.url}
+        alt={t('uploader.existingPhotoAlt', { index: index + 1 })}
+        className="w-full h-full object-cover"
+      />
+      {isCover && (
+        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-xs font-bold rounded-sm bg-rentify-primary text-rentify-on-primary shadow-xs">
+          {t('uploader.coverBadge')}
+        </span>
+      )}
+      <div className="absolute top-1 right-1 opacity-90 group-hover:opacity-100 transition-opacity">
+        <IconButton
+          type="button"
+          variant="outline"
+          size="sm"
+          aria-label={t('uploader.removePhoto')}
+          disabled={disabled}
+          onClick={(e) => {
+            e.stopPropagation();
+            onRemove();
+          }}
+          className="h-6 w-6 rounded-full bg-rentify-surface text-rentify-text-primary hover:bg-rentify-error hover:text-rentify-on-primary border-rentify-divider shadow-xs"
+        >
+          <X className="w-3.5 h-3.5" aria-hidden="true" />
+        </IconButton>
+      </div>
+    </div>
+  );
+};
 
 interface PhotoThumbnailProps {
   file: File;
@@ -33,10 +84,10 @@ const PhotoThumbnail = ({ file, isCover, onRemove, disabled }: PhotoThumbnailPro
   }, [previewUrl]);
 
   return (
-    <div className="relative group aspect-square rounded-xl overflow-hidden border border-rentify-divider bg-surface-container-low">
+    <div className="relative group aspect-square rounded-xl overflow-hidden border border-rentify-divider bg-rentify-surface-container-low">
       <img src={previewUrl} alt={file.name} className="w-full h-full object-cover" />
       {isCover && (
-        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-xs font-bold rounded-md bg-rentify-primary text-rentify-on-primary shadow-xs">
+        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 text-xs font-bold rounded-sm bg-rentify-primary text-rentify-on-primary shadow-xs">
           {t('uploader.coverBadge')}
         </span>
       )}
@@ -64,14 +115,18 @@ const PhotoThumbnail = ({ file, isCover, onRemove, disabled }: PhotoThumbnailPro
 };
 
 export const RoomPhotosUploader = ({
+  existingPhotos = [],
+  onRemoveExistingPhoto,
   photos,
   onAddPhotos,
   onRemovePhoto,
+  required = true,
   error,
   disabled = false,
 }: RoomPhotosUploaderProps) => {
   const { t } = useTranslation('rooms');
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const totalPhotos = existingPhotos.length + photos.length;
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -91,16 +146,18 @@ export const RoomPhotosUploader = ({
     <div className="space-y-3 pt-2 border-t border-rentify-divider">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <label className="text-xs font-semibold text-rentify-text-primary">
-            {t('uploader.title')} <span className="text-rentify-error">*</span>
+          <label className="text-sm font-medium text-rentify-text-primary">
+            {t('uploader.title')} {required && <span className="text-rentify-error">*</span>}
           </label>
-          <span className="text-xs font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-rentify-error/10 text-rentify-error border border-rentify-error/20">
-            {t('uploader.requiredBadge')}
-          </span>
+          {required && (
+            <span className="text-xs font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-sm bg-rentify-error/10 text-rentify-error border border-rentify-error/20">
+              {t('uploader.requiredBadge')}
+            </span>
+          )}
         </div>
-        {photos.length > 0 && (
+        {totalPhotos > 0 && (
           <span className="text-xs text-rentify-text-secondary">
-            {t('uploader.photoCount', { count: photos.length })}
+            {t('uploader.photoCount', { count: totalPhotos })}
           </span>
         )}
       </div>
@@ -113,7 +170,7 @@ export const RoomPhotosUploader = ({
           'border-2 border-dashed rounded-xl p-5 flex flex-col items-center justify-center text-center transition cursor-pointer select-none',
           error
             ? 'border-rentify-error/60 bg-rentify-error/5'
-            : 'border-rentify-divider hover:border-rentify-primary hover:bg-rentify-primary/5 bg-surface-container-low/50',
+            : 'border-rentify-divider hover:border-rentify-primary hover:bg-rentify-primary/5 bg-rentify-surface-container-low/50',
           disabled && 'opacity-50 cursor-not-allowed',
         )}
       >
@@ -149,13 +206,23 @@ export const RoomPhotosUploader = ({
 
       {error && <p className="text-xs text-rentify-error font-medium">{error}</p>}
 
-      {photos.length > 0 && (
+      {totalPhotos > 0 && (
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5 pt-1">
+          {existingPhotos.map((photo, idx) => (
+            <ExistingPhotoThumbnail
+              key={photo.id}
+              photo={photo}
+              index={idx}
+              isCover={idx === 0}
+              onRemove={() => onRemoveExistingPhoto?.(photo.id)}
+              disabled={disabled}
+            />
+          ))}
           {photos.map((file, idx) => (
             <PhotoThumbnail
               key={`${file.name}-${file.size}-${idx}`}
               file={file}
-              isCover={idx === 0}
+              isCover={existingPhotos.length === 0 && idx === 0}
               onRemove={() => onRemovePhoto(idx)}
               disabled={disabled}
             />
