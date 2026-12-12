@@ -8,6 +8,7 @@ import { Skeleton } from '@/components/feedback/skeleton';
 import { ApprovalDetailHeader } from '../../components/admin/approval-detail-header';
 import { RejectBuildingDialog } from '../../components/admin/reject-building-dialog';
 import { ApprovalDocumentsCard } from '../../components/admin/approval-documents-card';
+import { ApprovalLandlordCard } from '../../components/admin/approval-landlord-card';
 import { ApprovalSpecsCard } from '../../components/admin/approval-specs-card';
 import { useAdminBuildingQuery } from '../../hooks/admin/use-admin-building-query';
 import { useApproveBuildingMutation } from '../../hooks/admin/use-approve-building-mutation';
@@ -80,6 +81,7 @@ export const BuildingApprovalDetailPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 space-y-6">
           <ApprovalSpecsCard building={building} />
+          <ApprovalLandlordCard landlord={building.landlord} />
 
           {building.amenities && Object.keys(building.amenities).length > 0 && (
             <Card className="space-y-3">
