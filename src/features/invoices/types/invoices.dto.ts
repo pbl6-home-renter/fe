@@ -171,7 +171,7 @@ export interface TenantInvoiceListItemDto {
   roomName: string;
   period: string;
   totalAmount: string;
-  invoiceStatus: typeof InvoiceStatus.ISSUED | typeof InvoiceStatus.PAID;
-  issuedAt: string;
+  invoiceStatus: typeof InvoiceStatus.ISSUED | typeof InvoiceStatus.PAID | typeof InvoiceStatus.VOID;
+  issuedAt: string | null;
   paidAt: string | null;
 }

@@ -8,10 +8,13 @@ export const useTenantInvoiceDetail = () => {
   const detailQuery = useInvoiceDetailQuery(invoiceId);
 
   const rawInvoice = detailQuery.data;
-  const isIssued = rawInvoice?.invoiceStatus === InvoiceStatus.ISSUED;
-  const invoice = isIssued ? rawInvoice : undefined;
+  const isVisible =
+    rawInvoice?.invoiceStatus === InvoiceStatus.ISSUED ||
+    rawInvoice?.invoiceStatus === InvoiceStatus.PAID ||
+    rawInvoice?.invoiceStatus === InvoiceStatus.VOID;
+  const invoice = isVisible ? rawInvoice : undefined;
 
-  // Hide non-issued invoices from tenant views even if cached under shared query keys.
+  // Keep pending invoices hidden even if cached under shared query keys.
   const isUnavailable = !detailQuery.isLoading && (detailQuery.isError || !invoice);
 
   return {
