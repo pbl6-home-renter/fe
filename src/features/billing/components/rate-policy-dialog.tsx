@@ -27,7 +27,7 @@ export const RatePolicyDialog = ({
 }: RatePolicyDialogProps) => {
   const { t } = useTranslation('billing');
 
-  const { form, fields, append, remove, onSubmit, isSubmitting } = useRatePolicyForm({
+  const { form, fields, remove, canAddService, handleAddService, onSubmit, isSubmitting } = useRatePolicyForm({
     scope,
     buildingId,
     roomId,
@@ -39,17 +39,6 @@ export const RatePolicyDialog = ({
     },
     onCancel: onClose,
   });
-
-  const handleAddService = () => {
-    append({
-      type: 'other',
-      name: '',
-      rateKind: 'flat',
-      unitPrice: '50000',
-      steps: null,
-      billingUnit: 'room',
-    });
-  };
 
   return (
     <Dialog
@@ -81,16 +70,18 @@ export const RatePolicyDialog = ({
             />
           ))}
 
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handleAddService}
-            className="w-full border-dashed gap-1.5 text-xs text-rentify-primary"
-          >
-            <Plus className="w-4 h-4" />
-            <span>{t('dialog.addServiceButton')}</span>
-          </Button>
+          {canAddService && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleAddService}
+              className="w-full border-dashed gap-1.5 text-xs text-rentify-primary"
+            >
+              <Plus className="w-4 h-4" />
+              <span>{t('dialog.addServiceButton')}</span>
+            </Button>
+          )}
         </div>
       </form>
     </Dialog>

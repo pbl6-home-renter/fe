@@ -29,7 +29,7 @@
   "ratePolicy": {
     "title": "Biểu giá dịch vụ",
     "subtitle": "Biểu giá áp dụng để tính tiền điện, nước và các dịch vụ định kỳ",
-    "inheritedBadge": "Kế thừa tòa nhà",
+    "inheritedBadge": "Đã kế thừa theo biểu giá của tòa nhà",
     "revertInherit": "Kế thừa từ tòa",
     "editButton": "Chỉnh sửa biểu giá",
     "setupButton": "Thiết lập biểu giá",
@@ -58,7 +58,7 @@
   "setting": {
     "title": "Cài đặt thanh toán & nhắc nợ",
     "subtitle": "Quy định ngày chốt/thu tiền định kỳ và thông báo tự động",
-    "inheritedBadge": "Kế thừa tòa nhà",
+    "inheritedBadge": "Đã kế thừa theo cài đặt của tòa nhà",
     "editButton": "Chỉnh sửa cài đặt",
     "setupButton": "Thiết lập thanh toán",
     "roomInheritNotice": "Phòng này đang kế thừa ngày thu tiền và thiết lập nhắc nợ từ tòa nhà.",

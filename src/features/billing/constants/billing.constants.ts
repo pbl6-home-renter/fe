@@ -1,10 +1,4 @@
-import type {
-  BillingSettingListParams,
-  BillingUnit,
-  RateKind,
-  RatePolicyListParams,
-  RateType,
-} from '../types/billing.dto';
+import type { BillingSettingListParams, RateKind, RatePolicyListParams, RateType } from '../types/billing.dto';
 
 export const RATE_POLICY_QUERY_KEYS = {
   ALL: ['rate-policies'] as const,
@@ -30,27 +24,16 @@ export const RATE_TYPES: readonly RateType[] = [
   'other',
 ] as const;
 
-export const RATE_KINDS: readonly RateKind[] = [
-  'flat',
-  'tiered',
+export const UTILITY_RATE_KINDS: readonly RateKind[] = ['flat', 'tiered', 'per_head'] as const;
+
+export const FEE_RATE_KINDS: readonly RateKind[] = [
   'fixed_per_period',
   'per_head',
   'per_area_m2',
   'per_vehicle',
 ] as const;
 
-export const BILLING_UNITS: readonly BillingUnit[] = [
-  'kwh',
-  'm3',
-  'room',
-  'person',
-  'm2',
-  'vehicle',
-  'day',
-  'occurrence',
-] as const;
-
-export const RATE_PRICE_REGEX = /^(0|[1-9][0-9]*)(\.[0-9]+)?$/;
+export const RATE_PRICE_REGEX = /^(0|[1-9]\d*)(\.\d{1,2})?$/;
 
 export const DEFAULT_BILLING_SETTING = {
   paymentDueDay: 5,
