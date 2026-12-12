@@ -1,4 +1,4 @@
-import { ArrowLeft, Bell, Flag, MoreVertical, PanelRight, Search } from 'lucide-react';
+import { ArrowLeft, Bot, Flag, MoreVertical, PanelRight, Search } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { useTranslation } from 'react-i18next';
 import { ConversationAvatar } from './conversation-avatar';
@@ -91,7 +91,7 @@ export const ChatWindowHeader = (props: ChatWindowHeaderProps) => {
           title={t('reminder.open')}
           onClick={props.onReminder}
         >
-          <Bell className="h-4 w-4" aria-hidden="true" />
+          <Bot className="h-4 w-4" aria-hidden="true" />
         </IconButton>
       )}
       {props.canManage && (

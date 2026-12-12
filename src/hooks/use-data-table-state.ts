@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { useDebounce } from './use-debounce';
 import type {
   ColumnOrderState,
   ColumnPinningState,
@@ -116,10 +117,21 @@ export const useDataTableState = ({
   requiredColumnIds = EMPTY_IDS,
 }: UseDataTableStateOptions) => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const urlSearch = searchParams.get('q') ?? '';
+  const [search, setSearchState] = useState(urlSearch);
+  const [syncedUrlSearch, setSyncedUrlSearch] = useState(urlSearch);
+  const debouncedSearch = useDebounce(search, 300, true);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [preferences, setPreferences] = useState<StoredPreferences>(() =>
     readPreferences(tableId, columnIds, defaultColumnPinning, requiredColumnIds),
   );
+
+  if (urlSearch !== syncedUrlSearch) {
+    setSyncedUrlSearch(urlSearch);
+    if (urlSearch !== debouncedSearch) {
+      setSearchState(urlSearch);
+    }
+  }
 
   const rawPageSize = readPositiveInt(searchParams.get('pageSize'), defaultPageSize);
   const pageSize = PAGE_SIZES.includes(rawPageSize as (typeof PAGE_SIZES)[number]) ? rawPageSize : defaultPageSize;
@@ -189,13 +201,16 @@ export const useDataTableState = ({
     window.localStorage.setItem(`rentify:data-table:${tableId}:v2`, JSON.stringify(preferences));
   }, [preferences, tableId]);
 
-  const setSearch = useCallback(
-    (value: string) => {
-      setRowSelection({});
-      updateUrl({ page: '1', q: value || undefined }, true);
-    },
-    [updateUrl],
-  );
+  useEffect(() => {
+    const nextQ = search ? debouncedSearch : '';
+    if (nextQ === urlSearch) return;
+    updateUrl({ page: '1', q: nextQ || undefined }, true);
+  }, [debouncedSearch, search, updateUrl, urlSearch]);
+
+  const setSearch = useCallback((value: string) => {
+    setRowSelection({});
+    setSearchState(value);
+  }, []);
 
   const setFilter = useCallback(
     (key: string, value?: string) => {
@@ -211,6 +226,7 @@ export const useDataTableState = ({
       updates[key] = undefined;
     });
     setRowSelection({});
+    setSearchState('');
     updateUrl(updates);
   }, [defaultFilters, updateUrl]);
 
@@ -281,7 +297,7 @@ export const useDataTableState = ({
     handlers,
     pageNo,
     pageSize,
-    search: searchParams.get('q') ?? '',
+    search,
     filters,
     setSearch,
     setFilter,
