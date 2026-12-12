@@ -12,6 +12,7 @@ import {
   SEARCH_PRICE_STEP,
   type PriceQuickChip,
 } from '../../constants/search.constants';
+import { GenderPolicy } from '../../enums/gender-policy.enum';
 import { DualRangeSlider } from './dual-range-slider';
 import { PriceQuickChips } from './price-quick-chips';
 import type { RoomSearchFiltersState } from '../../hooks/use-room-search';
@@ -69,8 +70,8 @@ const RoomFilterModalDialog = ({ open, onClose, filters, onApply, onReset }: Roo
 
   const genderOptions = [
     { value: '', label: t('search.genderAll') },
-    { value: 'MALE', label: t('search.genderMale') },
-    { value: 'FEMALE', label: t('search.genderFemale') },
+    { value: GenderPolicy.MALE, label: t('search.genderMale') },
+    { value: GenderPolicy.FEMALE, label: t('search.genderFemale') },
   ];
 
   return (

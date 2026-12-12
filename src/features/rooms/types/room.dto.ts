@@ -42,6 +42,9 @@ export interface RoomMemberDto extends BaseEntity {
 export interface RoomDetailDto extends BaseEntity {
   buildingId: string;
   buildingName: string;
+  address?: string | null;
+  ward?: string | null;
+  province?: string | null;
   name: string;
   description?: string | null;
   area?: string | null;
@@ -52,6 +55,7 @@ export interface RoomDetailDto extends BaseEntity {
   maxOccupancy?: number | null;
   genderPolicy: GenderPolicy;
   amenities?: RoomAmenities | null;
+  photoMediaIds?: string[];
   photoUrls?: string[];
   landlord: {
     id: string;
@@ -88,6 +92,7 @@ export interface RoomUpdateRequestDto {
   name?: string;
   rentPrice?: number;
   area?: string | null;
+  genderPolicy?: GenderPolicy;
   photoMediaIds?: string[];
 }
 
@@ -111,6 +116,9 @@ export interface RoomPublicListItemDto {
   district?: string | null;
   province?: string | null;
   isFavorited?: boolean;
+  photoMediaIds?: string[];
+  photoUrls?: string[];
+  thumbnailUrl?: string | null;
 }
 
 export interface RoomPublicFilter {

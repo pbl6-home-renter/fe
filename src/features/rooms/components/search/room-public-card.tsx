@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, CheckCircle2, Heart, Home, Layers, MapPin, ShieldCheck } from 'lucide-react';
@@ -23,9 +24,12 @@ export const RoomPublicCard = ({ room, onRequireAuth }: RoomPublicCardProps) => 
   const navigate = useNavigate();
   const { isAuthenticated, role } = useAuth();
   const { toggleFavorite } = useToggleFavoriteRoom();
+  const [failedPhotoUrl, setFailedPhotoUrl] = useState<string | null>(null);
 
   const isTenantOrGuest = !isAuthenticated || role === Role.TENANT;
   const isFav = Boolean(room.isFavorited);
+  const coverPhotoUrl = room.thumbnailUrl || room.photoUrls?.[0] || null;
+  const showCoverPhoto = Boolean(coverPhotoUrl) && failedPhotoUrl !== coverPhotoUrl;
 
   const fullLocation = [room.address, room.district, room.province].filter(Boolean).join(', ');
 
@@ -54,9 +58,19 @@ export const RoomPublicCard = ({ room, onRequireAuth }: RoomPublicCardProps) => 
       <div className="space-y-4">
         {/* Card Thumbnail Banner */}
         <div className="relative aspect-[16/10] w-full bg-rentify-surface-container-low flex items-center justify-center border-b border-rentify-divider overflow-hidden">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-rentify-primary-container/20 text-rentify-primary transition-transform duration-300 group-hover:scale-108">
-            <Home className="h-8 w-8" />
-          </div>
+          {showCoverPhoto && coverPhotoUrl ? (
+            <img
+              src={coverPhotoUrl}
+              alt={room.name}
+              loading="lazy"
+              onError={() => setFailedPhotoUrl(coverPhotoUrl)}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-rentify-primary-container/20 text-rentify-primary transition-transform duration-300 group-hover:scale-108">
+              <Home className="h-8 w-8" aria-hidden="true" />
+            </div>
+          )}
 
           {/* Status Badge */}
           <div className="absolute top-3 left-3">

@@ -53,9 +53,7 @@ export const RoomPublicInfo = ({ room, genderLabel }: RoomPublicInfoProps) => {
           <div className="flex items-center gap-1.5 text-sm font-bold text-rentify-text-primary">
             <Users className="h-4 w-4 text-rentify-primary" />
             <span>
-              {room.maxOccupancy
-                ? `${room.maxOccupancy} ${t('units.people', { count: room.maxOccupancy })}`
-                : t('detail.specs.unlimited')}
+              {room.maxOccupancy ? t('units.people', { count: room.maxOccupancy }) : t('detail.specs.unlimited')}
             </span>
           </div>
         </div>

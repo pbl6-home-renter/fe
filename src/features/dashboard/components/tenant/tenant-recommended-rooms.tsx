@@ -42,7 +42,7 @@ export const TenantRecommendedRooms = ({
   if (isLoading) {
     return (
       <div className="space-y-4" role="status">
-        <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">{title}</h2>
+        <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">{title}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {Array.from({ length: 8 }, (_, idx) => (
             <Card key={idx} className="p-0 overflow-hidden rounded-2xl h-72">
@@ -66,7 +66,7 @@ export const TenantRecommendedRooms = ({
   if (rooms.length === 0) {
     return (
       <div className="space-y-4">
-        <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">{title}</h2>
+        <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">{title}</h2>
         <EmptyState title={t('tenantHome.noRoomsTitle')} description={t('tenantHome.noRoomsDesc')} />
       </div>
     );
@@ -74,14 +74,14 @@ export const TenantRecommendedRooms = ({
 
   return (
     <div className="space-y-4">
-      <h2 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary">{title}</h2>
+      <h2 className="text-sm sm:text-base font-bold text-rentify-text-primary">{title}</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {rooms.map((room) => {
           const specs = [room.area ? `${room.area} m²` : null, room.district ? `${room.district}` : null]
             .filter(Boolean)
             .join(' · ');
-          const photos = (room as unknown as { photoUrls?: string[] }).photoUrls;
+          const coverPhotoUrl = room.thumbnailUrl || room.photoUrls?.[0] || null;
 
           return (
             <Card
@@ -93,9 +93,9 @@ export const TenantRecommendedRooms = ({
               <div>
                 {/* Photo Header */}
                 <div className="relative aspect-[16/10] w-full bg-rentify-background flex items-center justify-center border-b border-rentify-divider overflow-hidden">
-                  {photos && photos.length > 0 ? (
+                  {coverPhotoUrl ? (
                     <img
-                      src={photos[0]}
+                      src={coverPhotoUrl}
                       alt={room.name}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
@@ -128,7 +128,7 @@ export const TenantRecommendedRooms = ({
 
                 {/* Card Content */}
                 <div className="p-4 space-y-1">
-                  <h3 className="text-sm sm:text-base font-bold text-rentify-text-rentify-primary group-hover:text-rentify-primary transition-colors line-clamp-1">
+                  <h3 className="text-sm sm:text-base font-bold text-rentify-text-primary group-hover:text-rentify-primary transition-colors line-clamp-1">
                     {room.name}
                   </h3>
 

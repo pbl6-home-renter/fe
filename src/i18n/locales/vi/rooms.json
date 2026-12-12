@@ -211,18 +211,20 @@
     "photosHint": "Tối thiểu 1 ảnh • Tối đa 10MB/ảnh (JPG, PNG, WebP)",
     "selectPhotos": "Chọn ảnh phòng",
     "coverBadge": "Ảnh bìa",
-    "removePhoto": "Xóa ảnh"
+    "removePhoto": "Xóa ảnh",
+    "existingPhotoAlt": "Ảnh phòng hiện tại {{index}}"
   },
   "edit": {
     "title": "Chỉnh sửa thông tin phòng {{name}}",
-    "subtitle": "Cập nhật tên phòng, giá thuê và diện tích",
+    "subtitle": "Cập nhật thông tin, chính sách giới tính và hình ảnh phòng",
     "submitAction": "Lưu thay đổi"
   },
   "delete": {
     "title": "Xác nhận xóa phòng",
     "confirmAction": "Xác nhận xóa",
     "confirmation": "Bạn có chắc chắn muốn xóa vĩnh viễn phòng {{name}}?",
-    "warning": "Hành động này sẽ không thể khôi phục. Các thông tin liên quan đến phòng sẽ bị gỡ bỏ."
+    "warning": "Hành động này sẽ không thể khôi phục. Các thông tin liên quan đến phòng sẽ bị gỡ bỏ.",
+    "successMessage": "Đã xóa phòng thành công."
   },
   "detail": {
     "photosTitle": "Hình ảnh phòng",
@@ -326,6 +328,7 @@
     "DUPLICATE_ROOM": "Tên phòng này đã tồn tại trong tòa nhà.",
     "BUILDING_NOT_APPROVED": "Tòa nhà chưa được phê duyệt nên không thể thêm phòng.",
     "INVALID_ROOM_TRANSITION": "Chỉ có thể chuyển sang sẵn sàng cho thuê từ trạng thái đang dọn dẹp hoặc bảo trì.",
+    "ROOM_HAS_ACTIVE_CONTRACT": "Không thể xóa phòng đang có hợp đồng thuê hiệu lực.",
     "ALREADY_FAVORITED": "Phòng này đã có trong danh sách yêu thích của bạn."
   }
 }

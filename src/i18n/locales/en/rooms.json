@@ -211,18 +211,20 @@
     "photosHint": "At least 1 photo • Max 10MB/photo (JPG, PNG, WebP)",
     "selectPhotos": "Select room photos",
     "coverBadge": "Cover",
-    "removePhoto": "Remove photo"
+    "removePhoto": "Remove photo",
+    "existingPhotoAlt": "Existing room photo {{index}}"
   },
   "edit": {
     "title": "Edit Room {{name}}",
-    "subtitle": "Update room name, rental price, and floor area",
+    "subtitle": "Update room details, gender policy, and photos",
     "submitAction": "Save Changes"
   },
   "delete": {
     "title": "Delete Room Confirmation",
     "confirmAction": "Confirm Delete",
     "confirmation": "Are you sure you want to permanently delete room {{name}}?",
-    "warning": "This action cannot be undone. All data related to this room will be removed."
+    "warning": "This action cannot be undone. All data related to this room will be removed.",
+    "successMessage": "Room deleted successfully."
   },
   "detail": {
     "photosTitle": "Room Photos",
@@ -326,6 +328,7 @@
     "DUPLICATE_ROOM": "A room with this name already exists in this property.",
     "BUILDING_NOT_APPROVED": "Cannot add rooms to an unapproved property.",
     "INVALID_ROOM_TRANSITION": "Can only mark room as ready from cleaning or maintenance status.",
+    "ROOM_HAS_ACTIVE_CONTRACT": "Cannot delete a room with an active rental contract.",
     "ALREADY_FAVORITED": "This room is already in your favorites."
   }
 }

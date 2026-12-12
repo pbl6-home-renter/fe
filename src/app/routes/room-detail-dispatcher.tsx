@@ -11,9 +11,11 @@ import { Role } from '@/types/role';
 export const RoomDetailDispatcher = () => {
   const { id } = useParams<{ id: string }>();
   const { user, role, isAuthenticated, isHydrated, isRestoringSession } = useAuth();
-  const { data: room, isLoading } = useRoomQuery(id);
+  const isLandlord = Boolean(isAuthenticated && role === Role.LANDLORD);
+  // Only landlords need an ownership check before choosing the layout; guests/tenants always use RoomPublicDetailPage.
+  const { data: room, isLoading } = useRoomQuery(id, { enabled: isLandlord });
 
-  if (!isHydrated || isRestoringSession || isLoading) {
+  if (!isHydrated || isRestoringSession || (isLandlord && isLoading)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-rentify-background">
         <LoadingSpinner size="lg" color="primary" />
@@ -22,7 +24,7 @@ export const RoomDetailDispatcher = () => {
   }
 
   // If authenticated as Landlord and the room belongs to this landlord
-  const isOwner = Boolean(isAuthenticated && role === Role.LANDLORD && user?.id && room?.landlord?.id === user.id);
+  const isOwner = Boolean(isLandlord && user?.id && room?.landlord?.id === user.id);
 
   if (isOwner) {
     return (

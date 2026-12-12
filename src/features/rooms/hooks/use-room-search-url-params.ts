@@ -1,5 +1,6 @@
 import { useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { GenderPolicy } from '../enums/gender-policy.enum';
 import type { SortValue } from '../constants/search.constants';
 
 export interface RoomSearchFiltersState {
@@ -20,7 +21,9 @@ export const useRoomSearchUrlParams = () => {
   const urlWard = searchParams.get('ward') ?? '';
   const urlMinPrice = searchParams.get('minPrice') ?? '';
   const urlMaxPrice = searchParams.get('maxPrice') ?? '';
-  const urlGenderPolicy = searchParams.get('genderPolicy') ?? '';
+  const rawGenderPolicy = (searchParams.get('genderPolicy') ?? '').trim().toLowerCase();
+  const urlGenderPolicy =
+    rawGenderPolicy === GenderPolicy.MALE || rawGenderPolicy === GenderPolicy.FEMALE ? rawGenderPolicy : '';
   const urlSort = (searchParams.get('sort') as 'createdAt' | 'rentPrice') ?? 'createdAt';
   const urlOrder = (searchParams.get('order') as 'asc' | 'desc') ?? 'desc';
   const urlPage = Math.max(1, Number(searchParams.get('pageNo')) || 1);
