@@ -29,7 +29,7 @@
   "ratePolicy": {
     "title": "Service Rate Policy",
     "subtitle": "Rate policy applied for electricity, water, and recurring utilities",
-    "inheritedBadge": "Inherited from building",
+    "inheritedBadge": "Inherited from building rate policy",
     "revertInherit": "Inherit from building",
     "editButton": "Edit rate policy",
     "setupButton": "Set up rate policy",
@@ -58,7 +58,7 @@
   "setting": {
     "title": "Billing & Reminder Settings",
     "subtitle": "Configure monthly due dates and automatic notifications",
-    "inheritedBadge": "Inherited from building",
+    "inheritedBadge": "Inherited from building settings",
     "editButton": "Edit settings",
     "setupButton": "Set up billing",
     "roomInheritNotice": "This room inherits payment due dates and reminder settings from the building.",

@@ -2,11 +2,23 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useFieldArray, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { RATE_TYPES } from '../constants/billing.constants';
 import { ratePolicyFormSchema, type RatePolicyFormData } from '../forms/rate-policy.schema';
-import type { RatePolicyDto, RatePolicyScope } from '../types/billing.dto';
+import type { RatePolicyDto, RatePolicyScope, RateType } from '../types/billing.dto';
+import { getDefaultRateKind, getExpectedBillingUnit } from '../utils/rate-item-rules';
 import { useBatchBuildingRatePoliciesMutation } from './use-batch-building-rate-policies-mutation';
 import { useCreateRatePolicyMutation } from './use-create-rate-policy-mutation';
 import { useUpdateRatePolicyMutation } from './use-update-rate-policy-mutation';
+
+const ADD_SERVICE_TYPE_ORDER: readonly RateType[] = [
+  'other',
+  'cleaning',
+  'parking',
+  'maintenance',
+  'wifi',
+  'electricity',
+  'water',
+] as const;
 
 export interface UseRatePolicyFormOptions {
   scope: RatePolicyScope;
@@ -88,21 +100,46 @@ export const useRatePolicyForm = ({
               rateKind: r.rateKind,
               unitPrice: r.unitPrice ?? '',
               steps: r.steps ?? null,
-              billingUnit: r.billingUnit,
+              billingUnit: getExpectedBillingUnit(r.type, r.rateKind),
             }))
           : defaultRates,
       });
     }
   }, [isOpen, existingPolicy, defaultRates, form]);
 
+  const canAddService = fields.length < RATE_TYPES.length;
+
+  const handleAddService = () => {
+    const usedTypes = new Set(form.getValues('rates').map((item) => item.type));
+    const nextType = ADD_SERVICE_TYPE_ORDER.find((type) => !usedTypes.has(type));
+    if (!nextType) return;
+
+    const defaultKind = getDefaultRateKind(nextType);
+    append({
+      type: nextType,
+      name: '',
+      rateKind: defaultKind,
+      unitPrice: '50000',
+      steps: null,
+      billingUnit: getExpectedBillingUnit(nextType, defaultKind),
+    });
+  };
+
   const onSubmit = form.handleSubmit((values) => {
     const cleanRates = values.rates.map((item) => ({
       type: item.type,
       name: item.name.trim(),
       rateKind: item.rateKind,
-      unitPrice: item.rateKind === 'tiered' ? null : (item.unitPrice ?? '0'),
-      steps: item.rateKind === 'tiered' ? item.steps : null,
-      billingUnit: item.billingUnit,
+      unitPrice: item.rateKind === 'tiered' ? null : (item.unitPrice?.trim() ?? '0'),
+      steps:
+        item.rateKind === 'tiered'
+          ? (item.steps?.map((step) => ({
+              from: step.from,
+              to: step.to,
+              price: step.price.trim(),
+            })) ?? null)
+          : null,
+      billingUnit: getExpectedBillingUnit(item.type, item.rateKind),
     }));
 
     if (existingPolicy?.id) {
@@ -130,8 +167,7 @@ export const useRatePolicyForm = ({
     createMutation.mutate(
       {
         scope,
-        buildingId,
-        roomId,
+        ...(scope === 'room' ? { roomId } : { buildingId }),
         rates: cleanRates,
       },
       { onSuccess },
@@ -143,8 +179,9 @@ export const useRatePolicyForm = ({
   return {
     form,
     fields,
-    append,
     remove,
+    canAddService,
+    handleAddService,
     onSubmit,
     onCancel,
     isSubmitting,

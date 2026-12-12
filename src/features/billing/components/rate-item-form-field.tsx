@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SelectDropdown } from '@/components/ui/select-dropdown';
 import type { RatePolicyFormData } from '../forms/rate-policy.schema';
-import { BILLING_UNITS, RATE_KINDS, RATE_TYPES } from '../constants/billing.constants';
+import { RATE_TYPES } from '../constants/billing.constants';
+import { getAllowedRateKinds, getDefaultRateKind, getExpectedBillingUnit } from '../utils/rate-item-rules';
 
 interface RateItemFormFieldProps {
   index: number;
@@ -23,24 +24,28 @@ export const RateItemFormField = ({ index, form, onRemove, canRemove }: RateItem
     formState: { errors },
   } = form;
 
+  const allRates = watch('rates') ?? [];
   const currentType = watch(`rates.${index}.type`);
   const currentKind = watch(`rates.${index}.rateKind`);
-  const currentUnit = watch(`rates.${index}.billingUnit`);
+  const currentSteps = watch(`rates.${index}.steps`);
   const unitPrice = watch(`rates.${index}.unitPrice`);
+
+  const usedOtherTypes = new Set(allRates.filter((_, itemIndex) => itemIndex !== index).map((item) => item.type));
+  const hasExistingSteps = Array.isArray(currentSteps) && currentSteps.length > 0;
+  const expectedUnit = getExpectedBillingUnit(currentType, currentKind);
 
   const typeOptions = RATE_TYPES.map((type) => ({
     value: type,
     label: t(`rateTypes.${type}`),
+    disabled: usedOtherTypes.has(type),
   }));
 
-  const kindOptions = RATE_KINDS.map((kind) => ({
+  const allowedKinds = getAllowedRateKinds(currentType).filter(
+    (kind) => kind !== 'tiered' || currentKind === 'tiered' || hasExistingSteps,
+  );
+  const kindOptions = allowedKinds.map((kind) => ({
     value: kind,
     label: t(`rateKinds.${kind}`),
-  }));
-
-  const unitOptions = BILLING_UNITS.map((unit) => ({
-    value: unit,
-    label: t(`billingUnits.${unit}`),
   }));
 
   const isTiered = currentKind === 'tiered';
@@ -72,7 +77,17 @@ export const RateItemFormField = ({ index, form, onRemove, canRemove }: RateItem
           options={typeOptions}
           value={currentType}
           onSelectOption={(opt) => {
-            setValue(`rates.${index}.type`, opt.value as RatePolicyFormData['rates'][number]['type']);
+            const nextType = opt.value as RatePolicyFormData['rates'][number]['type'];
+            const nextAllowedKinds = getAllowedRateKinds(nextType);
+            const nextKind =
+              nextAllowedKinds.includes(currentKind) && (currentKind !== 'tiered' || hasExistingSteps)
+                ? currentKind
+                : getDefaultRateKind(nextType);
+            setValue(`rates.${index}.type`, nextType, { shouldValidate: true });
+            setValue(`rates.${index}.rateKind`, nextKind, { shouldValidate: true });
+            setValue(`rates.${index}.billingUnit`, getExpectedBillingUnit(nextType, nextKind), {
+              shouldValidate: true,
+            });
           }}
         />
 
@@ -88,18 +103,15 @@ export const RateItemFormField = ({ index, form, onRemove, canRemove }: RateItem
           options={kindOptions}
           value={currentKind}
           onSelectOption={(opt) => {
-            setValue(`rates.${index}.rateKind`, opt.value as RatePolicyFormData['rates'][number]['rateKind']);
+            const nextKind = opt.value as RatePolicyFormData['rates'][number]['rateKind'];
+            setValue(`rates.${index}.rateKind`, nextKind, { shouldValidate: true });
+            setValue(`rates.${index}.billingUnit`, getExpectedBillingUnit(currentType, nextKind), {
+              shouldValidate: true,
+            });
           }}
         />
 
-        <SelectDropdown
-          label={t('dialog.unitLabel')}
-          options={unitOptions}
-          value={currentUnit}
-          onSelectOption={(opt) => {
-            setValue(`rates.${index}.billingUnit`, opt.value as RatePolicyFormData['rates'][number]['billingUnit']);
-          }}
-        />
+        <Input label={t('dialog.unitLabel')} value={t(`billingUnits.${expectedUnit}`)} readOnly disabled />
       </div>
 
       {!isTiered ? (
@@ -109,8 +121,9 @@ export const RateItemFormField = ({ index, form, onRemove, canRemove }: RateItem
             placeholder="3800"
             type="number"
             min={0}
+            step="0.01"
             value={unitPrice ?? ''}
-            onChange={(e) => setValue(`rates.${index}.unitPrice`, e.target.value)}
+            onChange={(e) => setValue(`rates.${index}.unitPrice`, e.target.value, { shouldValidate: true })}
             error={itemError?.unitPrice?.message ? t('dialog.priceInvalid') : undefined}
           />
         </div>

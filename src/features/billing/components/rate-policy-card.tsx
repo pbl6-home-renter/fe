@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { AlertCircle, Edit3, Plus, RotateCcw } from 'lucide-react';
+import { AlertCircle, Building2, Edit3, Plus, RotateCcw } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/feedback/skeleton';
@@ -41,12 +42,12 @@ export const RatePolicyCard = ({
     <Card className="flex flex-col gap-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rentify-divider">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-base font-bold text-rentify-text-primary">{t('ratePolicy.title')}</h2>
             {scope === 'room' && !hasRates && (
-              <span className="text-xs font-semibold text-rentify-primary bg-rentify-primary-container/20 px-2 py-0.5 rounded-md">
+              <Badge variant="primary" leadingIcon={<Building2 className="w-3.5 h-3.5" />}>
                 {t('ratePolicy.inheritedBadge')}
-              </span>
+              </Badge>
             )}
           </div>
           <span className="text-xs text-rentify-text-secondary">{t('ratePolicy.subtitle')}</span>
@@ -91,9 +92,9 @@ export const RatePolicyCard = ({
 
       {!hasRates ? (
         scope === 'room' ? (
-          <div className="p-4 rounded-xl bg-rentify-surface border border-rentify-divider/70 flex flex-col gap-2">
-            <p className="text-xs text-rentify-text-secondary">{t('ratePolicy.roomInheritNotice')}</p>
-          </div>
+          <AlertBanner variant="info" title={t('ratePolicy.inheritedBadge')}>
+            {t('ratePolicy.roomInheritNotice')}
+          </AlertBanner>
         ) : (
           <AlertBanner variant="warning" title={t('ratePolicy.missingRatesTitle')}>
             <div className="flex items-start gap-2 mt-1 text-xs">

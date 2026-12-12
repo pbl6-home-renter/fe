@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Bot, Calendar, Bell, Edit3, Plus } from 'lucide-react';
+import { Bot, Building2, Calendar, Bell, Edit3, Plus } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { AlertBanner } from '@/components/feedback/alert-banner';
 import { Skeleton } from '@/components/feedback/skeleton';
 import type { BillingSettingDto, BillingSettingScope } from '../types/billing.dto';
 
@@ -30,12 +32,12 @@ export const BillingSettingCard = ({ setting, scope, isLoading, onConfigure }: B
     <Card className="flex flex-col gap-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rentify-divider">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-base font-bold text-rentify-text-primary">{t('setting.title')}</h2>
             {scope === 'room' && !hasSetting && (
-              <span className="text-xs font-semibold text-rentify-primary bg-rentify-primary-container/20 px-2 py-0.5 rounded-md">
+              <Badge variant="primary" leadingIcon={<Building2 className="w-3.5 h-3.5" />}>
                 {t('setting.inheritedBadge')}
-              </span>
+              </Badge>
             )}
           </div>
           <span className="text-xs text-rentify-text-secondary">{t('setting.subtitle')}</span>
@@ -63,9 +65,9 @@ export const BillingSettingCard = ({ setting, scope, isLoading, onConfigure }: B
       </div>
 
       {!hasSetting && scope === 'room' ? (
-        <div className="p-4 rounded-xl bg-rentify-surface border border-rentify-divider/70 text-xs text-rentify-text-secondary">
+        <AlertBanner variant="info" title={t('setting.inheritedBadge')}>
           {t('setting.roomInheritNotice')}
-        </div>
+        </AlertBanner>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-canvas-base border border-rentify-divider/60 rounded-xl p-4 flex flex-col gap-1.5">
