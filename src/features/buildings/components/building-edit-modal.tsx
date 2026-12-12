@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Save } from 'lucide-react';
 import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { AlertBanner } from '@/components/feedback/alert-banner';
 import { BuildingInfoForm } from './building-info-form';
 import { useBuildingEditForm } from '../forms/use-building-edit-form';
 import type { BuildingMyDetailDto } from '../types/building.dto';
@@ -35,10 +36,10 @@ export const BuildingEditModal = ({ open, onClose, building, onSuccess }: Buildi
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="border-b border-rentify-divider pb-3">
           <h2 className="text-xl font-bold text-rentify-text-primary tracking-tight">{t('edit.title')}</h2>
-          <p className="text-xs text-rentify-text-secondary mt-1">
-            {isApproved ? t('edit.lockedNotice') : t('edit.description')}
-          </p>
+          <p className="text-sm text-rentify-text-secondary mt-1">{t('edit.description')}</p>
         </div>
+
+        {isApproved && <AlertBanner variant="warning">{t('edit.lockedNotice')}</AlertBanner>}
 
         <BuildingInfoForm form={form} isApproved={isApproved} disabled={isSubmitting} />
 

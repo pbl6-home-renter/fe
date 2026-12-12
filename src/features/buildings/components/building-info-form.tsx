@@ -58,7 +58,7 @@ export const BuildingInfoForm = ({ form, isApproved = false, disabled = false }:
           label={t('form.address')}
           placeholder={t('form.addressPlaceholder')}
           error={getFieldError(errors.address, t)}
-          disabled={disabled}
+          disabled={disabled || isLocationLocked}
           {...register('address')}
         />
 

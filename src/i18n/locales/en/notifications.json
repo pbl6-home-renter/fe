@@ -15,6 +15,14 @@
     "unknownMember": "A member",
     "unknownRoom": "the rented room",
     "unknownBuilding": "the building",
+    "activated": {
+      "title": "Contract activated",
+      "body": "Contract {{contractCode}} for {{roomName}} in {{buildingName}} is active from {{startDate}}."
+    },
+    "checkedOut": {
+      "title": "Contract ended",
+      "body": "Contract {{contractCode}} for {{roomName}} in {{buildingName}} ended on {{endDate}}."
+    },
     "added": {
       "title": "Added to a contract",
       "body": "You were added to contract {{contractCode}} for {{roomName}} in {{buildingName}}."
@@ -29,9 +37,44 @@
     }
   },
   "buildingEvents": {
+    "unknownBuilding": "the building",
+    "noReason": "No reason provided",
     "pendingReview": {
       "title": "New building awaiting review",
       "body": "{{landlordName}} submitted {{buildingName}} for review."
+    },
+    "approved": {
+      "title": "Building approved",
+      "body": "Your building {{buildingName}} has been approved and is ready to operate."
+    },
+    "rejected": {
+      "title": "Building rejected",
+      "body": "Building {{buildingName}} was rejected. Reason: {{note}}"
+    }
+  },
+  "invoiceEvents": {
+    "noReason": "No reason provided",
+    "issued": {
+      "title": "New invoice issued",
+      "body": "Your invoice for {{period}} has been issued. Click to view details."
+    },
+    "voided": {
+      "title": "Invoice voided",
+      "body": "Invoice for {{period}} has been voided. Reason: {{reason}}"
+    }
+  },
+  "paymentEvents": {
+    "received": {
+      "title": "Payment received",
+      "body": "A payment of {{amount}} has been received for the invoice."
+    },
+    "refunded": {
+      "title": "Excess payment refunded",
+      "body": "An excess payment of {{amount}} has been refunded for the invoice."
+    },
+    "adjusted": {
+      "title": "Payment adjusted",
+      "body": "A manual payment for the invoice was adjusted by {{signedDelta}}."
     }
   },
   "appealEvents": {
