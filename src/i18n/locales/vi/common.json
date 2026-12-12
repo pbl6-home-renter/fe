@@ -126,7 +126,7 @@
     "chat": "Tin nhắn",
     "admin": {
       "systemStats": "Thống kê hệ thống",
-      "approvals": "Phê duyệt chủ nhà",
+      "approvals": "Phê duyệt tòa nhà",
       "users": "Quản lý tài khoản",
       "settings": "Cài đặt",
       "auditLogs": "Nhật ký kiểm toán",
@@ -242,7 +242,7 @@
     "admin": {
       "systemStatsTitle": "Thống kê hệ thống",
       "systemStatsDesc": "Báo cáo toàn diện nền tảng Rentify",
-      "approvalsTitle": "Phê duyệt chủ nhà",
+      "approvalsTitle": "Phê duyệt tòa nhà",
       "approvalsDesc": "Hàng đợi phê duyệt hồ sơ chủ nhà và bất động sản",
       "usersTitle": "Quản lý tài khoản",
       "usersDesc": "Danh sách và trạng thái người dùng toàn hệ thống",

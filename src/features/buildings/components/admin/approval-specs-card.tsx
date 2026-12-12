@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Card } from '@/components/ui/card';
 import { Building2 } from 'lucide-react';
+import { Card } from '@/components/ui/card';
 import type { BuildingAdminDetailDto } from '../../types/building.dto';
 
 interface ApprovalSpecsCardProps {
@@ -28,8 +28,10 @@ export const ApprovalSpecsCard = ({ building }: ApprovalSpecsCardProps) => {
 
         <div className="p-3.5 rounded-xl bg-surface-container-low/60 space-y-1">
           <span className="text-rentify-text-secondary">{t('admin.fieldScale')}</span>
-          <p className="font-semibold text-sm text-rentify-text-primary">
-            {building.totalFloors ? `${building.totalFloors} tầng` : t('admin.fieldScaleDefault')}
+          <p className="font-semibold text-sm text-rentify-text-primary tabular-nums">
+            {building.totalFloors
+              ? t('admin.floorsCount', { count: building.totalFloors })
+              : t('admin.fieldScaleDefault')}
           </p>
         </div>
 

@@ -126,7 +126,7 @@
     "chat": "Messages",
     "admin": {
       "systemStats": "System Analytics",
-      "approvals": "Landlord Approvals",
+      "approvals": "Building Approvals",
       "users": "User Management",
       "settings": "System Settings",
       "auditLogs": "Audit Logs",
@@ -242,7 +242,7 @@
     "admin": {
       "systemStatsTitle": "System Analytics",
       "systemStatsDesc": "Comprehensive platform analytics and reporting",
-      "approvalsTitle": "Landlord Approvals",
+      "approvalsTitle": "Building Approvals",
       "approvalsDesc": "Verification queue for landlords and properties",
       "usersTitle": "User Management",
       "usersDesc": "List and status of all system accounts",
