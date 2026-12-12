@@ -2,7 +2,7 @@ import type { ParseKeys, TFunction } from 'i18next';
 import { ROUTES } from '@/config/routes.config';
 import type { Role } from '@/types/role';
 import { Role as UserRole } from '@/types/role';
-import { formatDate } from '@/lib/utils/format';
+import { formatDate, formatMonth, formatVnd } from '@/lib/utils/format';
 
 type NotificationData = Record<string, unknown>;
 type NotificationI18nKey = ParseKeys<'notifications'>;
@@ -28,6 +28,21 @@ const readString = (data: NotificationData, key: string) => {
   return typeof value === 'string' && value.trim() ? value.trim() : null;
 };
 
+const readNumber = (data: NotificationData, key: string) => {
+  const value = data[key];
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value === 'string' && value.trim()) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
+};
+
+const formatSignedVnd = (amount: number | null) => {
+  if (amount === null) return formatVnd(0);
+  return amount > 0 ? `+${formatVnd(amount)}` : formatVnd(amount);
+};
+
 const issueRoute = (data: NotificationData) => {
   const issueId = readString(data, 'issueId');
   return issueId ? ROUTES.ISSUE_DETAIL(issueId) : null;
@@ -37,6 +52,32 @@ const pendingBuildingRoute = (data: NotificationData) => {
   const buildingId = readString(data, 'buildingId');
   return buildingId ? ROUTES.ADMIN.BUILDING_DETAIL(buildingId) : null;
 };
+
+const landlordBuildingRoute = (data: NotificationData) => {
+  const buildingId = readString(data, 'buildingId');
+  return buildingId ? ROUTES.LANDLORD.BUILDING_DETAIL(buildingId) : null;
+};
+
+const buildingReviewParams = (data: NotificationData, t: TFunction<'notifications'>) => ({
+  buildingName: readString(data, 'buildingName') ?? t('buildingEvents.unknownBuilding'),
+  note: readString(data, 'note') ?? t('buildingEvents.noReason'),
+});
+
+const invoiceRoute = (data: NotificationData, role: Role | null) => {
+  const invoiceId = readString(data, 'invoiceId');
+  if (!invoiceId) return null;
+  return role === UserRole.TENANT ? ROUTES.TENANT.INVOICE_DETAIL(invoiceId) : ROUTES.LANDLORD.INVOICE_DETAIL(invoiceId);
+};
+
+const invoiceParams = (data: NotificationData, t: TFunction<'notifications'>) => ({
+  period: formatMonth(readString(data, 'period')),
+  reason: readString(data, 'reason') ?? t('invoiceEvents.noReason'),
+});
+
+const paymentParams = (data: NotificationData) => ({
+  amount: formatVnd(readNumber(data, 'amount')),
+  signedDelta: formatSignedVnd(readNumber(data, 'delta')),
+});
 
 const matchRequestRoute = (data: NotificationData) => {
   const matchRequestId = readString(data, 'matchRequestId');
@@ -59,14 +100,42 @@ const contractMemberParams = (data: NotificationData, t: TFunction<'notification
   memberName: readString(data, 'memberName') ?? t('contractMemberEvents.unknownMember'),
   roomName: readString(data, 'roomName') ?? t('contractMemberEvents.unknownRoom'),
   buildingName: readString(data, 'buildingName') ?? t('contractMemberEvents.unknownBuilding'),
+  startDate: formatDate(readString(data, 'startDate')),
+  endDate: formatDate(readString(data, 'endDate')),
   leftOn: formatDate(readString(data, 'leftOn')),
 });
+
+/** Fallback lookup when an older notification record stores raw title codes without `data.messageKey`. */
+const TITLE_CODE_TO_MESSAGE_KEY: Record<string, string> = {
+  BUILDING_APPROVED_TITLE: 'building.approved',
+  BUILDING_REJECTED_TITLE: 'building.rejected',
+  BUILDING_PENDING_REVIEW_TITLE: 'building.pending_review',
+  CONTRACT_ACTIVATED_TITLE: 'contract.activated',
+  CONTRACT_CHECKED_OUT_TITLE: 'contract.checked_out',
+  CONTRACT_MEMBER_ADDED_TITLE: 'contract.member_added',
+  CONTRACT_MEMBER_LINKED_TITLE: 'contract.member_linked',
+  CONTRACT_MEMBER_LEFT_TITLE: 'contract.member_left',
+  INVOICE_ISSUED_TITLE: 'invoice.issued',
+  INVOICE_VOIDED_TITLE: 'invoice.voided',
+};
 
 /**
  * One entry per `data.messageKey` (see community-service `docs/notifications.md`).
  * Adding a notification = add an entry here + its `vi`/`en` keys in `notifications.json`.
  */
 export const NOTIFICATION_REGISTRY: Record<string, NotificationDefinition> = {
+  'contract.activated': {
+    titleKey: 'contractMemberEvents.activated.title',
+    bodyKey: 'contractMemberEvents.activated.body',
+    params: contractMemberParams,
+    route: contractMemberRoute,
+  },
+  'contract.checked_out': {
+    titleKey: 'contractMemberEvents.checkedOut.title',
+    bodyKey: 'contractMemberEvents.checkedOut.body',
+    params: contractMemberParams,
+    route: contractMemberRoute,
+  },
   'contract.member_added': {
     titleKey: 'contractMemberEvents.added.title',
     bodyKey: 'contractMemberEvents.added.body',
@@ -89,6 +158,48 @@ export const NOTIFICATION_REGISTRY: Record<string, NotificationDefinition> = {
     titleKey: 'buildingEvents.pendingReview.title',
     bodyKey: 'buildingEvents.pendingReview.body',
     route: pendingBuildingRoute,
+  },
+  'building.approved': {
+    titleKey: 'buildingEvents.approved.title',
+    bodyKey: 'buildingEvents.approved.body',
+    params: buildingReviewParams,
+    route: landlordBuildingRoute,
+  },
+  'building.rejected': {
+    titleKey: 'buildingEvents.rejected.title',
+    bodyKey: 'buildingEvents.rejected.body',
+    params: buildingReviewParams,
+    route: landlordBuildingRoute,
+  },
+  'invoice.issued': {
+    titleKey: 'invoiceEvents.issued.title',
+    bodyKey: 'invoiceEvents.issued.body',
+    params: invoiceParams,
+    route: invoiceRoute,
+  },
+  'invoice.voided': {
+    titleKey: 'invoiceEvents.voided.title',
+    bodyKey: 'invoiceEvents.voided.body',
+    params: invoiceParams,
+    route: invoiceRoute,
+  },
+  'payment.received': {
+    titleKey: 'paymentEvents.received.title',
+    bodyKey: 'paymentEvents.received.body',
+    params: paymentParams,
+    route: invoiceRoute,
+  },
+  'payment.refunded': {
+    titleKey: 'paymentEvents.refunded.title',
+    bodyKey: 'paymentEvents.refunded.body',
+    params: paymentParams,
+    route: invoiceRoute,
+  },
+  'payment.adjusted': {
+    titleKey: 'paymentEvents.adjusted.title',
+    bodyKey: 'paymentEvents.adjusted.body',
+    params: paymentParams,
+    route: invoiceRoute,
   },
   'user.locked': {
     titleKey: 'userEvents.locked.title',
@@ -146,7 +257,7 @@ export const NOTIFICATION_REGISTRY: Record<string, NotificationDefinition> = {
 
 const resolveDefinition = (notification: RenderableNotification) => {
   const data = notification.data ?? {};
-  const messageKey = readString(data, 'messageKey');
+  const messageKey = readString(data, 'messageKey') ?? TITLE_CODE_TO_MESSAGE_KEY[notification.title];
   if (messageKey && NOTIFICATION_REGISTRY[messageKey]) {
     return NOTIFICATION_REGISTRY[messageKey];
   }

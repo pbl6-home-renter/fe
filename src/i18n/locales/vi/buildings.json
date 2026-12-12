@@ -157,7 +157,7 @@
     "subtitle": "Cập nhật thông tin cho {{name}}",
     "header": "Thông tin chỉnh sửa",
     "description": "Bạn có thể cập nhật tên và địa chỉ của tòa nhà.",
-    "lockedNotice": "Tòa nhà đã được phê duyệt. Địa chỉ đã được cố định để đảm bảo tính pháp lý."
+    "lockedNotice": "Tòa nhà đã được phê duyệt. Không thể thay đổi địa chỉ để đảm bảo tính pháp lý."
   },
   "delete": {
     "title": "Xóa Tòa nhà",
@@ -338,6 +338,7 @@
   },
   "apiErrors": {
     "APPROVED_BUILDING_LOCKED": "Tòa nhà đã được phê duyệt nên thông tin địa chỉ không thể thay đổi.",
+    "BUILDING_HAS_ACTIVE_CONTRACT": "Không thể xóa tòa nhà đang có hợp đồng thuê hoạt động.",
     "BUILDING_NOT_PENDING": "Tòa nhà không ở trạng thái chờ duyệt.",
     "NOTE_REQUIRED": "Vui lòng nhập lý do từ chối.",
     "GEOCODING_FAILED": "Không tìm thấy tọa độ cho địa chỉ này. Vui lòng kiểm tra lại.",

@@ -157,7 +157,7 @@
     "subtitle": "Update details for {{name}}",
     "header": "Edit Information",
     "description": "You can update the name and address of the building.",
-    "lockedNotice": "Building is approved. Address information is locked to preserve legal compliance."
+    "lockedNotice": "This building has been approved. The address cannot be changed to preserve legal compliance."
   },
   "delete": {
     "title": "Delete Building",
@@ -338,6 +338,7 @@
   },
   "apiErrors": {
     "APPROVED_BUILDING_LOCKED": "Building is approved; address details cannot be altered.",
+    "BUILDING_HAS_ACTIVE_CONTRACT": "Cannot delete a building with active rental contracts.",
     "BUILDING_NOT_PENDING": "Building is not in pending status.",
     "NOTE_REQUIRED": "A reason is required.",
     "GEOCODING_FAILED": "Could not determine geographical coordinates for this address.",

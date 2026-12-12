@@ -15,6 +15,14 @@
     "unknownMember": "Thành viên",
     "unknownRoom": "phòng thuê",
     "unknownBuilding": "tòa nhà",
+    "activated": {
+      "title": "Hợp đồng đã có hiệu lực",
+      "body": "Hợp đồng {{contractCode}} của phòng {{roomName}}, tòa {{buildingName}} đã có hiệu lực từ {{startDate}}."
+    },
+    "checkedOut": {
+      "title": "Hợp đồng đã kết thúc",
+      "body": "Hợp đồng {{contractCode}} của phòng {{roomName}}, tòa {{buildingName}} đã trả phòng vào {{endDate}}."
+    },
     "added": {
       "title": "Bạn được thêm vào hợp đồng",
       "body": "Bạn đã được thêm vào hợp đồng {{contractCode}} của phòng {{roomName}}, tòa {{buildingName}}."
@@ -29,9 +37,44 @@
     }
   },
   "buildingEvents": {
+    "unknownBuilding": "tòa nhà",
+    "noReason": "Không có ghi chú",
     "pendingReview": {
       "title": "Tòa nhà mới chờ duyệt",
       "body": "{{landlordName}} vừa gửi tòa {{buildingName}} để duyệt."
+    },
+    "approved": {
+      "title": "Tòa nhà đã được duyệt",
+      "body": "Tòa nhà {{buildingName}} của bạn đã được phê duyệt và sẵn sàng hoạt động."
+    },
+    "rejected": {
+      "title": "Tòa nhà bị từ chối duyệt",
+      "body": "Tòa nhà {{buildingName}} bị từ chối duyệt. Lý do: {{note}}"
+    }
+  },
+  "invoiceEvents": {
+    "noReason": "Không có ghi chú",
+    "issued": {
+      "title": "Hóa đơn mới đã được phát hành",
+      "body": "Hóa đơn kỳ {{period}} đã được phát hành. Nhấn để xem chi tiết."
+    },
+    "voided": {
+      "title": "Hóa đơn đã bị hủy",
+      "body": "Hóa đơn kỳ {{period}} đã bị hủy. Lý do: {{reason}}"
+    }
+  },
+  "paymentEvents": {
+    "received": {
+      "title": "Đã ghi nhận thanh toán",
+      "body": "Hệ thống đã ghi nhận khoản thanh toán {{amount}} cho hóa đơn."
+    },
+    "refunded": {
+      "title": "Đã hoàn tiền thừa",
+      "body": "Khoản thanh toán thừa {{amount}} đã được hoàn lại cho hóa đơn."
+    },
+    "adjusted": {
+      "title": "Thanh toán đã được điều chỉnh",
+      "body": "Khoản thanh toán thủ công cho hóa đơn đã được điều chỉnh {{signedDelta}}."
     }
   },
   "appealEvents": {
