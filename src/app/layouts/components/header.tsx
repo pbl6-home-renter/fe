@@ -93,16 +93,18 @@ export const Header = ({ sidebarOpen, onToggleSidebar, onOpenLogoutModal }: Head
 
         {/* Right side: Quick Search, Notifications, Language, User Dropdown */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* Quick Search */}
-          <IconButton
-            variant="ghost"
-            size="md"
-            onClick={() => navigate(isLandlord ? ROUTES.LANDLORD.BUILDINGS : ROUTES.ROOMS_SEARCH)}
-            aria-label={t('search')}
-            className="hidden sm:inline-flex"
-          >
-            <Search className="w-4 h-4" />
-          </IconButton>
+          {/* Quick Search (Tenant & Landlord only) */}
+          {(isTenant || isLandlord) && (
+            <IconButton
+              variant="ghost"
+              size="md"
+              onClick={() => navigate(isLandlord ? ROUTES.LANDLORD.BUILDINGS : ROUTES.ROOMS_SEARCH)}
+              aria-label={t('search')}
+              className="hidden sm:inline-flex"
+            >
+              <Search className="w-4 h-4" />
+            </IconButton>
+          )}
 
           {/* Notifications Bell */}
           <IconButton
