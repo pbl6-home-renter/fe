@@ -6,12 +6,12 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { IconButton } from '@/components/ui/icon-button';
+import { useGenderLabel } from '@/hooks/use-gender-label';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { Role } from '@/types/role';
 import { ROUTES } from '@/config/routes.config';
 import { formatVnd } from '@/lib/utils/format';
 import type { RoomPublicListItemDto } from '../../types/room.dto';
-import { GENDER_POLICY_OPTIONS } from '../../constants/room.constants';
 import { useToggleFavoriteRoom } from '../../hooks/use-toggle-favorite-room';
 
 export interface RoomPublicCardProps {
@@ -21,6 +21,7 @@ export interface RoomPublicCardProps {
 
 export const RoomPublicCard = ({ room, onRequireAuth }: RoomPublicCardProps) => {
   const { t } = useTranslation('rooms');
+  const { getGenderLabel } = useGenderLabel();
   const navigate = useNavigate();
   const { isAuthenticated, role } = useAuth();
   const { toggleFavorite } = useToggleFavoriteRoom();
@@ -33,8 +34,7 @@ export const RoomPublicCard = ({ room, onRequireAuth }: RoomPublicCardProps) => 
 
   const fullLocation = [room.address, room.district, room.province].filter(Boolean).join(', ');
 
-  const genderOption = GENDER_POLICY_OPTIONS.find((opt) => opt.value === room.genderPolicy);
-  const genderLabel = genderOption ? t(genderOption.labelKey) : room.genderPolicy;
+  const genderLabel = getGenderLabel('roomPolicy', room.genderPolicy);
 
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.stopPropagation();

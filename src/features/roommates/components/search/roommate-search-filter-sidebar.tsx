@@ -2,9 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { SelectDropdown } from '@/components/ui/select-dropdown';
+import { GenderSelect } from '@/components/gender/gender-select';
 import { ProvinceWardSelect } from '@/features/administrative-units/components/province-ward-select';
-import { ROOMMATE_GENDER_OPTIONS } from '../../constants/roommate.constants';
 import type { RoommateSearchFilterState } from '../../hooks/use-roommate-search';
 
 export interface RoommateSearchFilterSidebarProps {
@@ -23,11 +22,6 @@ export const RoommateSearchFilterSidebar = ({
   onReset,
 }: RoommateSearchFilterSidebarProps) => {
   const { t } = useTranslation('roommates');
-
-  const genderOptions = ROOMMATE_GENDER_OPTIONS.map((opt) => ({
-    value: opt.value,
-    label: t(opt.labelKey),
-  }));
 
   const handleLocationChange = (val: { province: string; ward: string }) => {
     onDraftChange('preferredProvince', val.province || '');
@@ -76,11 +70,12 @@ export const RoommateSearchFilterSidebar = ({
       </div>
 
       <div className="space-y-2">
-        <SelectDropdown
-          label={t('filter.genderLabel')}
+        <GenderSelect
+          kind="person"
+          includeAll
+          allValue="all"
           value={draftFilters.gender}
-          options={genderOptions}
-          onChange={(e) => onDraftChange('gender', e.target.value)}
+          onChange={(val) => onDraftChange('gender', val)}
         />
       </div>
 

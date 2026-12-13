@@ -298,5 +298,21 @@
     "range": "{{from}}–{{to}} of {{total}} results",
     "previousPage": "Previous page",
     "nextPage": "Next page"
+  },
+  "gender": {
+    "all": "All genders",
+    "personLabel": "Gender",
+    "personPlaceholder": "Select gender",
+    "roomPolicyLabel": "Preferred tenants",
+    "person": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    },
+    "roomPolicy": {
+      "any": "Any gender",
+      "male": "Male only",
+      "female": "Female only"
+    }
   }
 }

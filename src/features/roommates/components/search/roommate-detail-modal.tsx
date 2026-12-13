@@ -4,8 +4,9 @@ import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar } from '@/components/ui/avatar';
+import { GenderLabel } from '@/components/gender/gender-label';
 import { formatVnd, formatDate } from '@/lib/utils/format';
-import { getGenderLabelKey, LIFESTYLE_ITEMS } from '../../constants/roommate.constants';
+import { LIFESTYLE_ITEMS } from '../../constants/roommate.constants';
 import type { PublicRoommateProfileDto, CandidateMatchStatus } from '../../types/roommate.dto';
 
 export interface RoommateDetailModalProps {
@@ -52,7 +53,7 @@ export const RoommateDetailModal = ({
               {profile.tenantName || t('card.anonymousTenant')}
             </div>
             <div className="flex items-center gap-1.5 text-xs text-rentify-text-secondary">
-              {getGenderLabelKey(profile.gender) && <span>{t(getGenderLabelKey(profile.gender)!)}</span>}
+              <GenderLabel kind="person" value={profile.gender} />
               {age && <span>• {t('card.age', { age })}</span>}
             </div>
           </div>

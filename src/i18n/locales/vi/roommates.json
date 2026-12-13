@@ -15,14 +15,7 @@
     "title": "Bộ lọc tìm kiếm",
     "reset": "Đặt lại",
     "locationLabel": "Khu vực mong muốn",
-    "genderLabel": "Giới tính",
     "applyAction": "Áp dụng bộ lọc"
-  },
-  "gender": {
-    "all": "Tất cả giới tính",
-    "male": "Nam",
-    "female": "Nữ",
-    "other": "Khác"
   },
   "card": {
     "anonymousTenant": "Bạn thuê ẩn danh",
@@ -93,7 +86,6 @@
     "publicStatus": "Công khai hồ sơ",
     "hiddenStatus": "Ẩn hồ sơ",
     "demographicsTitle": "Thông tin cơ bản",
-    "genderLabel": "Giới tính",
     "birthYearLabel": "Năm sinh",
     "occupationLabel": "Nghề nghiệp / Trường học",
     "occupationPlaceholder": "Ví dụ: Sinh viên Bách Khoa, Kỹ sư phần mềm...",

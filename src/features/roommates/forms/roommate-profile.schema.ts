@@ -1,9 +1,10 @@
 import { z } from 'zod';
+import { Gender } from '@/types/gender';
 
 export const roommateProfileSchema = z.object({
   isVisible: z.boolean(),
   bio: z.string().max(1000).nullable().optional(),
-  gender: z.enum(['male', 'female', 'other']).nullable().optional(),
+  gender: z.enum([Gender.MALE, Gender.FEMALE, Gender.OTHER]).nullable().optional(),
   birthYear: z.number().int().min(1950).max(new Date().getFullYear()).nullable().optional(),
   occupation: z.string().max(100).nullable().optional(),
   preferredProvince: z.string().max(100).nullable().optional(),

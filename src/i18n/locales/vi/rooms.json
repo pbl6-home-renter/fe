@@ -57,8 +57,6 @@
     "priceAbove8M": "Trên 8 triệu",
     "provinceLabel": "Tỉnh / Thành phố",
     "provincePlaceholder": "Nhập tỉnh hoặc thành phố...",
-    "genderPolicyLabel": "Chính sách giới tính",
-    "allGenders": "Tất cả giới tính",
     "applyFilter": "Áp dụng lọc",
     "matchingCount": "{{count}} phòng trống phù hợp",
     "sortBy": "Sắp xếp:",
@@ -102,17 +100,13 @@
     "filterPrice2Mto35M": "2 – 3.5 triệu",
     "filterPrice35Mto5M": "3.5 – 5 triệu",
     "filterPriceAbove5M": "Trên 5 triệu",
-    "genderAll": "Tất cả",
-    "genderMale": "Nam",
-    "genderFemale": "Nữ",
     "resetAction": "Đặt lại",
     "applyAction": "Áp dụng",
     "locationGroup": "Khu vực",
     "priceGroup": "Khoảng giá",
-    "genderGroup": "Giới tính",
     "chipArea": "Khu vực: {{name}}",
     "chipPrice": "Giá: {{price}}",
-    "chipGender": "Giới tính: {{gender}}",
+    "chipGender": "Đối tượng thuê: {{gender}}",
     "chipKeyword": "Từ khóa: \"{{keyword}}\"",
     "clearAllFilters": "Xóa tất cả lọc",
     "copiedLink": "Đã sao chép liên kết phòng vào bộ nhớ tạm!",
@@ -139,11 +133,6 @@
     "cleaning": "Đang dọn dẹp",
     "pending_cleanup": "Chờ dọn dẹp",
     "allStatuses": "Tất cả trạng thái"
-  },
-  "gender": {
-    "any": "Tất cả (Không giới hạn)",
-    "male": "Nam",
-    "female": "Nữ"
   },
   "amenities": {
     "aircon": "Điều hòa",
@@ -190,7 +179,6 @@
     "maxOccupancy": "Số người ở tối đa",
     "unlimitedOccupancy": "Để trống nếu không giới hạn",
     "unlimited": "Không giới hạn",
-    "genderPolicy": "Chính sách giới tính",
     "amenitiesTitle": "Tiện nghi phòng sẵn có",
     "description": "Mô tả chi tiết phòng",
     "descriptionPlaceholder": "Mô tả đặc điểm không gian, cửa sổ, ban công..."
@@ -262,7 +250,6 @@
       "area": "Diện tích",
       "floor": "Tầng lầu",
       "occupancy": "Sức chứa",
-      "genderPolicy": "Đối tượng",
       "groundFloor": "Trệt",
       "unlimited": "Không giới hạn",
       "updating": "Đang cập nhật"

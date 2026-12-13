@@ -10,6 +10,7 @@ export interface RoomPublicInfoProps {
 
 export const RoomPublicInfo = ({ room, genderLabel }: RoomPublicInfoProps) => {
   const { t } = useTranslation('rooms');
+  const { t: tCommon } = useTranslation('common');
   const amenities = room.amenities;
 
   const amenityItems = [
@@ -59,7 +60,7 @@ export const RoomPublicInfo = ({ room, genderLabel }: RoomPublicInfoProps) => {
         </div>
 
         <div className="p-3.5 rounded-2xl bg-rentify-surface-container-low/70 border border-rentify-divider/50 flex flex-col gap-1">
-          <span className="text-xs text-rentify-text-secondary font-medium">{t('detail.specs.genderPolicy')}</span>
+          <span className="text-xs text-rentify-text-secondary font-medium">{tCommon('gender.roomPolicyLabel')}</span>
           <div className="flex items-center gap-1.5 text-sm font-bold text-rentify-text-primary">
             <Shield className="h-4 w-4 text-rentify-primary" />
             <span className="truncate">{genderLabel}</span>

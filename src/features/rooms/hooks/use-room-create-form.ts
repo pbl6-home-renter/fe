@@ -9,7 +9,7 @@ import { MediaOwnerType, MediaPurpose } from '@/features/media/types/media.dto';
 import { useCreateRoomMutation } from './use-create-room-mutation';
 import { roomApi } from '../api/room.api';
 import { roomCreateSchema, type RoomCreateFormData } from '../forms/room.schema';
-import { GenderPolicy } from '../enums/gender-policy.enum';
+import { GenderPolicy } from '@/types/gender';
 import type { RoomCreateRequestDto, RoomDetailDto } from '../types/room.dto';
 
 export interface UseRoomCreateFormOptions {

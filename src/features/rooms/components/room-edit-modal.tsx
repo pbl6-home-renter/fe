@@ -3,12 +3,11 @@ import { Edit3 } from 'lucide-react';
 import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { SelectDropdown } from '@/components/ui/select-dropdown';
+import { GenderSelect } from '@/components/gender/gender-select';
 import { getFieldError } from '@/lib/form';
+import { isValidGenderPolicy } from '@/types/gender';
 import { useRoomEditForm } from '../hooks/use-room-edit-form';
-import { GENDER_POLICY_OPTIONS } from '../constants/room.constants';
 import { RoomPhotosUploader } from './room-photos-uploader';
-import type { GenderPolicy } from '../enums/gender-policy.enum';
 import type { RoomDetailDto } from '../types/room.dto';
 
 interface RoomEditModalProps {
@@ -114,16 +113,15 @@ export const RoomEditModal = ({ open, onClose, room, onSuccess }: RoomEditModalP
           />
         </div>
 
-        <SelectDropdown
-          label={t('form.genderPolicy')}
+        <GenderSelect
+          kind="roomPolicy"
           disabled={isSubmitting}
-          searchable={false}
-          options={GENDER_POLICY_OPTIONS.map((opt) => ({
-            value: opt.value,
-            label: t(opt.labelKey),
-          }))}
           value={watch('genderPolicy')}
-          onChange={(e) => setValue('genderPolicy', e.target.value as GenderPolicy, { shouldValidate: true })}
+          onChange={(val) => {
+            if (isValidGenderPolicy(val)) {
+              setValue('genderPolicy', val, { shouldValidate: true });
+            }
+          }}
         />
 
         <RoomPhotosUploader

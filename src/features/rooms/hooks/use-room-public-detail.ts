@@ -3,18 +3,19 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from '@/config/routes.config';
 import { useAuth } from '@/features/auth/hooks/use-auth';
+import { useGenderLabel } from '@/hooks/use-gender-label';
 import { Role } from '@/types/role';
 import { notify } from '@/lib/notifications/notify';
 import { useRoomQuery } from './use-room-query';
 import { useFavoriteRoomsQuery } from './use-favorite-rooms-query';
 import { useToggleFavoriteRoom } from './use-toggle-favorite-room';
 import { useTenantActiveContracts } from './use-tenant-active-contracts';
-import { GENDER_POLICY_OPTIONS } from '../constants/room.constants';
 
 const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80';
 
 export const useRoomPublicDetail = (roomId?: string) => {
   const { t } = useTranslation('rooms');
+  const { getGenderLabel } = useGenderLabel();
   const navigate = useNavigate();
   const { isAuthenticated, role, isActiveUser } = useAuth();
 
@@ -47,11 +48,10 @@ export const useRoomPublicDetail = (roomId?: string) => {
 
   const photos = room?.photoUrls && room.photoUrls.length > 0 ? room.photoUrls : [DEFAULT_IMAGE];
 
-  const genderLabel = useMemo(() => {
-    if (!room) return '';
-    const genderOption = GENDER_POLICY_OPTIONS.find((opt) => opt.value === room.genderPolicy);
-    return genderOption ? t(genderOption.labelKey) : room.genderPolicy;
-  }, [room, t]);
+  const genderLabel = useMemo(
+    () => (room ? (getGenderLabel('roomPolicy', room.genderPolicy) ?? '') : ''),
+    [room, getGenderLabel],
+  );
 
   const handleFavoriteClick = () => {
     if (!isAuthenticated) {

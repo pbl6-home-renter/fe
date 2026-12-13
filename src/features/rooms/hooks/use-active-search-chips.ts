@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useGenderLabel } from '@/hooks/use-gender-label';
 import { formatVnd } from '@/lib/utils/format';
-import { GenderPolicy } from '../enums/gender-policy.enum';
 import type { RoomSearchFiltersState } from './use-room-search-url-params';
 import type { ActiveChipItem } from '../components/search/active-filter-chips';
 
@@ -27,6 +27,7 @@ export const useActiveSearchChips = ({
   onRemoveFavorites,
 }: UseActiveSearchChipsParams): ActiveChipItem[] => {
   const { t } = useTranslation('rooms');
+  const { getGenderLabel } = useGenderLabel();
 
   return useMemo(() => {
     const list: ActiveChipItem[] = [];
@@ -76,14 +77,14 @@ export const useActiveSearchChips = ({
     }
 
     if (appliedFilters.genderPolicy) {
-      const normalizedGender = appliedFilters.genderPolicy.toLowerCase();
-      list.push({
-        id: 'gender',
-        label: t('search.chipGender', {
-          gender: normalizedGender === GenderPolicy.MALE ? t('search.genderMale') : t('search.genderFemale'),
-        }),
-        onRemove: onRemoveGender,
-      });
+      const genderLabel = getGenderLabel('roomPolicy', appliedFilters.genderPolicy);
+      if (genderLabel) {
+        list.push({
+          id: 'gender',
+          label: t('search.chipGender', { gender: genderLabel }),
+          onRemove: onRemoveGender,
+        });
+      }
     }
 
     return list;
@@ -92,6 +93,7 @@ export const useActiveSearchChips = ({
     appliedFilters,
     favorites,
     t,
+    getGenderLabel,
     onClearKeyword,
     onRemoveLocation,
     onRemovePrice,

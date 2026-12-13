@@ -5,11 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { NumberInput } from '@/components/ui/number-input';
-import { SelectDropdown } from '@/components/ui/select-dropdown';
 import { Checkbox } from '@/components/ui/checkbox';
+import { GenderSelect } from '@/components/gender/gender-select';
 import { LoadingSpinner } from '@/components/feedback/loading-spinner';
 import { ProvinceWardSelect } from '@/features/administrative-units/components/province-ward-select';
-import { ROOMMATE_GENDER_OPTIONS } from '../../constants/roommate.constants';
+import { isValidGender } from '@/types/gender';
 import { useRoommateProfileForm } from '../../hooks/use-roommate-profile-form';
 import { RoommateLifestyleSelector } from './roommate-lifestyle-selector';
 
@@ -40,11 +40,6 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
     );
   }
 
-  const genderOptions = ROOMMATE_GENDER_OPTIONS.map((opt) => ({
-    value: opt.value === 'all' ? '' : opt.value,
-    label: t(opt.labelKey),
-  }));
-
   const handleLocationChange = (val: { province: string; ward: string }) => {
     setValue('preferredProvince', val.province || null);
     setValue('preferredDistrict', val.ward || null);
@@ -73,11 +68,10 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
         <h3 className="text-base font-bold text-rentify-text-primary">{t('profile.demographicsTitle')}</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <SelectDropdown
-            label={t('profile.genderLabel')}
-            value={watch('gender') || ''}
-            options={genderOptions}
-            onChange={(e) => setValue('gender', (e.target.value as 'male' | 'female' | 'other') || null)}
+          <GenderSelect
+            kind="person"
+            value={watch('gender') ?? ''}
+            onChange={(val) => setValue('gender', isValidGender(val) ? val : null)}
           />
 
           <NumberInput

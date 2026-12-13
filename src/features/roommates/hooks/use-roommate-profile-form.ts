@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { isValidGender } from '@/types/gender';
 import { roommateProfileSchema, type RoommateProfileFormData } from '../forms/roommate-profile.schema';
 import { useMyRoommateProfileQuery } from './use-my-roommate-profile-query';
 import { useSaveRoommateProfileMutation } from './use-save-roommate-profile-mutation';
@@ -44,7 +45,7 @@ export const useRoommateProfileForm = (onSuccessCallback?: () => void) => {
       form.reset({
         isVisible: profile.isVisible,
         bio: profile.bio ?? '',
-        gender: (profile.gender as 'male' | 'female' | 'other') ?? null,
+        gender: isValidGender(profile.gender) ? profile.gender : null,
         birthYear: profile.birthYear,
         occupation: profile.occupation ?? '',
         preferredProvince: profile.preferredProvince ?? '',
@@ -70,7 +71,7 @@ export const useRoommateProfileForm = (onSuccessCallback?: () => void) => {
     saveMutation.mutate({
       isVisible: data.isVisible,
       bio: data.bio?.trim() || null,
-      gender: data.gender && ['male', 'female', 'other'].includes(data.gender) ? data.gender : null,
+      gender: isValidGender(data.gender) ? data.gender : null,
       birthYear: data.birthYear ? Number(data.birthYear) : null,
       occupation: data.occupation?.trim() || null,
       preferredProvince: data.preferredProvince?.trim() || null,

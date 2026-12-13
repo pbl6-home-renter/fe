@@ -1,3 +1,5 @@
+import type { Gender } from '@/types/gender';
+
 export interface RoommateLifestyle {
   cleanAndTidy?: boolean;
   earlyBird?: boolean;
@@ -13,7 +15,7 @@ export interface MyRoommateProfileDto {
   tenantId: string;
   isVisible: boolean;
   bio: string | null;
-  gender: 'male' | 'female' | 'other' | string | null;
+  gender: Gender | string | null;
   birthYear: number | null;
   occupation: string | null;
   preferredProvince: string | null;

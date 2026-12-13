@@ -5,10 +5,9 @@ import { SlidersHorizontal } from 'lucide-react';
 import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { NumberInput } from '@/components/ui/number-input';
-import { SelectDropdown } from '@/components/ui/select-dropdown';
+import { GenderSelect } from '@/components/gender/gender-select';
 import { ProvinceWardSelect } from '@/features/administrative-units/components/province-ward-select';
 import { ROUTES } from '@/config/routes.config';
-import { GENDER_POLICY_OPTIONS } from '@/features/rooms/constants/room.constants';
 
 export interface TenantFilterModalProps {
   open: boolean;
@@ -17,6 +16,7 @@ export interface TenantFilterModalProps {
 
 export const TenantFilterModal = ({ open, onClose }: TenantFilterModalProps) => {
   const { t } = useTranslation('rooms');
+  const { t: tCommon } = useTranslation('common');
   const navigate = useNavigate();
 
   const [province, setProvince] = useState('');
@@ -24,14 +24,6 @@ export const TenantFilterModal = ({ open, onClose }: TenantFilterModalProps) => 
   const [minPrice, setMinPrice] = useState<number | null>(null);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [genderPolicy, setGenderPolicy] = useState('');
-
-  const genderOptions = [
-    { value: '', label: t('search.allGenders') },
-    ...GENDER_POLICY_OPTIONS.map((opt) => ({
-      value: opt.value,
-      label: t(opt.labelKey),
-    })),
-  ];
 
   const handleApply = () => {
     onClose();
@@ -124,13 +116,19 @@ export const TenantFilterModal = ({ open, onClose }: TenantFilterModalProps) => 
           </div>
         </div>
 
-        {/* Giới tính */}
+        {/* Đối tượng thuê */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-rentify-text-rentify-primary">{t('search.genderPolicyLabel')}</label>
-          <SelectDropdown
+          <label className="text-xs font-bold text-rentify-text-primary block">
+            {tCommon('gender.roomPolicyLabel')}
+          </label>
+          <GenderSelect
+            kind="roomPolicy"
+            includeAll
+            variant="segmented"
             value={genderPolicy}
-            options={genderOptions}
-            onChange={(e) => setGenderPolicy(e.target.value)}
+            onChange={setGenderPolicy}
+            className="w-full flex"
+            itemClassName="flex-1 justify-center py-2"
           />
         </div>
       </div>

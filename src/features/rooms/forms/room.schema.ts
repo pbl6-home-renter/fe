@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { GenderPolicy } from '../enums/gender-policy.enum';
+import { GenderPolicy } from '@/types/gender';
 
 export const roomCreateSchema = z.object({
   buildingId: z.string().uuid(),
