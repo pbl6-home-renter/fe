@@ -60,7 +60,7 @@ export const useContractListColumns = () => {
         size: 150,
         meta: { label: t('columns.rentPrice'), align: 'right' },
         cell: ({ row }) => (
-          <span className="font-semibold text-rentify-text-primary tabular-nums">
+          <span className="whitespace-nowrap font-semibold text-rentify-text-primary tabular-nums">
             {formatVnd(row.original.rentPrice)}
           </span>
         ),
@@ -71,7 +71,7 @@ export const useContractListColumns = () => {
         size: 210,
         meta: { label: t('columns.period') },
         cell: ({ row }) => (
-          <span className="text-xs text-rentify-text-secondary tabular-nums">
+          <span className="whitespace-nowrap text-xs text-rentify-text-secondary tabular-nums">
             {formatDate(row.original.startDate)} – {formatDate(row.original.endDate)}
           </span>
         ),
@@ -79,7 +79,8 @@ export const useContractListColumns = () => {
       {
         accessorKey: 'status',
         header: t('columns.status'),
-        size: 140,
+        size: 160,
+        minSize: 150,
         meta: { label: t('columns.status') },
         cell: ({ row }) => <ContractStatusBadge status={row.original.status} />,
       },

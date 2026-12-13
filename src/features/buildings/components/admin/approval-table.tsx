@@ -88,8 +88,8 @@ export const ApprovalTable = ({
         size: 170,
         meta: { label: t('admin.colDocuments') },
         cell: ({ row }) => (
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface-container-low px-2.5 py-1 text-xs font-medium">
-            <FileCheck2 className="h-3.5 w-3.5 text-rentify-primary" />
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-surface-container-low px-2.5 py-1 text-xs font-medium">
+            <FileCheck2 className="h-3.5 w-3.5 shrink-0 text-rentify-primary" />
             {t('admin.docsCount', { count: row.original.documentsCount })}
           </span>
         ),

@@ -23,19 +23,19 @@ export const ContractStatusBadge = ({ status, variant = 'pill', className }: Con
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border',
+          'inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold border',
           config.pillClass,
           className,
         )}
       >
-        <span className={cn('w-1.5 h-1.5 rounded-full', config.dotClass)} />
+        <span className={cn('w-1.5 h-1.5 rounded-full shrink-0', config.dotClass)} />
         <span>{label}</span>
       </span>
     );
   }
 
   return (
-    <div className={cn('inline-flex items-center gap-2', className)}>
+    <div className={cn('inline-flex items-center gap-2 whitespace-nowrap', className)}>
       <span className={cn('w-[7px] h-[7px] rounded-full shrink-0', config.dotClass)} />
       <span className="text-xs font-medium text-rentify-text-primary">{label}</span>
     </div>

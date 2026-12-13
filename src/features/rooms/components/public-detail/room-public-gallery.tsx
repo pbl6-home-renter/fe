@@ -29,17 +29,17 @@ export const RoomPublicGallery = ({
 
         <div className="absolute top-4 left-4">
           {isMyRentedRoom ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rentify-surface/90 backdrop-blur-md border border-rentify-primary/30 text-rentify-primary shadow-xs">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold bg-rentify-surface/90 backdrop-blur-md border border-rentify-primary/30 text-rentify-primary shadow-xs">
               <span className="h-2 w-2 rounded-full bg-rentify-primary" />
               <span>{t('tenantRoom.activeRent')}</span>
             </span>
           ) : roomStatus === 'occupied' ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rentify-surface/90 backdrop-blur-md border border-rentify-divider text-rentify-text-secondary shadow-xs">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold bg-rentify-surface/90 backdrop-blur-md border border-rentify-divider text-rentify-text-secondary shadow-xs">
               <span className="h-2 w-2 rounded-full bg-rentify-text-muted" />
               <span>{t('status.occupied')}</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rentify-surface/90 backdrop-blur-md border border-rentify-success/30 text-rentify-success shadow-xs">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold bg-rentify-surface/90 backdrop-blur-md border border-rentify-success/30 text-rentify-success shadow-xs">
               <CheckCircle2 className="h-4 w-4 text-rentify-success" />
               <span>{t('search.availableBadge')}</span>
             </span>
