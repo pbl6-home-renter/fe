@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Ban, Calendar, CheckCircle2, DoorOpen, Send, User } from 'lucide-react';
+import { Ban, Calendar, DoorOpen, Send, User } from 'lucide-react';
 import { BackLink } from '@/components/ui/back-link';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/config/routes.config';
@@ -11,11 +11,10 @@ import { InvoiceStatusBadge } from './invoice-status-badge';
 export interface InvoiceDetailHeaderProps {
   invoice: InvoiceDetailDto;
   onIssue?: () => void;
-  onMarkPaid?: () => void;
   onCancel?: () => void;
 }
 
-export const InvoiceDetailHeader = ({ invoice, onIssue, onMarkPaid, onCancel }: InvoiceDetailHeaderProps) => {
+export const InvoiceDetailHeader = ({ invoice, onIssue, onCancel }: InvoiceDetailHeaderProps) => {
   const { t } = useTranslation('invoices');
 
   const isPending = invoice.invoiceStatus === InvoiceStatus.PENDING;
@@ -60,12 +59,6 @@ export const InvoiceDetailHeader = ({ invoice, onIssue, onMarkPaid, onCancel }: 
             <Button type="button" variant="primary" onClick={onIssue} className="gap-2">
               <Send className="h-4 w-4" aria-hidden="true" />
               <span>{t('actions.issueOne')}</span>
-            </Button>
-          )}
-          {isIssued && onMarkPaid && (
-            <Button type="button" variant="primary" onClick={onMarkPaid} className="gap-2">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              <span>{t('actions.markPaid')}</span>
             </Button>
           )}
           {isIssued && onCancel && (

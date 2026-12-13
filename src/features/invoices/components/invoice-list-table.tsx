@@ -36,7 +36,6 @@ export interface InvoiceListTableProps {
   onStatusChange: (status: string) => void;
   selectedInvoiceCount: number;
   onOpenIssueDialog: () => void;
-  onMarkPaid?: (invoice: InvoiceListItemDto) => void;
   isReadOnly?: boolean;
   isFiltered: boolean;
   onClearFilters: () => void;
@@ -49,8 +48,10 @@ export interface InvoiceListTableProps {
 export const InvoiceListTable = (props: InvoiceListTableProps) => {
   const { t } = useTranslation('invoices');
   const navigate = useNavigate();
+  const hasSelectableInvoices =
+    !props.isReadOnly && props.invoices.some((invoice) => invoice.invoiceStatus === InvoiceStatus.PENDING);
   const columns = useInvoiceListColumns({
-    onMarkPaid: props.isReadOnly ? undefined : props.onMarkPaid,
+    showSelectionColumn: hasSelectableInvoices,
   });
 
   const table = useDataTable({
@@ -147,9 +148,9 @@ export const InvoiceListTable = (props: InvoiceListTableProps) => {
       renderMobileRow={(row) => (
         <InvoiceListMobileRow
           invoice={row.original}
+          canSelect={row.getCanSelect()}
           isSelected={row.getIsSelected()}
           onToggleSelected={(checked) => row.toggleSelected(checked)}
-          onMarkPaid={!props.isReadOnly && props.onMarkPaid ? () => props.onMarkPaid?.(row.original) : undefined}
         />
       )}
     />

@@ -50,7 +50,4 @@ export const invoicesApi = {
 
   getCancelRequest: (invoiceId: string, requestId: string): Promise<InvoiceCancelOperationDto> =>
     http.get<InvoiceCancelOperationDto>(`/invoices/${invoiceId}/cancel-requests/${requestId}`),
-
-  markInvoicePaid: (invoiceId: string): Promise<InvoiceDetailDto> =>
-    http.post<InvoiceDetailDto>(`/invoices/${invoiceId}/mark-paid`),
 };
