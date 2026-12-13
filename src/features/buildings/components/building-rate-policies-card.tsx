@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Zap, Droplets, Wifi } from 'lucide-react';
+import { formatVnd } from '@/lib/utils/format';
 import type { BuildingRatePolicyDto } from '../types/building.dto';
 
 interface BuildingRatePoliciesCardProps {
@@ -34,10 +35,10 @@ export const BuildingRatePoliciesCard = ({ ratePolicies }: BuildingRatePoliciesC
                 <Zap className="w-4 h-4 text-rentify-warning" />
               </div>
               <div className="flex items-baseline gap-1 mt-1">
-                <span className="text-2xl font-bold text-rentify-text-primary">
-                  {policy.unitPrice ? policy.unitPrice.toLocaleString('vi-VN') : '0'}
+                <span className="text-2xl font-bold text-rentify-text-primary tabular-nums">
+                  {formatVnd(policy.unitPrice)}
                 </span>
-                <span className="text-xs text-rentify-text-secondary">đ / {policy.unit}</span>
+                <span className="text-xs text-rentify-text-secondary">/ {policy.unit}</span>
               </div>
               <span className="text-xs text-rentify-text-secondary">{policy.category || policy.rateKind}</span>
             </div>

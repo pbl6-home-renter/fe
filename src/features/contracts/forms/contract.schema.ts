@@ -10,8 +10,8 @@ export const contractCreateSchema = z
       .trim()
       .min(1, 'validations.tenantPhoneRequired')
       .regex(/^(0[0-9]{9}|\+84[0-9]{9})$/, 'validations.tenantPhoneInvalid'),
-    rentPrice: z.number().min(0, 'validations.rentPriceMin'),
-    depositAmount: z.number().min(0, 'validations.depositAmountMin'),
+    rentPrice: z.number({ error: 'validations.rentPriceRequired' }).min(0, 'validations.rentPriceMin'),
+    depositAmount: z.number({ error: 'validations.depositAmountRequired' }).min(0, 'validations.depositAmountMin'),
     startDate: z.string().min(1, 'validations.startDateRequired'),
     endDate: z.string().min(1, 'validations.endDateRequired'),
     vehicleCount: z.number().int().min(0, 'validations.vehicleCountMin').nullable().optional(),

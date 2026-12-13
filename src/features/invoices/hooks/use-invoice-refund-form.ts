@@ -6,7 +6,7 @@ import { createInvoiceRefundSchema, type InvoiceRefundFormData } from '../forms/
 import { useRecordInvoiceRefundMutation } from './use-record-invoice-refund-mutation';
 
 const DEFAULT_VALUES: InvoiceRefundFormData = {
-  amount: '',
+  amount: null,
   reason: '',
 };
 
@@ -46,7 +46,8 @@ export const useInvoiceRefundForm = ({ invoiceId, maxExcessAmount, onSuccess }: 
   }, [form]);
 
   const onSubmit = form.handleSubmit((values) => {
-    const trimmedAmount = values.amount.trim();
+    if (values.amount === null) return;
+    const trimmedAmount = String(values.amount);
     const trimmedReason = values.reason.trim();
     const fingerprint = JSON.stringify({ invoiceId, amount: trimmedAmount, reason: trimmedReason });
 

@@ -6,7 +6,7 @@ import { manualAdjustmentSchema, type ManualAdjustmentFormData } from '../forms/
 import { useRecordManualAdjustmentMutation } from './use-record-manual-adjustment-mutation';
 
 const DEFAULT_VALUES: ManualAdjustmentFormData = {
-  delta: '',
+  delta: null,
   reason: '',
 };
 
@@ -44,9 +44,9 @@ export const useManualAdjustmentForm = ({ invoiceId, receiptId, onSuccess }: Use
   }, [form]);
 
   const onSubmit = form.handleSubmit((values) => {
-    if (!receiptId) return;
+    if (!receiptId || values.delta === null) return;
 
-    const trimmedDelta = values.delta.trim();
+    const trimmedDelta = String(values.delta);
     const trimmedReason = values.reason.trim();
     const fingerprint = JSON.stringify({ receiptId, delta: trimmedDelta, reason: trimmedReason });
 

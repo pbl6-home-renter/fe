@@ -89,14 +89,17 @@
     "occupationLabel": "Nghề nghiệp / Trường học",
     "occupationPlaceholder": "Ví dụ: Sinh viên Bách Khoa, Kỹ sư phần mềm...",
     "preferencesTitle": "Khu vực & Ngân sách mong muốn",
-    "budgetMinLabel": "Ngân sách tối thiểu (đ/tháng)",
-    "budgetMaxLabel": "Ngân sách tối đa (đ/tháng)",
+    "budgetMinLabel": "Ngân sách tối thiểu",
+    "budgetMaxLabel": "Ngân sách tối đa",
     "moveInDateLabel": "Ngày dự kiến chuyển vào",
     "bioTitle": "Mô tả bản thân & Tiêu chí bạn cùng phòng",
     "bioPlaceholder": "Chia sẻ ngắn gọn về sở thích, tính cách hoặc mong muốn của bạn đối với người bạn cùng phòng lý tưởng...",
     "lifestyleTitle": "Thói quen sinh hoạt",
     "saveAction": "Lưu hồ sơ",
     "saving": "Đang lưu...",
-    "saveSuccess": "Đã lưu hồ sơ tìm bạn ở ghép thành công!"
+    "saveSuccess": "Đã lưu hồ sơ tìm bạn ở ghép thành công!",
+    "errors": {
+      "birthYearInvalid": "Năm sinh không hợp lệ"
+    }
   }
 }

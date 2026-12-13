@@ -12,8 +12,8 @@ export const roomCreateSchema = z.object({
     .refine((val) => !isNaN(Number(val)) && Number(val) > 0, {
       message: 'errors.areaPositive',
     }),
-  rentPrice: z.number().min(0, 'errors.rentPriceMin'),
-  depositAmount: z.number().min(0, 'errors.depositAmountMin'),
+  rentPrice: z.number({ error: 'errors.rentPriceRequired' }).min(0, 'errors.rentPriceMin'),
+  depositAmount: z.number({ error: 'errors.depositAmountRequired' }).min(0, 'errors.depositAmountMin'),
   genderPolicy: z.enum([GenderPolicy.ANY, GenderPolicy.MALE, GenderPolicy.FEMALE]),
   maxOccupancy: z.number().int('errors.maxOccupancyInt').min(1, 'errors.maxOccupancyMin').optional().nullable(),
   amenities: z
@@ -33,7 +33,7 @@ export type RoomCreateFormData = z.infer<typeof roomCreateSchema>;
 
 export const roomUpdateSchema = z.object({
   name: z.string().trim().min(1, 'errors.nameRequired').max(254, 'errors.nameMax').optional(),
-  rentPrice: z.number().min(0, 'errors.rentPriceMin').optional(),
+  rentPrice: z.number({ error: 'errors.rentPriceRequired' }).min(0, 'errors.rentPriceMin').optional(),
   area: z
     .string()
     .trim()

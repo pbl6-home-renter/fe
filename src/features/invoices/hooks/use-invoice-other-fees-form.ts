@@ -28,7 +28,10 @@ export const useInvoiceOtherFeesForm = ({
   const form = useForm<InvoiceOtherFeesFormData>({
     resolver: zodResolver(invoiceOtherFeesSchema),
     defaultValues: {
-      otherFees: initialFees,
+      otherFees: initialFees.map((fee) => ({
+        name: fee.name,
+        amount: Number.isFinite(Number(fee.amount)) ? Number(fee.amount) : null,
+      })),
       note: initialNote ?? '',
     },
     mode: 'onTouched',
@@ -45,7 +48,10 @@ export const useInvoiceOtherFeesForm = ({
 
     if (wasJustOpened) {
       form.reset({
-        otherFees: initialFees.map((fee) => ({ name: fee.name, amount: fee.amount })),
+        otherFees: initialFees.map((fee) => ({
+          name: fee.name,
+          amount: Number.isFinite(Number(fee.amount)) ? Number(fee.amount) : null,
+        })),
         note: initialNote ?? '',
       });
     }
@@ -53,7 +59,7 @@ export const useInvoiceOtherFeesForm = ({
 
   const handleAddFee = () => {
     setHasTotalNegativeError(false);
-    append({ name: '', amount: '' });
+    append({ name: '', amount: null });
   };
 
   const handleRemoveFee = (index: number) => {
@@ -71,7 +77,7 @@ export const useInvoiceOtherFeesForm = ({
         payload: {
           otherFees: values.otherFees.map((fee) => ({
             name: fee.name.trim(),
-            amount: fee.amount.trim(),
+            amount: String(fee.amount ?? 0),
           })),
           note: trimmedNote || null,
         },

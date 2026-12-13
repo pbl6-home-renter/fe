@@ -1,14 +1,20 @@
 import { z } from 'zod';
 
-const SIGNED_VND_NON_ZERO_PATTERN = /^-?[1-9]\d*$/;
 const REASON_MAX_LENGTH = 500;
 
 export const manualAdjustmentSchema = z.object({
   delta: z
-    .string()
-    .trim()
-    .min(1, 'validations.adjustmentDeltaRequired')
-    .regex(SIGNED_VND_NON_ZERO_PATTERN, 'validations.adjustmentDeltaInvalid'),
+    .number()
+    .nullable()
+    .superRefine((val, ctx) => {
+      if (val === null) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'validations.adjustmentDeltaRequired' });
+        return;
+      }
+      if (!Number.isSafeInteger(val) || val === 0) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'validations.adjustmentDeltaInvalid' });
+      }
+    }),
   reason: z
     .string()
     .trim()

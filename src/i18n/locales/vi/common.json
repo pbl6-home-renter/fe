@@ -315,5 +315,9 @@
       "male": "Chỉ nam",
       "female": "Chỉ nữ"
     }
+  },
+  "currency": {
+    "vnd": "đ",
+    "vndPerMonth": "đ/tháng"
   }
 }

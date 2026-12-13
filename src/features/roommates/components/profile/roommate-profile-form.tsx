@@ -5,11 +5,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { NumberInput } from '@/components/ui/number-input';
+import { FormMoneyInput } from '@/components/ui/money-input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { GenderSelect } from '@/components/gender/gender-select';
 import { LoadingSpinner } from '@/components/feedback/loading-spinner';
 import { ProvinceWardSelect } from '@/features/administrative-units/components/province-ward-select';
 import { formatAreaLabel } from '@/features/administrative-units/utils/format-area-label';
+import { getFieldError } from '@/lib/form';
 import { isValidGender } from '@/types/gender';
 import { useRoommateProfileForm } from '../../hooks/use-roommate-profile-form';
 import { RoommateLifestyleSelector } from './roommate-lifestyle-selector';
@@ -78,8 +80,11 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
           <NumberInput
             label={t('profile.birthYearLabel')}
             value={watch('birthYear') ?? null}
-            onChangeValue={(val) => setValue('birthYear', val ?? null)}
+            onChangeValue={(val) => setValue('birthYear', val ?? null, { shouldValidate: true })}
+            grouping={false}
+            maxLength={4}
             placeholder="2000"
+            error={getFieldError(errors.birthYear, t)}
           />
 
           <Input
@@ -98,18 +103,20 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
         <ProvinceWardSelect province={preferredProvince} ward={preferredDistrict} onChange={handleLocationChange} />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-          <NumberInput
+          <FormMoneyInput
+            control={form.control}
+            name="budgetMin"
             label={t('profile.budgetMinLabel')}
-            value={watch('budgetMin') ?? null}
-            onChangeValue={(val) => setValue('budgetMin', val ?? null)}
-            placeholder="2000000"
+            perMonth
+            placeholder="2.000.000"
           />
 
-          <NumberInput
+          <FormMoneyInput
+            control={form.control}
+            name="budgetMax"
             label={t('profile.budgetMaxLabel')}
-            value={watch('budgetMax') ?? null}
-            onChangeValue={(val) => setValue('budgetMax', val ?? null)}
-            placeholder="4000000"
+            perMonth
+            placeholder="4.000.000"
           />
 
           <Input type="date" label={t('profile.moveInDateLabel')} {...register('moveInOn')} />

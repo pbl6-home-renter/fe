@@ -10,7 +10,7 @@ import { useRecordManualReceiptMutation } from './use-record-manual-receipt-muta
 
 const DEFAULT_VALUES: ManualReceiptFormData = {
   method: PaymentReceiptMethod.CASH,
-  amount: '',
+  amount: null,
   note: '',
   acknowledgedOutsideSepay: false,
 };
@@ -72,7 +72,8 @@ export const useManualReceiptForm = (invoiceId: string) => {
   );
 
   const onSubmit = form.handleSubmit((values) => {
-    const trimmedAmount = values.amount.trim();
+    if (values.amount === null) return;
+    const trimmedAmount = String(values.amount);
     const trimmedNote = values.note.trim();
     const isExternal = values.method === PaymentReceiptMethod.EXTERNAL_TRANSFER;
 

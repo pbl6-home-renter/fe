@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { SlidersHorizontal } from 'lucide-react';
 import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { NumberInput } from '@/components/ui/number-input';
+import { MoneyInput } from '@/components/ui/money-input';
 import { GenderSelect } from '@/components/gender/gender-select';
 import { ProvinceWardSelect } from '@/features/administrative-units/components/province-ward-select';
 import { ROUTES } from '@/config/routes.config';
@@ -85,23 +85,21 @@ export const TenantFilterModal = ({ open, onClose }: TenantFilterModalProps) => 
 
         {/* Price range */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-rentify-text-primary">
-            {t('search.priceRange')} ({t('search.priceUnit')})
-          </label>
+          <label className="text-xs font-bold text-rentify-text-primary">{t('search.priceRange')}</label>
           <div className="grid grid-cols-2 gap-3">
-            <NumberInput
+            <MoneyInput
               label={t('search.fromPrice')}
               value={minPrice}
-              min={0}
-              step={500000}
-              onChangeValue={(val) => setMinPrice(val ?? null)}
+              perMonth
+              placeholder="2.000.000"
+              onChangeValue={setMinPrice}
             />
-            <NumberInput
+            <MoneyInput
               label={t('search.toPrice')}
               value={maxPrice}
-              min={0}
-              step={500000}
-              onChangeValue={(val) => setMaxPrice(val ?? null)}
+              perMonth
+              placeholder="5.000.000"
+              onChangeValue={setMaxPrice}
             />
           </div>
         </div>

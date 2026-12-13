@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { FormField } from '@/components/ui/form-field';
-import { Input } from '@/components/ui/input';
+import { FormMoneyInput } from '@/components/ui/money-input';
 import { Textarea } from '@/components/ui/textarea';
 import { getFieldError } from '@/lib/form';
 import { formatVnd } from '@/lib/utils/format';
@@ -67,13 +67,13 @@ export const InvoiceRefundDialog = ({ open, invoiceId, maxExcessAmount, onClose 
           helperText={t('payment.refundDialog.amountHint', { max: formatVnd(String(maxExcessAmount)) })}
           error={getFieldError(errors.amount, t)}
         >
-          <Input
+          <FormMoneyInput
+            control={form.control}
+            name="amount"
             id="invoice-refund-amount"
-            inputMode="numeric"
             placeholder={t('payment.refundDialog.amountPlaceholder')}
             disabled={isSubmitting}
-            className="tabular-nums"
-            {...register('amount')}
+            hideError
           />
         </FormField>
 

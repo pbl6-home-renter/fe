@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { UseFormReturn } from 'react-hook-form';
 import { Input } from '@/components/ui/input';
+import { FormMoneyInput } from '@/components/ui/money-input';
 import { SelectDropdown } from '@/components/ui/select-dropdown';
 import { useContractCreateRoomOptions } from '../hooks/use-contract-create-room-options';
 import { getFieldError } from '@/lib/form';
@@ -83,24 +84,21 @@ export const ContractCreateFormFields = ({ form }: ContractCreateFormFieldsProps
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Input
+        <FormMoneyInput
+          control={form.control}
+          name="rentPrice"
           label={t('form.rentPrice')}
-          type="number"
-          min={0}
-          step={50000}
+          perMonth
           required
           error={getFieldError(errors.rentPrice, t)}
-          {...register('rentPrice', { valueAsNumber: true })}
         />
 
-        <Input
+        <FormMoneyInput
+          control={form.control}
+          name="depositAmount"
           label={t('form.depositAmount')}
-          type="number"
-          min={0}
-          step={50000}
           required
           error={getFieldError(errors.depositAmount, t)}
-          {...register('depositAmount', { valueAsNumber: true })}
         />
       </div>
 

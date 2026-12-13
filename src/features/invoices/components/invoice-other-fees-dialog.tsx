@@ -6,6 +6,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { FormField } from '@/components/ui/form-field';
 import { IconButton } from '@/components/ui/icon-button';
 import { Input } from '@/components/ui/input';
+import { FormMoneyInput } from '@/components/ui/money-input';
 import { Textarea } from '@/components/ui/textarea';
 import { getFieldError } from '@/lib/form';
 import { INVOICE_MAX_OTHER_FEES } from '../constants/invoices.constants';
@@ -100,12 +101,14 @@ const OtherFeesDialogBody = ({
                     helperText={t('otherFeesDialog.feeAmountHelper')}
                     error={getFieldError(errors.otherFees?.[index]?.amount, t)}
                   >
-                    <Input
+                    <FormMoneyInput
+                      control={form.control}
+                      name={`otherFees.${index}.amount`}
                       id={`other-fee-amount-${index}`}
-                      className="tabular-nums"
+                      allowNegative
                       placeholder={t('otherFeesDialog.feeAmountPlaceholder')}
                       disabled={isSubmitting}
-                      {...register(`otherFees.${index}.amount`)}
+                      hideError
                     />
                   </FormField>
                 </div>

@@ -46,7 +46,7 @@
     "nameRequired": "Tên dịch vụ không được để trống",
     "kindLabel": "Cách tính",
     "unitLabel": "Đơn vị tính",
-    "priceLabel": "Đơn giá (VNĐ)",
+    "priceLabel": "Đơn giá",
     "priceInvalid": "Đơn giá không hợp lệ",
     "tieredNotice": "Biểu giá bậc thang sẽ áp dụng theo cấu hình bậc hiện hữu của tòa nhà.",
     "editPolicyTitle": "Chỉnh sửa biểu giá dịch vụ",

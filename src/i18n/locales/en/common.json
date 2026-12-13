@@ -315,5 +315,9 @@
       "male": "Male only",
       "female": "Female only"
     }
+  },
+  "currency": {
+    "vnd": "đ",
+    "vndPerMonth": "đ/month"
   }
 }

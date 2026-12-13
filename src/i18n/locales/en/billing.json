@@ -46,7 +46,7 @@
     "nameRequired": "Service name is required",
     "kindLabel": "Calculation method",
     "unitLabel": "Billing unit",
-    "priceLabel": "Unit price (VND)",
+    "priceLabel": "Unit price",
     "priceInvalid": "Invalid unit price",
     "tieredNotice": "Tiered pricing applies based on existing building tiers.",
     "editPolicyTitle": "Edit Service Rate Policy",
