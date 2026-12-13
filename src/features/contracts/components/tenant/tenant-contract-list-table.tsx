@@ -159,7 +159,11 @@ export const TenantContractListTable = (props: TenantContractListTableProps) => 
           }
         />
       }
-      onRowClick={(contract) => navigate(ROUTES.TENANT.CONTRACT_DETAIL(contract.id))}
+      onRowClick={(contract) =>
+        navigate(ROUTES.TENANT.CONTRACT_DETAIL(contract.id), {
+          state: { roomName: contract.roomName, buildingName: contract.buildingName },
+        })
+      }
       renderMobileRow={(row) => (
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-2">

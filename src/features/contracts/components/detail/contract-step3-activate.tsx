@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, FileSignature, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { useContractActivateStep } from '../../hooks/use-contract-activate-step';
 import { ContractActivateDialog } from './contract-activate-dialog';
+import { ContractSignedPreviewDialog } from './contract-signed-preview-dialog';
 import type { ContractDetailDto } from '../../types/contract.dto';
 
 interface ContractStep3ActivateProps {
@@ -14,6 +16,7 @@ interface ContractStep3ActivateProps {
 export const ContractStep3Activate = ({ contract, onRefresh }: ContractStep3ActivateProps) => {
   const { t } = useTranslation('contracts');
   const { isLocked } = useAuth();
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const {
     signedMediaId,
     isActivateDialogOpen,
@@ -50,15 +53,14 @@ export const ContractStep3Activate = ({ contract, onRefresh }: ContractStep3Acti
             {t('detail.step3ActiveNotice')}
           </p>
           {signedMediaId && signedPdfObject.src && (
-            <a
-              href={signedPdfObject.src}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() => setIsPreviewOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-xl border border-rentify-divider bg-rentify-surface px-3 py-2 text-xs font-semibold text-rentify-text-primary transition-colors hover:border-rentify-primary"
             >
               <FileSignature className="h-4 w-4 text-rentify-primary" />
               <span>{t('detail.step3ViewSigned')}</span>
-            </a>
+            </button>
           )}
         </div>
       ) : (
@@ -78,14 +80,13 @@ export const ContractStep3Activate = ({ contract, onRefresh }: ContractStep3Acti
               <CheckCircle2 className="h-4 w-4 shrink-0 text-rentify-success" />
               <span className="flex-1 font-medium">{t('detail.step3UploadSuccess')}</span>
               {signedPdfObject.src && (
-                <a
-                  href={signedPdfObject.src}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setIsPreviewOpen(true)}
                   className="font-semibold underline hover:text-rentify-success"
                 >
                   {t('detail.step3ViewSigned')}
-                </a>
+                </button>
               )}
               {!isLocked && (
                 <Button variant="ghost" size="sm" onClick={() => fileInputRef.current?.click()}>
@@ -135,6 +136,13 @@ export const ContractStep3Activate = ({ contract, onRefresh }: ContractStep3Acti
         onClose={() => setIsActivateDialogOpen(false)}
         onConfirm={handleConfirmActivate}
         isActivating={isActivating}
+      />
+
+      <ContractSignedPreviewDialog
+        open={isPreviewOpen}
+        onClose={() => setIsPreviewOpen(false)}
+        src={signedPdfObject.src}
+        mimeType={signedPdfObject.mimeType}
       />
     </div>
   );

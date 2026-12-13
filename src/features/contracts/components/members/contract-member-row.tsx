@@ -9,7 +9,7 @@ import type { ContractMemberListItemDto } from '../../types/contract-member.dto'
 interface ContractMemberRowProps {
   member: ContractMemberListItemDto;
   isActiveContract: boolean;
-  onLeave: (member: ContractMemberListItemDto) => void;
+  onLeave?: (member: ContractMemberListItemDto) => void;
 }
 
 export const ContractMemberRow = ({ member, isActiveContract, onLeave }: ContractMemberRowProps) => {
@@ -48,7 +48,7 @@ export const ContractMemberRow = ({ member, isActiveContract, onLeave }: Contrac
         </div>
       </div>
 
-      {isActiveContract && (
+      {isActiveContract && onLeave && (
         <Button
           type="button"
           variant="outline"
