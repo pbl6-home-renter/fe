@@ -1,34 +1,30 @@
 import { useTranslation } from 'react-i18next';
-import { Calendar, CheckCircle2, DoorOpen, User } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Calendar, DoorOpen, User } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { formatMonth, formatVnd } from '@/lib/utils/format';
-import { InvoiceStatus } from '../enums/invoice-status.enum';
 import type { InvoiceListItemDto } from '../types/invoices.dto';
 import { InvoiceStatusBadge } from './invoice-status-badge';
 
 export interface InvoiceListMobileRowProps {
   invoice: InvoiceListItemDto;
+  canSelect: boolean;
   isSelected: boolean;
   onToggleSelected: (checked: boolean) => void;
-  onMarkPaid?: () => void;
 }
 
 export const InvoiceListMobileRow = ({
   invoice,
+  canSelect,
   isSelected,
   onToggleSelected,
-  onMarkPaid,
 }: InvoiceListMobileRowProps) => {
   const { t } = useTranslation('invoices');
-  const isPending = invoice.invoiceStatus === InvoiceStatus.PENDING;
-  const isIssued = invoice.invoiceStatus === InvoiceStatus.ISSUED;
 
   return (
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
-          {isPending && (
+          {canSelect && (
             <div onClick={(event) => event.stopPropagation()}>
               <Checkbox
                 aria-label={t('columns.selectRow', { code: invoice.code })}
@@ -62,21 +58,6 @@ export const InvoiceListMobileRow = ({
           {formatVnd(invoice.totalAmount)}
         </span>
       </div>
-
-      {isIssued && onMarkPaid && (
-        <div className="flex justify-end pt-1" onClick={(event) => event.stopPropagation()}>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onMarkPaid}
-            className="gap-1.5 text-rentify-success border-rentify-success/30 hover:bg-rentify-success/10"
-          >
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t('actions.markPaid')}</span>
-          </Button>
-        </div>
-      )}
     </div>
   );
 };

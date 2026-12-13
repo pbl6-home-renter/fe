@@ -2,29 +2,30 @@ import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { ColumnDef } from '@tanstack/react-table';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ROUTES } from '@/config/routes.config';
 import { formatMonth, formatVnd } from '@/lib/utils/format';
-import { InvoiceStatus } from '../enums/invoice-status.enum';
 import type { InvoiceListItemDto } from '../types/invoices.dto';
 import { InvoiceStatusBadge } from '../components/invoice-status-badge';
 
 export interface UseInvoiceListColumnsOptions {
-  onMarkPaid?: (invoice: InvoiceListItemDto) => void;
+  showSelectionColumn?: boolean;
 }
 
 export const useInvoiceListColumns = (
   options: UseInvoiceListColumnsOptions = {},
 ): ColumnDef<InvoiceListItemDto, unknown>[] => {
-  const { onMarkPaid } = options;
+  const { showSelectionColumn = false } = options;
   const { t } = useTranslation('invoices');
   const navigate = useNavigate();
 
-  return useMemo<ColumnDef<InvoiceListItemDto, unknown>[]>(
-    () => [
-      {
+  return useMemo<ColumnDef<InvoiceListItemDto, unknown>[]>(() => {
+    const columns: ColumnDef<InvoiceListItemDto, unknown>[] = [];
+
+    if (showSelectionColumn) {
+      columns.push({
         id: 'select',
         size: 48,
         enableSorting: false,
@@ -33,7 +34,9 @@ export const useInvoiceListColumns = (
         meta: { label: t('columns.select'), pinnable: false, hideable: false },
         header: ({ table }) => {
           const selectableRows = table.getRowModel().rows.filter((row) => row.getCanSelect());
-          const allSelected = selectableRows.length > 0 && selectableRows.every((row) => row.getIsSelected());
+          if (selectableRows.length === 0) return null;
+
+          const allSelected = selectableRows.every((row) => row.getIsSelected());
           const someSelected = selectableRows.some((row) => row.getIsSelected()) && !allSelected;
 
           return (
@@ -42,26 +45,28 @@ export const useInvoiceListColumns = (
                 aria-label={t('columns.selectAllPending')}
                 checked={allSelected}
                 indeterminate={someSelected}
-                disabled={selectableRows.length === 0}
                 onChange={table.getToggleAllPageRowsSelectedHandler()}
               />
             </div>
           );
         },
         cell: ({ row }) => {
-          const isPending = row.original.invoiceStatus === InvoiceStatus.PENDING;
+          if (!row.getCanSelect()) return null;
+
           return (
             <div onClick={(event) => event.stopPropagation()}>
               <Checkbox
                 aria-label={t('columns.selectRow', { code: row.original.code })}
                 checked={row.getIsSelected()}
-                disabled={!isPending}
                 onChange={row.getToggleSelectedHandler()}
               />
             </div>
           );
         },
-      },
+      });
+    }
+
+    columns.push(
       {
         accessorKey: 'code',
         header: t('columns.code'),
@@ -134,39 +139,25 @@ export const useInvoiceListColumns = (
         enableSorting: false,
         enableHiding: false,
         enableResizing: false,
-        size: 270,
+        size: 150,
         meta: { label: t('columns.actions'), align: 'right', pinnable: true, hideable: false },
-        cell: ({ row }) => {
-          const isIssued = row.original.invoiceStatus === InvoiceStatus.ISSUED;
-          return (
-            <div className="flex items-center justify-end gap-1.5" onClick={(event) => event.stopPropagation()}>
-              {isIssued && onMarkPaid && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  className="gap-1 whitespace-nowrap text-rentify-success border-rentify-success/30 hover:bg-rentify-success/10"
-                  onClick={() => onMarkPaid(row.original)}
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t('actions.markPaid')}</span>
-                </Button>
-              )}
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="gap-1.5 whitespace-nowrap text-rentify-primary"
-                onClick={() => navigate(ROUTES.LANDLORD.INVOICE_DETAIL(row.original.id))}
-              >
-                <span>{t('actions.viewDetail')}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Button>
-            </div>
-          );
-        },
+        cell: ({ row }) => (
+          <div className="flex items-center justify-end" onClick={(event) => event.stopPropagation()}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="gap-1.5 whitespace-nowrap text-rentify-primary"
+              onClick={() => navigate(ROUTES.LANDLORD.INVOICE_DETAIL(row.original.id))}
+            >
+              <span>{t('actions.viewDetail')}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+          </div>
+        ),
       },
-    ],
-    [navigate, onMarkPaid, t],
-  );
+    );
+
+    return columns;
+  }, [navigate, showSelectionColumn, t]);
 };

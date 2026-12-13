@@ -143,7 +143,6 @@
     "generate": "Lập hóa đơn",
     "issueSelected": "Phát hành ({{count}})",
     "issueOne": "Phát hành hóa đơn",
-    "markPaid": "Xác nhận đã thu",
     "editOtherFees": "Sửa phí khác",
     "cancelInvoice": "Hủy hóa đơn",
     "regeneratePeriod": "Lập lại hóa đơn kỳ này",
@@ -294,14 +293,6 @@
     "checkStatus": "Kiểm tra trạng thái",
     "failedFallback": "Không thể hoàn tất hủy hóa đơn. Vui lòng thử lại sau."
   },
-  "markPaidDialog": {
-    "title": "Đánh dấu đã thu hóa đơn {{code}}?",
-    "description": "Xác nhận bạn đã nhận đủ tiền hóa đơn này ngoài ứng dụng.",
-    "descriptionWithAmount": "Xác nhận bạn đã nhận đủ {{amount}} cho hóa đơn này ngoài ứng dụng.",
-    "warningTitle": "Lưu ý",
-    "warningDescription": "Sau khi đánh dấu Đã thu, hóa đơn sẽ chuyển sang trạng thái hoàn tất và không thể hủy hoặc bỏ đánh dấu.",
-    "confirmButton": "Xác nhận đã thu"
-  },
   "validations": {
     "feeNameRequired": "Nhập nội dung khoản phí.",
     "feeNameMax": "Nội dung không vượt quá 100 ký tự.",
@@ -334,7 +325,6 @@
     "INVOICE_UPDATED": "Đã cập nhật phí khác và ghi chú hóa đơn.",
     "INVOICES_ISSUE_REQUESTED": "Đã xử lý yêu cầu phát hành hóa đơn.",
     "INVOICE_CANCELLED": "Đã hủy hóa đơn.",
-    "INVOICE_MARKED_PAID": "Đã đánh dấu hóa đơn là đã thu.",
     "PAYMENT_MANUAL_RECEIPT_RECORDED": "Đã ghi nhận khoản thu ngoài SePay.",
     "PAYMENT_MANUAL_ADJUSTMENT_RECORDED": "Đã ghi nhận điều chỉnh khoản thu.",
     "PAYMENT_REFUND_RECORDED": "Đã ghi nhận khoản hoàn tiền thừa.",

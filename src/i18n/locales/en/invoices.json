@@ -143,7 +143,6 @@
     "generate": "Generate invoices",
     "issueSelected": "Issue ({{count}})",
     "issueOne": "Issue invoice",
-    "markPaid": "Confirm paid",
     "editOtherFees": "Edit other fees",
     "cancelInvoice": "Cancel invoice",
     "regeneratePeriod": "Regenerate this period",
@@ -294,14 +293,6 @@
     "checkStatus": "Check status",
     "failedFallback": "Could not complete invoice cancellation. Please try again later."
   },
-  "markPaidDialog": {
-    "title": "Mark invoice {{code}} as paid?",
-    "description": "Confirm that you have received full payment for this invoice outside the app.",
-    "descriptionWithAmount": "Confirm that you have received {{amount}} for this invoice outside the app.",
-    "warningTitle": "Notice",
-    "warningDescription": "Once marked as paid, this invoice is finalized and can no longer be voided or unmarked.",
-    "confirmButton": "Confirm paid"
-  },
   "validations": {
     "feeNameRequired": "Enter fee description.",
     "feeNameMax": "Description cannot exceed 100 characters.",
@@ -334,7 +325,6 @@
     "INVOICE_UPDATED": "Invoice fees and note updated.",
     "INVOICES_ISSUE_REQUESTED": "Invoice issue request processed.",
     "INVOICE_CANCELLED": "Invoice has been voided.",
-    "INVOICE_MARKED_PAID": "Invoice has been marked as paid.",
     "PAYMENT_MANUAL_RECEIPT_RECORDED": "Manual receipt recorded.",
     "PAYMENT_MANUAL_ADJUSTMENT_RECORDED": "Manual receipt adjustment recorded.",
     "PAYMENT_REFUND_RECORDED": "Excess refund recorded.",
