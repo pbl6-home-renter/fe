@@ -25,7 +25,7 @@ export const RoomStatusBadge = ({ status, showDotOnly = false, className }: Room
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container-low text-rentify-text-primary',
+        'inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container-low text-rentify-text-primary',
         className,
       )}
     >

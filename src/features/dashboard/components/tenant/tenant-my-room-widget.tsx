@@ -106,7 +106,7 @@ export const TenantMyRoomWidget = ({
           </div>
 
           <div className="absolute bottom-3 left-3">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rentify-surface text-rentify-success shadow-xs border border-rentify-divider">
+            <span className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-rentify-surface text-rentify-success shadow-xs border border-rentify-divider">
               <span className="h-1.5 w-1.5 rounded-full bg-rentify-success" />
               <span>{t('tenantHome.rentingBadge')}</span>
             </span>

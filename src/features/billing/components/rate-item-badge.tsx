@@ -20,7 +20,7 @@ const ICONS: Record<RateType, ReactNode> = {
 export const RateItemBadge = ({ type }: RateItemBadgeProps) => {
   const { t } = useTranslation('billing');
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rentify-text-primary">
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-rentify-text-primary [&>svg]:shrink-0">
       {ICONS[type] ?? ICONS.other}
       <span>{t(`rateTypes.${type}`)}</span>
     </span>

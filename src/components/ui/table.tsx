@@ -64,7 +64,10 @@ export const TableHead = forwardRef<HTMLTableCellElement, ThHTMLAttributes<HTMLT
     <th
       ref={ref}
       scope={scope}
-      className={cn('px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-rentify-text-secondary', className)}
+      className={cn(
+        'px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-rentify-text-secondary whitespace-nowrap',
+        className,
+      )}
       {...props}
     />
   ),

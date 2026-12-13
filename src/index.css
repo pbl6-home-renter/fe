@@ -134,8 +134,16 @@ svg.lucide {
 }
 
 /* Base Body Styles */
-html {
-  scrollbar-gutter: stable;
+/* Cancel react-remove-scroll's body margin compensation so Radix modals lock scrolling
+   without exposing a right-edge strip next to full-bleed headers; compensate inside
+   header's padding box so header controls stay horizontally stationary. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+html body[data-scroll-locked] header {
+  padding-right: var(--removed-body-scroll-bar-size, 0px);
 }
 
 html,

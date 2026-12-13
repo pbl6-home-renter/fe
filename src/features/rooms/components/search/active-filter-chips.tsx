@@ -22,7 +22,7 @@ export const ActiveFilterChips = ({ chips, onClearAll }: ActiveFilterChipsProps)
       {chips.map((chip) => (
         <span
           key={chip.id}
-          className="inline-flex items-center gap-1 pl-3 pr-1 py-1 rounded-full bg-rentify-primary-container text-rentify-primary border border-rentify-primary/20 text-xs font-semibold shrink-0"
+          className="inline-flex items-center gap-1 whitespace-nowrap pl-3 pr-1 py-1 rounded-full bg-rentify-primary-container text-rentify-primary border border-rentify-primary/20 text-xs font-semibold shrink-0"
         >
           <span>{chip.label}</span>
           <button
@@ -43,7 +43,7 @@ export const ActiveFilterChips = ({ chips, onClearAll }: ActiveFilterChipsProps)
         <button
           type="button"
           onClick={onClearAll}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium text-rentify-text-secondary hover:text-rentify-error hover:bg-rentify-error/10 transition-colors shrink-0"
+          className="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium text-rentify-text-secondary hover:text-rentify-error hover:bg-rentify-error/10 transition-colors shrink-0"
         >
           <RotateCcw className="w-3 h-3" />
           <span>{t('search.clearAllFilters')}</span>

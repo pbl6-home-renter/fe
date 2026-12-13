@@ -35,15 +35,15 @@ export const Badge = ({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-sm border transition-colors duration-150 select-none leading-none',
+        'inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-sm border transition-colors duration-150 select-none leading-none whitespace-nowrap',
         variantStyles[effectiveVariant],
         interactive && 'cursor-pointer hover:border-rentify-primary/60',
         className,
       )}
       {...props}
     >
-      {leadingIcon && <span className="shrink-0">{leadingIcon}</span>}
-      <span>{children}</span>
+      {leadingIcon && <span className="inline-flex shrink-0 items-center">{leadingIcon}</span>}
+      {children}
     </span>
   );
 };
