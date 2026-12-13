@@ -58,6 +58,7 @@ export const useMediaObjectUrl = (url: string | null | undefined, options?: { si
 
   return {
     src: mediaId ? objectUrl : (url ?? undefined),
+    mimeType: blob?.type ?? null,
     isLoading: !!mediaId && query.isLoading,
     error: query.error,
     refetch: query.refetch,

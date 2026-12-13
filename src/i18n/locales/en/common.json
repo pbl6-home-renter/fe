@@ -11,6 +11,7 @@
   "closeDialog": "Close dialog",
   "dialogTitle": "Dialog",
   "imagePreview": "Image preview",
+  "imageLoadError": "Unable to display this image.",
   "download": "Download",
   "selectPlaceholder": "Select an option...",
   "userMenu": "User menu",
