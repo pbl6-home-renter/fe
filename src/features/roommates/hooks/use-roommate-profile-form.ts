@@ -68,19 +68,28 @@ export const useRoommateProfileForm = (onSuccessCallback?: () => void) => {
   }, [profile, form]);
 
   const onSubmit = form.handleSubmit((data) => {
+    const bio = data.bio?.trim();
+    const occupation = data.occupation?.trim();
+    const preferredProvince = data.preferredProvince?.trim();
+    const preferredDistrict = data.preferredDistrict?.trim();
+    const preferredArea = data.preferredArea?.trim();
+    const moveInOn = data.moveInOn?.trim();
+
+    // Omit empty optional fields instead of sending `null` because BE `@Type(() => Number)`
+    // coerces `null` to `0`, failing `@Min(1900)` on `birthYear` and budget range checks.
     saveMutation.mutate({
       isVisible: data.isVisible,
-      bio: data.bio?.trim() || null,
-      gender: isValidGender(data.gender) ? data.gender : null,
-      birthYear: data.birthYear ? Number(data.birthYear) : null,
-      occupation: data.occupation?.trim() || null,
-      preferredProvince: data.preferredProvince?.trim() || null,
-      preferredDistrict: data.preferredDistrict?.trim() || null,
-      preferredArea: data.preferredArea?.trim() || null,
-      budgetMin: data.budgetMin != null && !Number.isNaN(Number(data.budgetMin)) ? Number(data.budgetMin) : null,
-      budgetMax: data.budgetMax != null && !Number.isNaN(Number(data.budgetMax)) ? Number(data.budgetMax) : null,
-      moveInOn: data.moveInOn?.trim() ? data.moveInOn.trim() : null,
-      lifestyle: data.lifestyle || null,
+      ...(bio ? { bio } : {}),
+      ...(isValidGender(data.gender) ? { gender: data.gender } : {}),
+      ...(data.birthYear != null && !Number.isNaN(Number(data.birthYear)) ? { birthYear: Number(data.birthYear) } : {}),
+      ...(occupation ? { occupation } : {}),
+      ...(preferredProvince ? { preferredProvince } : {}),
+      ...(preferredDistrict ? { preferredDistrict } : {}),
+      ...(preferredArea ? { preferredArea } : {}),
+      ...(data.budgetMin != null && !Number.isNaN(Number(data.budgetMin)) ? { budgetMin: Number(data.budgetMin) } : {}),
+      ...(data.budgetMax != null && !Number.isNaN(Number(data.budgetMax)) ? { budgetMax: Number(data.budgetMax) } : {}),
+      ...(moveInOn ? { moveInOn } : {}),
+      ...(data.lifestyle ? { lifestyle: data.lifestyle } : {}),
     });
   });
 

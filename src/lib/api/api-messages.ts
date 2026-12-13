@@ -19,6 +19,7 @@ const API_CODE_NAMESPACES = [
   'issues',
   'auditLogs',
   'moderation',
+  'roommates',
   'common',
 ] as const;
 

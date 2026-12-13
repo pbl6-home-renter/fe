@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { http } from '@/lib/api/http';
+import { createUuid } from '@/lib/utils/uuid';
 import type { ListParams, Paginated } from '@/types/api';
 import type {
   MatchRequestDto,
@@ -44,7 +45,7 @@ export const roommateApi = {
       { targetId },
       {
         headers: {
-          'Idempotency-Key': crypto.randomUUID(),
+          'Idempotency-Key': createUuid(),
         },
       },
     ),

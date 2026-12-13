@@ -97,9 +97,25 @@
     "lifestyleTitle": "Lifestyle & Living Habits",
     "saveAction": "Save Profile",
     "saving": "Saving...",
-    "saveSuccess": "Roommate profile saved successfully!",
-    "errors": {
-      "birthYearInvalid": "Invalid birth year"
-    }
+    "saveSuccess": "Roommate profile saved successfully!"
+  },
+  "errors": {
+    "birthYearInvalid": "Invalid birth year",
+    "bioRequiredWhenVisible": "Please enter a short bio when your profile is public",
+    "bioTooLong": "Bio cannot exceed 1000 characters",
+    "occupationTooLong": "Occupation cannot exceed 100 characters",
+    "budgetInvalid": "Invalid budget amount",
+    "budgetMaxBelowMin": "Maximum budget cannot be less than minimum budget",
+    "budgetTooLarge": "Budget exceeds the maximum allowed value",
+    "moveInDateInvalid": "Invalid target move-in date"
+  },
+  "apiErrors": {
+    "ROOMMATE_BIO_REQUIRED": "Please enter a short bio when your profile is public",
+    "ROOMMATE_BIO_TOO_LONG": "Bio cannot exceed 1000 characters",
+    "ROOMMATE_BIRTH_YEAR_INVALID": "Invalid birth year",
+    "ROOMMATE_BUDGET_INVALID": "Invalid budget amount",
+    "ROOMMATE_BUDGET_RANGE_INVALID": "Minimum budget cannot exceed maximum budget",
+    "ROOMMATE_MOVE_IN_DATE_INVALID": "Invalid target move-in date",
+    "ROOMMATE_OCCUPATION_TOO_LONG": "Occupation cannot exceed 100 characters"
   }
 }

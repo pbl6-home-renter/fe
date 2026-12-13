@@ -60,7 +60,7 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
           </div>
           <Checkbox
             checked={isVisible}
-            onChange={(e) => setValue('isVisible', e.target.checked)}
+            onChange={(e) => setValue('isVisible', e.target.checked, { shouldValidate: true })}
             label={t(isVisible ? 'profile.publicStatus' : 'profile.hiddenStatus')}
           />
         </div>
@@ -91,7 +91,7 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
             label={t('profile.occupationLabel')}
             placeholder={t('profile.occupationPlaceholder')}
             {...register('occupation')}
-            error={errors.occupation?.message}
+            error={getFieldError(errors.occupation, t)}
           />
         </div>
       </Card>
@@ -109,6 +109,7 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
             label={t('profile.budgetMinLabel')}
             perMonth
             placeholder="2.000.000"
+            error={getFieldError(errors.budgetMin, t)}
           />
 
           <FormMoneyInput
@@ -117,16 +118,27 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
             label={t('profile.budgetMaxLabel')}
             perMonth
             placeholder="4.000.000"
+            error={getFieldError(errors.budgetMax, t)}
           />
 
-          <Input type="date" label={t('profile.moveInDateLabel')} {...register('moveInOn')} />
+          <Input
+            type="date"
+            label={t('profile.moveInDateLabel')}
+            {...register('moveInOn')}
+            error={getFieldError(errors.moveInOn, t)}
+          />
         </div>
       </Card>
 
       {/* Bio / Introduction */}
       <Card className="p-6 rounded-2xl bg-rentify-card border border-rentify-divider space-y-3">
         <h3 className="text-base font-bold text-rentify-text-primary">{t('profile.bioTitle')}</h3>
-        <Textarea rows={3} placeholder={t('profile.bioPlaceholder')} {...register('bio')} error={errors.bio?.message} />
+        <Textarea
+          rows={3}
+          placeholder={t('profile.bioPlaceholder')}
+          {...register('bio')}
+          error={getFieldError(errors.bio, t)}
+        />
       </Card>
 
       {/* Lifestyle Habits Checklist */}
