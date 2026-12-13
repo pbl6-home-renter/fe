@@ -1,11 +1,13 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from '@/config/routes.config';
 import { getHomePathByRole } from '@/app/routes/route-utils';
+import { consumeSessionExpiredNotice } from '@/lib/api/refresh-token';
 import { getFieldError } from '@/lib/form';
+import { useNotify } from '@/lib/notifications/use-notify';
 import { useLoginMutation } from '../hooks/use-login-mutation';
 import { loginSchema, type LoginFormData } from './login.schema';
 
@@ -21,8 +23,16 @@ const useRedirectTarget = () => {
 export const useLoginForm = () => {
   const navigate = useNavigate();
   const { t } = useTranslation('auth');
+  const notify = useNotify();
   const redirectTarget = useRedirectTarget();
   const loginMutation = useLoginMutation();
+
+  useEffect(() => {
+    // Hard reload on refresh failure clears in-memory toasts; replay the notice once on `/login`.
+    if (consumeSessionExpiredNotice()) {
+      notify.error(t('apiErrors.INVALID_REFRESH_TOKEN'));
+    }
+  }, [notify, t]);
 
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),

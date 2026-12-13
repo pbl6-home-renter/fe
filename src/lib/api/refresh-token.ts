@@ -23,10 +23,34 @@ const AUTH_ENDPOINTS = [
 
 export const isAuthEndpoint = (url = '') => AUTH_ENDPOINTS.some((endpoint) => url.includes(endpoint));
 
+const SESSION_EXPIRED_STORAGE_KEY = 'rentify_session_expired';
+
+const markSessionExpired = () => {
+  try {
+    sessionStorage.setItem(SESSION_EXPIRED_STORAGE_KEY, '1');
+  } catch {
+    // Ignore storage failures in restricted browser modes.
+  }
+};
+
+/** Returns true once after a failed token refresh forced a hard redirect to `/login`. */
+export const consumeSessionExpiredNotice = (): boolean => {
+  try {
+    const expired = sessionStorage.getItem(SESSION_EXPIRED_STORAGE_KEY) === '1';
+    if (expired) {
+      sessionStorage.removeItem(SESSION_EXPIRED_STORAGE_KEY);
+    }
+    return expired;
+  } catch {
+    return false;
+  }
+};
+
 const redirectToLogin = () => {
   if (typeof window === 'undefined' || window.location.pathname.startsWith(ROUTES.LOGIN)) {
     return;
   }
+  markSessionExpired();
   const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
   window.location.href = `${ROUTES.LOGIN}?redirect=${returnUrl}`;
 };
