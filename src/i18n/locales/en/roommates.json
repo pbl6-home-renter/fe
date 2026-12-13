@@ -14,7 +14,6 @@
   "filter": {
     "title": "Search Filters",
     "reset": "Reset",
-    "locationLabel": "Preferred Location",
     "applyAction": "Apply Filters"
   },
   "card": {

@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { GenderSelect } from '@/components/gender/gender-select';
 import { LoadingSpinner } from '@/components/feedback/loading-spinner';
 import { ProvinceWardSelect } from '@/features/administrative-units/components/province-ward-select';
+import { formatAreaLabel } from '@/features/administrative-units/utils/format-area-label';
 import { isValidGender } from '@/types/gender';
 import { useRoommateProfileForm } from '../../hooks/use-roommate-profile-form';
 import { RoommateLifestyleSelector } from './roommate-lifestyle-selector';
@@ -43,7 +44,7 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
   const handleLocationChange = (val: { province: string; ward: string }) => {
     setValue('preferredProvince', val.province || null);
     setValue('preferredDistrict', val.ward || null);
-    setValue('preferredArea', [val.ward, val.province].filter(Boolean).join(', '));
+    setValue('preferredArea', formatAreaLabel(val.ward, val.province));
   };
 
   return (
@@ -94,10 +95,7 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
       <Card className="p-6 rounded-2xl bg-rentify-card border border-rentify-divider space-y-4">
         <h3 className="text-base font-bold text-rentify-text-primary">{t('profile.preferencesTitle')}</h3>
 
-        <div className="space-y-3">
-          <label className="text-xs font-semibold text-rentify-text-primary block">{t('filter.locationLabel')}</label>
-          <ProvinceWardSelect province={preferredProvince} ward={preferredDistrict} onChange={handleLocationChange} />
-        </div>
+        <ProvinceWardSelect province={preferredProvince} ward={preferredDistrict} onChange={handleLocationChange} />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <NumberInput

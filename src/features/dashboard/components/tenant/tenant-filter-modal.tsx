@@ -51,7 +51,7 @@ export const TenantFilterModal = ({ open, onClose }: TenantFilterModalProps) => 
       title={
         <div className="flex items-center gap-2">
           <SlidersHorizontal className="h-4 w-4 text-rentify-primary" />
-          <span className="font-bold text-rentify-text-rentify-primary text-base">{t('search.filterTitle')}</span>
+          <span className="font-bold text-rentify-text-primary text-base">{t('search.filterTitle')}</span>
         </div>
       }
       maxWidth="md"
@@ -73,29 +73,19 @@ export const TenantFilterModal = ({ open, onClose }: TenantFilterModalProps) => 
       }
     >
       <div className="space-y-4 py-2">
-        {/* Khu vực */}
-        <div className="space-y-2">
-          <label className="text-xs font-bold text-rentify-text-rentify-primary">{t('search.locationTitle')}</label>
-          <ProvinceWardSelect
-            province={province}
-            ward={ward}
-            onChange={(vals) => {
-              setProvince(vals.province);
-              setWard(vals.ward);
-            }}
-            onProvinceChange={(p) => {
-              setProvince(p);
-              setWard('');
-            }}
-            onWardChange={setWard}
-            provincePlaceholder={t('search.selectProvincePlaceholder')}
-            wardPlaceholder={t('search.selectWardPlaceholder')}
-          />
-        </div>
+        {/* Location */}
+        <ProvinceWardSelect
+          province={province}
+          ward={ward}
+          onChange={(vals) => {
+            setProvince(vals.province);
+            setWard(vals.ward);
+          }}
+        />
 
-        {/* Mức giá */}
+        {/* Price range */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-rentify-text-rentify-primary">
+          <label className="text-xs font-bold text-rentify-text-primary">
             {t('search.priceRange')} ({t('search.priceUnit')})
           </label>
           <div className="grid grid-cols-2 gap-3">
@@ -116,7 +106,7 @@ export const TenantFilterModal = ({ open, onClose }: TenantFilterModalProps) => 
           </div>
         </div>
 
-        {/* Đối tượng thuê */}
+        {/* Preferred tenants */}
         <div className="space-y-2">
           <label className="text-xs font-bold text-rentify-text-primary block">
             {tCommon('gender.roomPolicyLabel')}

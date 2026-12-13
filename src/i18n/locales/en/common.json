@@ -280,6 +280,7 @@
     "fallback": "Action completed successfully."
   },
   "administrativeUnits": {
+    "location": "Location",
     "province": "Province / City",
     "selectProvince": "Select Province / City",
     "loadingProvinces": "Loading provinces...",

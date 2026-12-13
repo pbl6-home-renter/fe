@@ -280,6 +280,7 @@
     "fallback": "Thao tác thành công."
   },
   "administrativeUnits": {
+    "location": "Khu vực",
     "province": "Tỉnh / Thành phố",
     "selectProvince": "Chọn Tỉnh / Thành phố",
     "loadingProvinces": "Đang tải tỉnh / thành phố...",

@@ -1,38 +1,36 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SelectOption } from '@/components/ui/select-dropdown';
+import type { AdministrativeProvinceDto, AdministrativeWardDto } from '../types/administrative-unit.types';
 import { useProvincesQuery, useWardsQuery } from './use-administrative-units';
+
+const EMPTY_PROVINCES: AdministrativeProvinceDto[] = [];
+const EMPTY_WARDS: AdministrativeWardDto[] = [];
 
 export interface UseProvinceWardSelectParams {
   province?: string;
   ward?: string;
   onChange?: (values: { province: string; ward: string }) => void;
-  onProvinceChange?: (province: string) => void;
-  onWardChange?: (ward: string) => void;
+  groupLabel?: string;
   provinceLabel?: string;
   wardLabel?: string;
-  provincePlaceholder?: string;
-  wardPlaceholder?: string;
 }
 
 export const useProvinceWardSelect = ({
   province,
   ward,
   onChange,
-  onProvinceChange,
-  onWardChange,
+  groupLabel,
   provinceLabel,
   wardLabel,
-  provincePlaceholder,
-  wardPlaceholder,
 }: UseProvinceWardSelectParams) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('common');
 
-  const { data: provinces = [], isLoading: isProvincesLoading } = useProvincesQuery();
+  const { data: provinces = EMPTY_PROVINCES, isLoading: isProvincesLoading } = useProvincesQuery();
 
   const selectedProvince = useMemo(() => provinces.find((p) => p.name === province), [provinces, province]);
 
-  const { data: wards = [], isLoading: isWardsLoading } = useWardsQuery(selectedProvince?.code);
+  const { data: wards = EMPTY_WARDS, isLoading: isWardsLoading } = useWardsQuery(selectedProvince?.code);
 
   const provinceOptions: SelectOption[] = useMemo(() => {
     const list: SelectOption[] = provinces.map((p) => ({ value: p.name, label: p.name }));
@@ -52,31 +50,27 @@ export const useProvinceWardSelect = ({
 
   const handleProvinceChange = (e: { target: { value: string } }) => {
     const nextProvince = e.target.value;
-    onProvinceChange?.(nextProvince);
-    onWardChange?.('');
     onChange?.({ province: nextProvince, ward: '' });
   };
 
   const handleWardChange = (e: { target: { value: string } }) => {
     const nextWard = e.target.value;
-    onWardChange?.(nextWard);
     onChange?.({ province: province ?? '', ward: nextWard });
   };
 
+  const resolvedGroupLabel = groupLabel ?? t('administrativeUnits.location');
   const resolvedProvinceLabel = provinceLabel ?? t('administrativeUnits.province');
   const resolvedWardLabel = wardLabel ?? t('administrativeUnits.ward');
 
-  const resolvedProvincePlaceholder =
-    provincePlaceholder ??
-    (isProvincesLoading ? t('administrativeUnits.loadingProvinces') : t('administrativeUnits.selectProvince'));
+  const resolvedProvincePlaceholder = isProvincesLoading
+    ? t('administrativeUnits.loadingProvinces')
+    : t('administrativeUnits.selectProvince');
 
-  const resolvedWardPlaceholder =
-    wardPlaceholder ??
-    (!selectedProvince
-      ? t('administrativeUnits.selectProvinceFirst')
-      : isWardsLoading
-        ? t('administrativeUnits.loadingWards')
-        : t('administrativeUnits.selectWard'));
+  const resolvedWardPlaceholder = !selectedProvince
+    ? t('administrativeUnits.selectProvinceFirst')
+    : isWardsLoading
+      ? t('administrativeUnits.loadingWards')
+      : t('administrativeUnits.selectWard');
 
   return {
     provinceOptions,
@@ -86,6 +80,7 @@ export const useProvinceWardSelect = ({
     isWardsLoading,
     handleProvinceChange,
     handleWardChange,
+    resolvedGroupLabel,
     resolvedProvinceLabel,
     resolvedWardLabel,
     resolvedProvincePlaceholder,

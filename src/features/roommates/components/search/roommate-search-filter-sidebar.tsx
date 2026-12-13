@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { GenderSelect } from '@/components/gender/gender-select';
 import { ProvinceWardSelect } from '@/features/administrative-units/components/province-ward-select';
+import { formatAreaLabel } from '@/features/administrative-units/utils/format-area-label';
 import type { RoommateSearchFilterState } from '../../hooks/use-roommate-search';
 
 export interface RoommateSearchFilterSidebarProps {
@@ -26,7 +27,7 @@ export const RoommateSearchFilterSidebar = ({
   const handleLocationChange = (val: { province: string; ward: string }) => {
     onDraftChange('preferredProvince', val.province || '');
     onDraftChange('preferredDistrict', val.ward || '');
-    onDraftChange('preferredArea', [val.ward, val.province].filter(Boolean).join(', '));
+    onDraftChange('preferredArea', formatAreaLabel(val.ward, val.province));
   };
 
   return (
@@ -50,24 +51,12 @@ export const RoommateSearchFilterSidebar = ({
         )}
       </div>
 
-      <div className="space-y-2">
-        <label className="text-xs font-semibold text-rentify-text-primary block">{t('filter.locationLabel')}</label>
-        <ProvinceWardSelect
-          province={draftFilters.preferredProvince}
-          ward={draftFilters.preferredDistrict}
-          onChange={handleLocationChange}
-          onProvinceChange={(p) => {
-            onDraftChange('preferredProvince', p);
-            onDraftChange('preferredDistrict', '');
-            onDraftChange('preferredArea', p);
-          }}
-          onWardChange={(w) => {
-            onDraftChange('preferredDistrict', w);
-            const area = [w, draftFilters.preferredProvince].filter(Boolean).join(', ');
-            onDraftChange('preferredArea', area);
-          }}
-        />
-      </div>
+      <ProvinceWardSelect
+        province={draftFilters.preferredProvince}
+        ward={draftFilters.preferredDistrict}
+        onChange={handleLocationChange}
+        className="grid grid-cols-1 gap-3"
+      />
 
       <div className="space-y-2">
         <GenderSelect

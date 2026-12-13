@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { formatAreaLabel } from '@/features/administrative-units/utils/format-area-label';
 
 export interface RoommateSearchFilterState {
   preferredArea: string;
@@ -21,7 +22,7 @@ export const useRoommateSearchUrlParams = () => {
   const pageNo = Math.max(1, Number(searchParams.get('page')) || 1);
   const appliedProvince = searchParams.get('province') || '';
   const appliedWard = searchParams.get('ward') || '';
-  const appliedArea = searchParams.get('area') || [appliedWard, appliedProvince].filter(Boolean).join(', ');
+  const appliedArea = searchParams.get('area') || formatAreaLabel(appliedWard, appliedProvince);
   const appliedGender = searchParams.get('gender') || 'all';
 
   const [draftFilters, setDraftFilters] = useState<RoommateSearchFilterState>({

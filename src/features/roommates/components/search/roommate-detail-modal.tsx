@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar } from '@/components/ui/avatar';
 import { GenderLabel } from '@/components/gender/gender-label';
+import { formatAreaLabel } from '@/features/administrative-units/utils/format-area-label';
 import { formatVnd, formatDate } from '@/lib/utils/format';
 import { LIFESTYLE_ITEMS } from '../../constants/roommate.constants';
 import type { PublicRoommateProfileDto, CandidateMatchStatus } from '../../types/roommate.dto';
@@ -38,7 +39,7 @@ export const RoommateDetailModal = ({
   const age = profile.birthYear ? new Date().getFullYear() - profile.birthYear : null;
   const locationDisplay =
     profile.preferredArea ||
-    [profile.preferredDistrict, profile.preferredProvince].filter(Boolean).join(', ') ||
+    formatAreaLabel(profile.preferredDistrict, profile.preferredProvince) ||
     t('card.anyLocation');
 
   return (
