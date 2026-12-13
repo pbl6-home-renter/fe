@@ -30,7 +30,7 @@
   "start": "Bắt đầu xử lý",
   "resolve": "Đánh dấu đã xử lý",
   "assignedTo": "Người sửa chữa",
-  "repairCost": "Chi phí sửa chữa (đ)",
+  "repairCost": "Chi phí sửa chữa",
   "resolutionNote": "Ghi chú xử lý",
   "edit": "Cập nhật xử lý",
   "photos": "Ảnh sự cố",
@@ -70,5 +70,27 @@
     "ISSUE_CANCELLED": "Đã hủy báo cáo sự cố."
   },
   "filteredEmptyDescription": "Không có sự cố nào khớp với bộ lọc trạng thái.",
-  "clearFilter": "Xóa bộ lọc"
+  "clearFilter": "Xóa bộ lọc",
+  "detail": {
+    "overviewTitle": "Thông tin sự cố",
+    "overviewSubtitle": "Chi tiết vị trí, phân loại và nội dung báo cáo",
+    "closedAt": "Thời điểm đóng",
+    "noDescription": "Không có mô tả bổ sung.",
+    "resolutionTitle": "Tiến độ & Chi phí xử lý",
+    "resolutionSubtitle": "Thông tin phân công, chi phí và ghi chú khắc phục",
+    "notUpdated": "Chưa cập nhật",
+    "notAssigned": "Chưa phân công",
+    "noResolutionNote": "Chưa có ghi chú xử lý.",
+    "photosSubtitle": "Hình ảnh hiện trạng sự cố được đính kèm",
+    "noPhotosHint": "Bạn có thể tải lên ảnh hiện trạng để hỗ trợ kiểm tra nhanh hơn.",
+    "previewPhoto": "Xem ảnh kích thước lớn",
+    "cancelConfirmDescription": "Bạn có chắc muốn hủy báo cáo \"{{title}}\"?",
+    "cancelConfirmConsequence": "Sau khi hủy, báo cáo sẽ chuyển sang trạng thái Đã hủy và không thể tiếp tục xử lý.",
+    "resolvedBannerTitle": "Sự cố đã được xử lý",
+    "resolvedBannerMessage": "Sự cố này đã hoàn tất xử lý lúc {{time}}.",
+    "resolvedBannerFallback": "Sự cố này đã được đánh dấu hoàn tất.",
+    "cancelledBannerTitle": "Báo cáo sự cố đã bị hủy",
+    "cancelledBannerMessage": "Báo cáo này đã bị hủy lúc {{time}}.",
+    "cancelledBannerFallback": "Báo cáo này đã bị hủy và không còn hiệu lực."
+  }
 }

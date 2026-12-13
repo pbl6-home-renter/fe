@@ -70,5 +70,27 @@
     "ISSUE_CANCELLED": "Issue report cancelled."
   },
   "filteredEmptyDescription": "No issues match the status filter.",
-  "clearFilter": "Clear filter"
+  "clearFilter": "Clear filter",
+  "detail": {
+    "overviewTitle": "Issue details",
+    "overviewSubtitle": "Location, category, and reported description",
+    "closedAt": "Closed at",
+    "noDescription": "No additional description provided.",
+    "resolutionTitle": "Resolution & Cost",
+    "resolutionSubtitle": "Assignee, repair cost, and resolution notes",
+    "notUpdated": "Not updated",
+    "notAssigned": "Unassigned",
+    "noResolutionNote": "No resolution notes yet.",
+    "photosSubtitle": "Photos attached to this issue report",
+    "noPhotosHint": "Upload photos of the issue to help speed up inspection.",
+    "previewPhoto": "View full-size photo",
+    "cancelConfirmDescription": "Are you sure you want to cancel \"{{title}}\"?",
+    "cancelConfirmConsequence": "Once cancelled, this report will move to Cancelled status and can no longer be processed.",
+    "resolvedBannerTitle": "Issue resolved",
+    "resolvedBannerMessage": "This issue was resolved on {{time}}.",
+    "resolvedBannerFallback": "This issue has been marked as resolved.",
+    "cancelledBannerTitle": "Issue report cancelled",
+    "cancelledBannerMessage": "This report was cancelled on {{time}}.",
+    "cancelledBannerFallback": "This report has been cancelled and is no longer active."
+  }
 }
