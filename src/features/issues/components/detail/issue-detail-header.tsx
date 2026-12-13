@@ -28,7 +28,7 @@ export const IssueDetailHeader = ({ issue, isUpdating, onEdit, onAdvance, onCanc
       <Card className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-rentify-text-primary break-words sm:text-3xl">
+            <h1 className="min-w-0 text-2xl font-bold tracking-tight text-rentify-text-primary wrap-anywhere sm:text-3xl">
               {issue.title}
             </h1>
             <Badge variant={ISSUE_STATUS_BADGE_VARIANT[issue.status]}>{t(`statuses.${issue.status}`)}</Badge>
@@ -36,9 +36,9 @@ export const IssueDetailHeader = ({ issue, isUpdating, onEdit, onAdvance, onCanc
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-rentify-text-secondary">
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex min-w-0 items-center gap-1.5">
               <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>
+              <span className="wrap-anywhere">
                 {issue.buildingName} · {issue.roomName}
               </span>
             </span>

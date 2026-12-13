@@ -42,7 +42,7 @@ export const DataTableMobile = <TData,>({
               onClick={() => onRowClick?.(row.original)}
               onKeyDown={(event) => handleKeyDown(event, row.original)}
               className={cn(
-                'min-h-28 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rentify-primary',
+                'min-h-28 overflow-hidden p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rentify-primary',
                 onRowClick && 'cursor-pointer active:bg-surface-container-low',
               )}
             >

@@ -80,19 +80,27 @@ export const IssueListTable = (props: IssueListTableProps) => {
         />
       }
       onRowClick={(issue) => props.onOpenIssue(issue.id)}
-      renderMobileRow={(row) => (
-        <div className="space-y-1.5">
-          <div className="flex items-start justify-between gap-2">
-            <p className="font-semibold text-rentify-text-primary">{row.original.title}</p>
-            <span className="shrink-0 text-xs font-medium text-rentify-text-secondary">
-              {t(`statuses.${row.original.status}`)}
-            </span>
+      renderMobileRow={(row) => {
+        const location = `${row.original.buildingName} · ${row.original.roomName}`;
+        return (
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex items-start justify-between gap-2">
+              <p
+                className="min-w-0 flex-1 wrap-anywhere line-clamp-2 font-semibold text-rentify-text-primary"
+                title={row.original.title}
+              >
+                {row.original.title}
+              </p>
+              <span className="shrink-0 whitespace-nowrap text-xs font-medium text-rentify-text-secondary">
+                {t(`statuses.${row.original.status}`)}
+              </span>
+            </div>
+            <p className="min-w-0 truncate text-xs text-rentify-text-secondary" title={location}>
+              {location}
+            </p>
           </div>
-          <p className="text-xs text-rentify-text-secondary">
-            {row.original.buildingName} · {row.original.roomName}
-          </p>
-        </div>
-      )}
+        );
+      }}
     />
   );
 };

@@ -19,7 +19,11 @@ export const useIssueListColumns = (): ColumnDef<IssueListItem, unknown>[] => {
         enableSorting: false,
         enableHiding: false,
         meta: { label: t('titleField'), pinnable: true },
-        cell: ({ row }) => <span className="font-semibold text-rentify-text-primary">{row.original.title}</span>,
+        cell: ({ row }) => (
+          <span className="block truncate font-semibold text-rentify-text-primary" title={row.original.title}>
+            {row.original.title}
+          </span>
+        ),
       },
       {
         id: 'room',
@@ -28,11 +32,14 @@ export const useIssueListColumns = (): ColumnDef<IssueListItem, unknown>[] => {
         minSize: 140,
         enableSorting: false,
         meta: { label: t('room') },
-        cell: ({ row }) => (
-          <span className="text-sm text-rentify-text-secondary">
-            {row.original.buildingName} · {row.original.roomName}
-          </span>
-        ),
+        cell: ({ row }) => {
+          const location = `${row.original.buildingName} · ${row.original.roomName}`;
+          return (
+            <span className="block truncate text-sm text-rentify-text-secondary" title={location}>
+              {location}
+            </span>
+          );
+        },
       },
       {
         accessorKey: 'category',
@@ -41,7 +48,14 @@ export const useIssueListColumns = (): ColumnDef<IssueListItem, unknown>[] => {
         minSize: 100,
         enableSorting: false,
         meta: { label: t('category') },
-        cell: ({ row }) => <span className="text-sm">{t(`categories.${row.original.category}`)}</span>,
+        cell: ({ row }) => {
+          const categoryLabel = t(`categories.${row.original.category}`);
+          return (
+            <span className="block truncate text-sm" title={categoryLabel}>
+              {categoryLabel}
+            </span>
+          );
+        },
       },
       {
         accessorKey: 'urgency',
@@ -77,7 +91,9 @@ export const useIssueListColumns = (): ColumnDef<IssueListItem, unknown>[] => {
         enableSorting: false,
         meta: { label: t('createdAt') },
         cell: ({ row }) => (
-          <span className="text-sm tabular-nums text-rentify-text-secondary">{formatDate(row.original.createdAt)}</span>
+          <span className="block truncate text-sm tabular-nums text-rentify-text-secondary">
+            {formatDate(row.original.createdAt)}
+          </span>
         ),
       },
     ],
