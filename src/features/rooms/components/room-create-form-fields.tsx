@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { UseFormReturn } from 'react-hook-form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { FormMoneyInput } from '@/components/ui/money-input';
 import { GenderSelect } from '@/components/gender/gender-select';
 import { getFieldError } from '@/lib/form';
 import { isValidGenderPolicy } from '@/types/gender';
@@ -56,14 +57,13 @@ export const RoomCreateFormFields = ({ form }: RoomCreateFormFieldsProps) => {
           {...register('area')}
         />
 
-        <Input
+        <FormMoneyInput
+          control={form.control}
+          name="rentPrice"
           label={t('form.rentPrice')}
-          type="number"
-          min={0}
-          step={50000}
+          perMonth
           required
           error={getFieldError(errors.rentPrice, t)}
-          {...register('rentPrice', { valueAsNumber: true })}
         />
       </div>
 
@@ -81,13 +81,11 @@ export const RoomCreateFormFields = ({ form }: RoomCreateFormFieldsProps) => {
               {t('form.matchRentPrice')}
             </Button>
           </div>
-          <Input
-            type="number"
-            min={0}
-            step={50000}
+          <FormMoneyInput
+            control={form.control}
+            name="depositAmount"
             required
             error={getFieldError(errors.depositAmount, t)}
-            {...register('depositAmount', { valueAsNumber: true })}
           />
         </div>
 

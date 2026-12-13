@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
+import { Layers, Square, DollarSign, ShieldCheck, Users, Sparkles } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { GenderLabel } from '@/components/gender/gender-label';
-import { Layers, Square, DollarSign, ShieldCheck, Users, Sparkles } from 'lucide-react';
+import { formatVnd } from '@/lib/utils/format';
 import type { RoomDetailDto } from '../../types/room.dto';
 
 interface RoomSpecsCardProps {
@@ -12,8 +13,7 @@ export const RoomSpecsCard = ({ room }: RoomSpecsCardProps) => {
   const { t } = useTranslation('rooms');
   const { t: tCommon } = useTranslation('common');
 
-  const formatPrice = (val?: number) =>
-    val !== undefined ? `${new Intl.NumberFormat('vi-VN').format(val)} ${t('units.currency')}` : '—';
+  const formatPrice = (val?: number) => (val !== undefined ? formatVnd(val) : '—');
 
   return (
     <Card className="space-y-5">

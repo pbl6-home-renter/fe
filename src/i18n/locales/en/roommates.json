@@ -89,14 +89,17 @@
     "occupationLabel": "Occupation / University",
     "occupationPlaceholder": "E.g. University student, Software engineer...",
     "preferencesTitle": "Preferred Location & Budget",
-    "budgetMinLabel": "Minimum Budget (VND/month)",
-    "budgetMaxLabel": "Maximum Budget (VND/month)",
+    "budgetMinLabel": "Minimum budget",
+    "budgetMaxLabel": "Maximum budget",
     "moveInDateLabel": "Target Move-in Date",
     "bioTitle": "About Me & Roommate Preferences",
     "bioPlaceholder": "Briefly describe your hobbies, personality, or what you expect in an ideal roommate...",
     "lifestyleTitle": "Lifestyle & Living Habits",
     "saveAction": "Save Profile",
     "saving": "Saving...",
-    "saveSuccess": "Roommate profile saved successfully!"
+    "saveSuccess": "Roommate profile saved successfully!",
+    "errors": {
+      "birthYearInvalid": "Invalid birth year"
+    }
   }
 }

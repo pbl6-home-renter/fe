@@ -9,7 +9,7 @@ export const useIssueEditForm = (issue: IssueDetail, onClose: () => void) => {
     resolver: zodResolver(issueUpdateSchema),
     defaultValues: {
       assignedTo: issue.assignedTo ?? '',
-      repairCost: issue.repairCost === null ? '' : String(issue.repairCost),
+      repairCost: issue.repairCost,
       resolutionNote: issue.resolutionNote ?? '',
     },
   });
@@ -18,7 +18,7 @@ export const useIssueEditForm = (issue: IssueDetail, onClose: () => void) => {
     mutation.mutate(
       {
         assignedTo: values.assignedTo || null,
-        repairCost: values.repairCost === '' ? null : Number(values.repairCost),
+        repairCost: values.repairCost,
         resolutionNote: values.resolutionNote || null,
       },
       { onSuccess: onClose },

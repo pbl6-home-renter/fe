@@ -3,7 +3,7 @@ import { Banknote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FormField } from '@/components/ui/form-field';
-import { Input } from '@/components/ui/input';
+import { FormMoneyInput } from '@/components/ui/money-input';
 import { SelectDropdown } from '@/components/ui/select-dropdown';
 import { Textarea } from '@/components/ui/textarea';
 import { getFieldError } from '@/lib/form';
@@ -58,13 +58,13 @@ export const InvoiceManualReceiptSection = ({ invoiceId }: InvoiceManualReceiptS
             required
             error={getFieldError(errors.amount, t)}
           >
-            <Input
+            <FormMoneyInput
+              control={form.control}
+              name="amount"
               id="manual-receipt-amount"
-              inputMode="numeric"
               placeholder={t('payment.amountPlaceholder')}
               disabled={isSubmitting}
-              className="tabular-nums"
-              {...register('amount')}
+              hideError
             />
           </FormField>
         </div>

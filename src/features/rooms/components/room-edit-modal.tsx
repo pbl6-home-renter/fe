@@ -3,6 +3,7 @@ import { Edit3 } from 'lucide-react';
 import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { FormMoneyInput } from '@/components/ui/money-input';
 import { GenderSelect } from '@/components/gender/gender-select';
 import { getFieldError } from '@/lib/form';
 import { isValidGenderPolicy } from '@/types/gender';
@@ -93,15 +94,14 @@ export const RoomEditModal = ({ open, onClose, room, onSuccess }: RoomEditModalP
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input
+          <FormMoneyInput
+            control={form.control}
+            name="rentPrice"
             label={t('form.rentPrice')}
-            type="number"
-            min={0}
-            step={50000}
+            perMonth
             required
             disabled={isSubmitting}
             error={getFieldError(errors.rentPrice, t)}
-            {...register('rentPrice', { valueAsNumber: true })}
           />
 
           <Input

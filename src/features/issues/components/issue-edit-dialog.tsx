@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { FormMoneyInput } from '@/components/ui/money-input';
 import { Textarea } from '@/components/ui/textarea';
 import { useIssueEditForm } from '../hooks/use-issue-edit-form';
 import type { IssueDetail } from '../types/issue.dto';
@@ -19,10 +20,10 @@ export const IssueEditDialog = ({ issue, onClose }: { issue: IssueDetail; onClos
     >
       <form onSubmit={state.onSubmit} className="space-y-4">
         <Input label={t('assignedTo')} maxLength={500} {...state.form.register('assignedTo')} />
-        <Input
+        <FormMoneyInput
+          control={state.form.control}
+          name="repairCost"
           label={t('repairCost')}
-          inputMode="numeric"
-          {...state.form.register('repairCost')}
           error={state.form.formState.errors.repairCost ? t('invalidCost') : undefined}
         />
         <Textarea label={t('resolutionNote')} maxLength={500} {...state.form.register('resolutionNote')} />

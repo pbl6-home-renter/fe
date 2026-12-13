@@ -1,11 +1,20 @@
 import { z } from 'zod';
 import { Gender } from '@/types/gender';
 
+export const MIN_BIRTH_YEAR = 1900;
+export const MAX_BIRTH_YEAR = new Date().getFullYear() - 16;
+
 export const roommateProfileSchema = z.object({
   isVisible: z.boolean(),
   bio: z.string().max(1000).nullable().optional(),
   gender: z.enum([Gender.MALE, Gender.FEMALE, Gender.OTHER]).nullable().optional(),
-  birthYear: z.number().int().min(1950).max(new Date().getFullYear()).nullable().optional(),
+  birthYear: z
+    .number()
+    .int('profile.errors.birthYearInvalid')
+    .min(MIN_BIRTH_YEAR, 'profile.errors.birthYearInvalid')
+    .max(MAX_BIRTH_YEAR, 'profile.errors.birthYearInvalid')
+    .nullable()
+    .optional(),
   occupation: z.string().max(100).nullable().optional(),
   preferredProvince: z.string().max(100).nullable().optional(),
   preferredDistrict: z.string().max(100).nullable().optional(),

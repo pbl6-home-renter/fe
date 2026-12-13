@@ -3,6 +3,7 @@ import { Trash2 } from 'lucide-react';
 import type { UseFormReturn } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { MoneyInput } from '@/components/ui/money-input';
 import { SelectDropdown } from '@/components/ui/select-dropdown';
 import type { RatePolicyFormData } from '../forms/rate-policy.schema';
 import { RATE_TYPES } from '../constants/billing.constants';
@@ -116,14 +117,13 @@ export const RateItemFormField = ({ index, form, onRemove, canRemove }: RateItem
 
       {!isTiered ? (
         <div className="max-w-xs">
-          <Input
+          <MoneyInput
             label={t('dialog.priceLabel')}
-            placeholder="3800"
-            type="number"
-            min={0}
-            step="0.01"
-            value={unitPrice ?? ''}
-            onChange={(e) => setValue(`rates.${index}.unitPrice`, e.target.value, { shouldValidate: true })}
+            placeholder="3.800"
+            value={unitPrice !== null && unitPrice !== undefined && unitPrice !== '' ? Number(unitPrice) : null}
+            onChangeValue={(val) =>
+              setValue(`rates.${index}.unitPrice`, val === null ? '' : String(val), { shouldValidate: true })
+            }
             error={itemError?.unitPrice?.message ? t('dialog.priceInvalid') : undefined}
           />
         </div>

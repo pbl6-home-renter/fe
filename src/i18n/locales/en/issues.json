@@ -30,7 +30,7 @@
   "start": "Start work",
   "resolve": "Mark as resolved",
   "assignedTo": "Repair provider",
-  "repairCost": "Repair cost (VND)",
+  "repairCost": "Repair cost",
   "resolutionNote": "Resolution note",
   "edit": "Update progress",
   "photos": "Issue photos",

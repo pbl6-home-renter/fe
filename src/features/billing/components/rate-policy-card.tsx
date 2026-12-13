@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/feedback/skeleton';
 import { AlertBanner } from '@/components/feedback/alert-banner';
+import { formatVnd } from '@/lib/utils/format';
 import type { RatePolicyDto, RatePolicyScope } from '../types/billing.dto';
 import { RateItemBadge } from './rate-item-badge';
 
@@ -125,20 +126,18 @@ export const RatePolicyCard = ({
                         {step.from}
                         {step.to !== null ? ` - ${step.to}` : '+'} {t(`billingUnits.${rate.billingUnit}`)}:
                       </span>
-                      <span className="font-semibold text-rentify-text-primary">
-                        {Number(step.price).toLocaleString('vi-VN')} đ
+                      <span className="font-semibold text-rentify-text-primary tabular-nums">
+                        {formatVnd(step.price)}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
                 <div className="flex items-baseline gap-1 mt-1">
-                  <span className="text-2xl font-bold text-rentify-text-primary">
-                    {rate.unitPrice ? Number(rate.unitPrice).toLocaleString('vi-VN') : '0'}
+                  <span className="text-2xl font-bold text-rentify-text-primary tabular-nums">
+                    {formatVnd(rate.unitPrice)}
                   </span>
-                  <span className="text-xs text-rentify-text-secondary">
-                    đ / {t(`billingUnits.${rate.billingUnit}`)}
-                  </span>
+                  <span className="text-xs text-rentify-text-secondary">/ {t(`billingUnits.${rate.billingUnit}`)}</span>
                 </div>
               )}
 

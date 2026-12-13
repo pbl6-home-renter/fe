@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { formatVnd } from '@/lib/utils/format';
 import { ErrorState } from '@/components/feedback/error-state';
 import { Skeleton } from '@/components/feedback/skeleton';
 import { Button } from '@/components/ui/button';
@@ -81,8 +82,8 @@ export const IssueDetailPage = () => {
           </p>
         )}
         {issue.repairCost !== null && (
-          <p>
-            <strong>{t('repairCost')}:</strong> {new Intl.NumberFormat(i18n.language).format(issue.repairCost)}
+          <p className="tabular-nums">
+            <strong>{t('repairCost')}:</strong> {formatVnd(issue.repairCost)}
           </p>
         )}
         {issue.resolutionNote && (

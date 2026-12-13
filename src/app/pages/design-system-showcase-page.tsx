@@ -8,6 +8,7 @@ import { IconButton } from '@/components/ui/icon-button';
 import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
 import { NumberInput } from '@/components/ui/number-input';
+import { MoneyInput } from '@/components/ui/money-input';
 import { Textarea } from '@/components/ui/textarea';
 import { SelectDropdown } from '@/components/ui/select-dropdown';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -29,7 +30,9 @@ export const DesignSystemShowcasePage = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [checkboxVal, setCheckboxVal] = useState(true);
   const [activeTag, setActiveTag] = useState('wifi');
-  const [numericMoney, setNumericMoney] = useState<number | undefined>(5200000);
+  const [numericMoney, setNumericMoney] = useState<number | null>(5200000);
+  const [adjustmentMoney, setAdjustmentMoney] = useState<number | null>(-50000);
+  const [birthYearDemo, setBirthYearDemo] = useState<number | undefined>(2000);
   const [selectVal, setSelectVal] = useState('201');
   const [progressVal, setProgressVal] = useState(75);
   const [isRetrying, setIsRetrying] = useState(false);
@@ -177,13 +180,32 @@ export const DesignSystemShowcasePage = () => {
               helperText="Tối thiểu 8 ký tự kèm chữ hoa, số và ký tự đặc biệt"
             />
 
-            {/* NumberInput with VNĐ format & tabular-nums */}
-            <NumberInput
-              label="Tiền thuê hàng tháng (formatVnd)"
+            {/* MoneyInput (perMonth) */}
+            <MoneyInput
+              label="Tiền thuê hàng tháng (MoneyInput perMonth)"
               value={numericMoney}
               onChangeValue={setNumericMoney}
-              formatVnd
+              perMonth
               helperText={`Giá trị số thực tế: ${numericMoney ?? 0} đ (tabular-nums)`}
+            />
+
+            {/* MoneyInput (allowNegative) */}
+            <MoneyInput
+              label="Điều chỉnh hóa đơn (MoneyInput allowNegative)"
+              value={adjustmentMoney}
+              onChangeValue={setAdjustmentMoney}
+              allowNegative
+              helperText={`Hỗ trợ số âm/dương: ${adjustmentMoney ?? 0} đ`}
+            />
+
+            {/* NumberInput without grouping (e.g. birth year) */}
+            <NumberInput
+              label="Năm sinh (NumberInput grouping=false)"
+              value={birthYearDemo}
+              onChangeValue={setBirthYearDemo}
+              grouping={false}
+              maxLength={4}
+              placeholder="2000"
             />
 
             {/* SelectDropdown */}

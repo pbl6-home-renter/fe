@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { User, AlertCircle } from 'lucide-react';
 import { ROUTES } from '@/config/routes.config';
 import { Card } from '@/components/ui/card';
+import { formatVnd } from '@/lib/utils/format';
 import { RoomStatusBadge } from './room-status-badge';
 import type { RoomMyListItemDto } from '../types/room.dto';
 
@@ -18,8 +19,6 @@ export const RoomCard = ({ room, buildingId }: RoomCardProps) => {
   const detailUrl = effectiveBuildingId
     ? ROUTES.LANDLORD.BUILDING_ROOM_DETAIL(effectiveBuildingId, room.id)
     : ROUTES.LANDLORD.ROOM_DETAIL(room.id);
-
-  const formatPrice = (price: number) => new Intl.NumberFormat('vi-VN').format(price);
 
   return (
     <Link
@@ -56,9 +55,9 @@ export const RoomCard = ({ room, buildingId }: RoomCardProps) => {
         </div>
 
         <div className="pt-2 border-t border-rentify-divider/60 flex items-center justify-between text-xs">
-          <div className="font-bold text-rentify-primary text-sm">
-            {formatPrice(room.rentPrice)}
-            <span className="text-xs font-normal text-rentify-text-secondary ml-1">{t('units.perMonth')}</span>
+          <div className="font-bold text-rentify-primary text-sm tabular-nums">
+            {formatVnd(room.rentPrice)}
+            <span className="text-xs font-normal text-rentify-text-secondary ml-1">{t('units.monthSuffix')}</span>
           </div>
 
           {room.currentTenantName ? (

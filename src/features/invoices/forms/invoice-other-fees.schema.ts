@@ -1,15 +1,20 @@
 import { z } from 'zod';
 import { INVOICE_MAX_OTHER_FEES } from '../constants/invoices.constants';
 
-const INTEGER_NON_ZERO_REGEX = /^-?[1-9]\d*$/;
-
 export const invoiceOtherFeeItemSchema = z.object({
   name: z.string().trim().min(1, 'validations.feeNameRequired').max(100, 'validations.feeNameMax'),
   amount: z
-    .string()
-    .trim()
-    .min(1, 'validations.feeAmountRequired')
-    .regex(INTEGER_NON_ZERO_REGEX, 'validations.feeAmountInvalid'),
+    .number()
+    .nullable()
+    .superRefine((val, ctx) => {
+      if (val === null) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'validations.feeAmountRequired' });
+        return;
+      }
+      if (!Number.isSafeInteger(val) || val === 0) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'validations.feeAmountInvalid' });
+      }
+    }),
 });
 
 export const invoiceOtherFeesSchema = z.object({
