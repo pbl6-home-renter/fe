@@ -114,7 +114,7 @@
     "ROOMMATE_BIO_TOO_LONG": "Bio cannot exceed 1000 characters",
     "ROOMMATE_BIRTH_YEAR_INVALID": "Invalid birth year",
     "ROOMMATE_BUDGET_INVALID": "Invalid budget amount",
-    "ROOMMATE_BUDGET_RANGE_INVALID": "Minimum budget cannot exceed maximum budget",
+    "BUDGET_RANGE_INVALID": "Minimum budget cannot exceed maximum budget",
     "ROOMMATE_MOVE_IN_DATE_INVALID": "Invalid target move-in date",
     "ROOMMATE_OCCUPATION_TOO_LONG": "Occupation cannot exceed 100 characters"
   }

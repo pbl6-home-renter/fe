@@ -74,7 +74,8 @@ export const RoommateProfileForm = ({ onSuccess }: RoommateProfileFormProps) => 
           <GenderSelect
             kind="person"
             value={watch('gender') ?? ''}
-            onChange={(val) => setValue('gender', isValidGender(val) ? val : null)}
+            onChange={(val) => setValue('gender', isValidGender(val) ? val : null, { shouldValidate: true })}
+            error={getFieldError(errors.gender, t)}
           />
 
           <NumberInput

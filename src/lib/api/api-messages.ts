@@ -6,7 +6,6 @@ const translateKey = (key: string): string => {
 
 /** Namespaces searched for API codes, feature namespaces first, `common` last. */
 const API_CODE_NAMESPACES = [
-  'auth',
   'media',
   'buildings',
   'rooms',
@@ -20,6 +19,7 @@ const API_CODE_NAMESPACES = [
   'auditLogs',
   'moderation',
   'roommates',
+  'auth',
   'common',
 ] as const;
 

@@ -1,5 +1,6 @@
 import { Cigarette, Flame, Heart, Moon, Sparkles, Sun, Users } from 'lucide-react';
 import type { ListParams } from '@/types/api';
+import type { RoommateProfileFormData } from '../forms/roommate-profile.schema';
 import type {
   MatchRequestListFilterDto,
   MatchRequestStatus,
@@ -51,4 +52,17 @@ export const MATCH_REQUEST_STATUS_MAP: Record<
   accepted: { labelKey: 'status.accepted', variant: 'success' },
   rejected: { labelKey: 'status.rejected', variant: 'error' },
   withdrawn: { labelKey: 'status.withdrawn', variant: 'default' },
+};
+
+export const ROOMMATE_PROFILE_API_ERROR_FIELD_MAP: Record<
+  string,
+  { field: keyof RoommateProfileFormData; messageKey: string }
+> = {
+  BUDGET_RANGE_INVALID: { field: 'budgetMax', messageKey: 'errors.budgetMaxBelowMin' },
+  ROOMMATE_BUDGET_INVALID: { field: 'budgetMin', messageKey: 'errors.budgetInvalid' },
+  ROOMMATE_BIO_REQUIRED: { field: 'bio', messageKey: 'errors.bioRequiredWhenVisible' },
+  ROOMMATE_BIO_TOO_LONG: { field: 'bio', messageKey: 'errors.bioTooLong' },
+  ROOMMATE_BIRTH_YEAR_INVALID: { field: 'birthYear', messageKey: 'errors.birthYearInvalid' },
+  ROOMMATE_MOVE_IN_DATE_INVALID: { field: 'moveInOn', messageKey: 'errors.moveInDateInvalid' },
+  ROOMMATE_OCCUPATION_TOO_LONG: { field: 'occupation', messageKey: 'errors.occupationTooLong' },
 };
