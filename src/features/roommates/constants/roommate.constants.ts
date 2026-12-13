@@ -40,30 +40,6 @@ export const LIFESTYLE_ITEMS: LifestyleConfigItem[] = [
   { key: 'guestsAllowed', labelKey: 'lifestyle.guestsAllowed', icon: Users },
 ];
 
-export const ROOMMATE_GENDER_OPTIONS = [
-  { value: 'all', labelKey: 'gender.all' },
-  { value: 'male', labelKey: 'gender.male' },
-  { value: 'female', labelKey: 'gender.female' },
-  { value: 'other', labelKey: 'gender.other' },
-] as const;
-
-export const GENDER_LABEL_KEYS = {
-  male: 'gender.male',
-  female: 'gender.female',
-  other: 'gender.other',
-} as const;
-
-export type RoommateGender = keyof typeof GENDER_LABEL_KEYS;
-
-export const getGenderLabelKey = (
-  gender: string | null | undefined,
-): 'gender.male' | 'gender.female' | 'gender.other' | null => {
-  if (gender && gender in GENDER_LABEL_KEYS) {
-    return GENDER_LABEL_KEYS[gender as RoommateGender];
-  }
-  return null;
-};
-
 export const MATCH_REQUEST_STATUS_MAP: Record<
   MatchRequestStatus,
   {

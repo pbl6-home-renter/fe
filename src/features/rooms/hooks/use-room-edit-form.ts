@@ -8,7 +8,7 @@ import { uploadMedia, validateMediaFile } from '@/features/media/utils/upload-me
 import { MediaOwnerType, MediaPurpose } from '@/features/media/types/media.dto';
 import { useUpdateRoomMutation } from './use-update-room-mutation';
 import { roomUpdateSchema, type RoomUpdateFormData } from '../forms/room.schema';
-import { GenderPolicy } from '../enums/gender-policy.enum';
+import { GenderPolicy } from '@/types/gender';
 import type { ExistingRoomPhoto } from '../components/room-photos-uploader';
 import type { RoomDetailDto, RoomUpdateRequestDto } from '../types/room.dto';
 

@@ -1,5 +1,4 @@
 import { RoomStatus } from '../enums/room-status.enum';
-import { GenderPolicy } from '../enums/gender-policy.enum';
 import type { ListParams } from '@/types/api';
 import type { RoomFilter, RoomPublicFilter } from '../types/room.dto';
 
@@ -26,17 +25,6 @@ export const SUPPORTED_ROOM_AMENITIES = [
 
 export type RoomStatusLabelKey =
   'status.available' | 'status.occupied' | 'status.maintenance' | 'status.cleaning' | 'status.pending_cleanup';
-
-export type GenderPolicyLabelKey = 'gender.any' | 'gender.male' | 'gender.female';
-
-export const GENDER_POLICY_OPTIONS: Array<{
-  value: GenderPolicy;
-  labelKey: GenderPolicyLabelKey;
-}> = [
-  { value: GenderPolicy.ANY, labelKey: 'gender.any' },
-  { value: GenderPolicy.MALE, labelKey: 'gender.male' },
-  { value: GenderPolicy.FEMALE, labelKey: 'gender.female' },
-];
 
 export const ROOM_STATUS_CONFIG: Record<
   RoomStatus,

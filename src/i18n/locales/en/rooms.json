@@ -57,8 +57,6 @@
     "priceAbove8M": "Above 8M",
     "provinceLabel": "Province / City",
     "provincePlaceholder": "Enter province or city...",
-    "genderPolicyLabel": "Gender Policy",
-    "allGenders": "All Genders",
     "applyFilter": "Apply Filters",
     "matchingCount": "{{count}} available rooms found",
     "sortBy": "Sort by:",
@@ -102,17 +100,13 @@
     "filterPrice2Mto35M": "2M – 3.5M",
     "filterPrice35Mto5M": "3.5M – 5M",
     "filterPriceAbove5M": "Above 5M",
-    "genderAll": "All",
-    "genderMale": "Male",
-    "genderFemale": "Female",
     "resetAction": "Reset",
     "applyAction": "Apply",
     "locationGroup": "Location",
     "priceGroup": "Price Range",
-    "genderGroup": "Gender Policy",
     "chipArea": "Area: {{name}}",
     "chipPrice": "Price: {{price}}",
-    "chipGender": "Gender: {{gender}}",
+    "chipGender": "Preferred tenants: {{gender}}",
     "chipKeyword": "Keyword: \"{{keyword}}\"",
     "clearAllFilters": "Clear all filters",
     "copiedLink": "Room link copied to clipboard!",
@@ -139,11 +133,6 @@
     "cleaning": "Cleaning",
     "pending_cleanup": "Pending Cleanup",
     "allStatuses": "All statuses"
-  },
-  "gender": {
-    "any": "Any (No restriction)",
-    "male": "Male",
-    "female": "Female"
   },
   "amenities": {
     "aircon": "Air Conditioner",
@@ -190,7 +179,6 @@
     "maxOccupancy": "Maximum occupants",
     "unlimitedOccupancy": "Leave blank for no limit",
     "unlimited": "No limit",
-    "genderPolicy": "Gender policy",
     "amenitiesTitle": "Room Amenities",
     "description": "Room description",
     "descriptionPlaceholder": "Describe features, windows, balcony..."
@@ -262,7 +250,6 @@
       "area": "Area",
       "floor": "Floor",
       "occupancy": "Occupancy",
-      "genderPolicy": "Gender policy",
       "groundFloor": "Ground",
       "unlimited": "Unlimited",
       "updating": "Updating"

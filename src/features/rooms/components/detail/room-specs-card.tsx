@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui/card';
+import { GenderLabel } from '@/components/gender/gender-label';
 import { Layers, Square, DollarSign, ShieldCheck, Users, Sparkles } from 'lucide-react';
 import type { RoomDetailDto } from '../../types/room.dto';
 
@@ -9,6 +10,7 @@ interface RoomSpecsCardProps {
 
 export const RoomSpecsCard = ({ room }: RoomSpecsCardProps) => {
   const { t } = useTranslation('rooms');
+  const { t: tCommon } = useTranslation('common');
 
   const formatPrice = (val?: number) =>
     val !== undefined ? `${new Intl.NumberFormat('vi-VN').format(val)} ${t('units.currency')}` : '—';
@@ -74,9 +76,11 @@ export const RoomSpecsCard = ({ room }: RoomSpecsCardProps) => {
         <div className="p-3 rounded-xl bg-surface-container-low/70 space-y-1">
           <span className="text-rentify-text-secondary flex items-center gap-1.5 text-xs">
             <Sparkles className="w-3.5 h-3.5 text-rentify-primary" />
-            <span>{t('form.genderPolicy')}</span>
+            <span>{tCommon('gender.roomPolicyLabel')}</span>
           </span>
-          <p className="font-bold text-sm text-rentify-text-primary">{t(`gender.${room.genderPolicy}` as never)}</p>
+          <p className="font-bold text-sm text-rentify-text-primary">
+            <GenderLabel kind="roomPolicy" value={room.genderPolicy} />
+          </p>
         </div>
       </div>
 

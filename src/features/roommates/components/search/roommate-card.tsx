@@ -4,8 +4,9 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar } from '@/components/ui/avatar';
+import { useGenderLabel } from '@/hooks/use-gender-label';
 import { formatVnd } from '@/lib/utils/format';
-import { getGenderLabelKey, LIFESTYLE_ITEMS } from '../../constants/roommate.constants';
+import { LIFESTYLE_ITEMS } from '../../constants/roommate.constants';
 import type { PublicRoommateProfileDto, CandidateMatchStatus } from '../../types/roommate.dto';
 
 export type { CandidateMatchStatus };
@@ -34,6 +35,8 @@ export const RoommateCard = ({
   onOpenMatchRequests,
 }: RoommateCardProps) => {
   const { t } = useTranslation('roommates');
+  const { getGenderLabel } = useGenderLabel();
+  const genderLabel = getGenderLabel('person', profile.gender);
   const activeLifestyle = LIFESTYLE_ITEMS.filter((item) => profile.lifestyle && profile.lifestyle[item.key]).slice(
     0,
     3,
@@ -73,9 +76,9 @@ export const RoommateCard = ({
               {profile.tenantName || t('card.anonymousTenant')}
             </h3>
             <div className="flex flex-wrap items-center gap-1.5 mt-1">
-              {getGenderLabelKey(profile.gender) && (
+              {genderLabel && (
                 <Badge variant="secondary" className="text-xs py-0.5 px-2">
-                  {t(getGenderLabelKey(profile.gender)!)}
+                  {genderLabel}
                 </Badge>
               )}
               {age && (

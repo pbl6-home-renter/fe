@@ -1,6 +1,6 @@
 import type { BaseEntity } from '@/types/api';
+import type { GenderPolicy } from '@/types/gender';
 import { RoomStatus } from '../enums/room-status.enum';
-import { GenderPolicy } from '../enums/gender-policy.enum';
 
 export interface RoomAmenities {
   aircon?: boolean;

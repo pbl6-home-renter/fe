@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SlidersHorizontal } from 'lucide-react';
 import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { SegmentedControl } from '@/components/ui/segmented-control';
+import { GenderSelect } from '@/components/gender/gender-select';
 import { ProvinceWardSelect } from '@/features/administrative-units/components/province-ward-select';
 import {
   MAX_SEARCH_PRICE,
@@ -12,7 +12,6 @@ import {
   SEARCH_PRICE_STEP,
   type PriceQuickChip,
 } from '../../constants/search.constants';
-import { GenderPolicy } from '../../enums/gender-policy.enum';
 import { DualRangeSlider } from './dual-range-slider';
 import { PriceQuickChips } from './price-quick-chips';
 import type { RoomSearchFiltersState } from '../../hooks/use-room-search';
@@ -32,6 +31,7 @@ export const RoomFilterModal = (props: RoomFilterModalProps) => {
 
 const RoomFilterModalDialog = ({ open, onClose, filters, onApply, onReset }: RoomFilterModalProps) => {
   const { t } = useTranslation('rooms');
+  const { t: tCommon } = useTranslation('common');
 
   const [province, setProvince] = useState(filters.province);
   const [ward, setWard] = useState(filters.ward);
@@ -67,12 +67,6 @@ const RoomFilterModalDialog = ({ open, onClose, filters, onApply, onReset }: Roo
     });
     onClose();
   };
-
-  const genderOptions = [
-    { value: '', label: t('search.genderAll') },
-    { value: GenderPolicy.MALE, label: t('search.genderMale') },
-    { value: GenderPolicy.FEMALE, label: t('search.genderFemale') },
-  ];
 
   return (
     <Dialog
@@ -158,12 +152,13 @@ const RoomFilterModalDialog = ({ open, onClose, filters, onApply, onReset }: Roo
         {/* 3. Gender Segmented Control */}
         <div className="space-y-2 pt-2 border-t border-rentify-divider">
           <label className="text-xs font-bold text-rentify-text-primary uppercase tracking-wide block">
-            {t('search.genderGroup')}
+            {tCommon('gender.roomPolicyLabel')}
           </label>
-          <SegmentedControl
-            label={t('search.genderGroup')}
+          <GenderSelect
+            kind="roomPolicy"
+            includeAll
+            variant="segmented"
             value={genderPolicy}
-            options={genderOptions}
             onChange={setGenderPolicy}
             className="w-full flex"
             itemClassName="flex-1 justify-center py-2"

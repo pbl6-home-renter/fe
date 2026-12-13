@@ -15,14 +15,7 @@
     "title": "Search Filters",
     "reset": "Reset",
     "locationLabel": "Preferred Location",
-    "genderLabel": "Gender",
     "applyAction": "Apply Filters"
-  },
-  "gender": {
-    "all": "All Genders",
-    "male": "Male",
-    "female": "Female",
-    "other": "Other"
   },
   "card": {
     "anonymousTenant": "Anonymous Tenant",
@@ -93,7 +86,6 @@
     "publicStatus": "Public Profile",
     "hiddenStatus": "Hidden Profile",
     "demographicsTitle": "Basic Demographics",
-    "genderLabel": "Gender",
     "birthYearLabel": "Birth Year",
     "occupationLabel": "Occupation / University",
     "occupationPlaceholder": "E.g. University student, Software engineer...",

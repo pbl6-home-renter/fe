@@ -2,12 +2,11 @@ import { useTranslation } from 'react-i18next';
 import type { UseFormReturn } from 'react-hook-form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { SelectDropdown } from '@/components/ui/select-dropdown';
-import { RoomAmenitiesSelector } from './room-amenities-selector';
+import { GenderSelect } from '@/components/gender/gender-select';
 import { getFieldError } from '@/lib/form';
-import { GENDER_POLICY_OPTIONS } from '../constants/room.constants';
+import { isValidGenderPolicy } from '@/types/gender';
+import { RoomAmenitiesSelector } from './room-amenities-selector';
 import type { RoomCreateFormData } from '../forms/room.schema';
-import type { GenderPolicy } from '../enums/gender-policy.enum';
 
 interface RoomCreateFormFieldsProps {
   form: UseFormReturn<RoomCreateFormData>;
@@ -105,14 +104,14 @@ export const RoomCreateFormFields = ({ form }: RoomCreateFormFieldsProps) => {
       </div>
 
       <div>
-        <SelectDropdown
-          label={t('form.genderPolicy')}
-          options={GENDER_POLICY_OPTIONS.map((opt) => ({
-            value: opt.value,
-            label: t(opt.labelKey),
-          }))}
+        <GenderSelect
+          kind="roomPolicy"
           value={watch('genderPolicy')}
-          onChange={(e) => setValue('genderPolicy', e.target.value as GenderPolicy, { shouldValidate: true })}
+          onChange={(val) => {
+            if (isValidGenderPolicy(val)) {
+              setValue('genderPolicy', val, { shouldValidate: true });
+            }
+          }}
         />
       </div>
 

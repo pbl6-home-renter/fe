@@ -298,5 +298,21 @@
     "range": "{{from}}–{{to}} / {{total}} kết quả",
     "previousPage": "Trang trước",
     "nextPage": "Trang sau"
+  },
+  "gender": {
+    "all": "Tất cả giới tính",
+    "personLabel": "Giới tính",
+    "personPlaceholder": "Chọn giới tính",
+    "roomPolicyLabel": "Đối tượng thuê",
+    "person": {
+      "male": "Nam",
+      "female": "Nữ",
+      "other": "Khác"
+    },
+    "roomPolicy": {
+      "any": "Không giới hạn",
+      "male": "Chỉ nam",
+      "female": "Chỉ nữ"
+    }
   }
 }

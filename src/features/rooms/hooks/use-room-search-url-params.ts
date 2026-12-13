@@ -1,6 +1,6 @@
 import { useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { GenderPolicy } from '../enums/gender-policy.enum';
+import { GenderPolicy } from '@/types/gender';
 import type { SortValue } from '../constants/search.constants';
 
 export interface RoomSearchFiltersState {
