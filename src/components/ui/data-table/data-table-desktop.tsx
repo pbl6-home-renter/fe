@@ -96,7 +96,7 @@ export const DataTableDesktop = <TData,>({
                       scope="col"
                       aria-sort={sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : 'none'}
                       className={cn(
-                        'relative px-4 text-xs font-semibold uppercase tracking-wide text-rentify-text-secondary',
+                        'relative overflow-hidden whitespace-nowrap px-4 text-xs font-semibold uppercase tracking-wide text-rentify-text-secondary',
                         align === 'center' && 'text-center',
                         align === 'right' && 'text-right',
                       )}
@@ -183,7 +183,7 @@ export const DataTableDesktop = <TData,>({
                         <td
                           key={cell.id}
                           className={cn(
-                            'bg-rentify-surface px-4 text-sm text-rentify-text-primary group-hover:bg-surface-container-low',
+                            'overflow-hidden bg-rentify-surface px-4 text-sm text-rentify-text-primary group-hover:bg-surface-container-low',
                             align === 'center' && 'text-center',
                             align === 'right' && 'text-right',
                           )}
