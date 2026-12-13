@@ -1,143 +1,103 @@
 import { useTranslation } from 'react-i18next';
-import { formatVnd } from '@/lib/utils/format';
+import { AlertBanner } from '@/components/feedback/alert-banner';
 import { ErrorState } from '@/components/feedback/error-state';
 import { Skeleton } from '@/components/feedback/skeleton';
 import { Button } from '@/components/ui/button';
-import { BackLink } from '@/components/ui/back-link';
-import { Card } from '@/components/ui/card';
-import { Dialog } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { PageHeader } from '@/components/ui/page-header';
-import { ROUTES } from '@/config/routes.config';
-import { getMediaAccept } from '@/features/media/constants/media.constants';
-import { MediaPurpose } from '@/features/media/types/media.dto';
+import { formatDateTime } from '@/lib/utils/format';
 import { IssueEditDialog } from '../components/issue-edit-dialog';
-import { IssuePhoto } from '../components/issue-photo';
+import { IssueCancelDialog } from '../components/detail/issue-cancel-dialog';
+import { IssueDetailHeader } from '../components/detail/issue-detail-header';
+import { IssueOverviewCard } from '../components/detail/issue-overview-card';
+import { IssuePhotosCard } from '../components/detail/issue-photos-card';
+import { IssueResolutionCard } from '../components/detail/issue-resolution-card';
 import { useIssueDetailPage } from '../hooks/use-issue-detail-page';
 
 export const IssueDetailPage = () => {
-  const { t, i18n } = useTranslation('issues');
+  const { t } = useTranslation('issues');
   const state = useIssueDetailPage();
-  if (state.query.isLoading) return <Skeleton className="h-64 w-full rounded-2xl" />;
-  if (!state.query.data)
+
+  if (state.query.isLoading) {
     return (
-      <ErrorState title={t('loadError')} retryText={t('retry')} onRetry={() => void state.query.refetch()}>
-        <Button variant="outline" onClick={state.goBack}>
-          {t('back')}
-        </Button>
-      </ErrorState>
+      <div className="space-y-6" role="status" aria-label={t('title')}>
+        <Skeleton className="h-5 w-36 rounded-lg" />
+        <Skeleton className="h-28 w-full rounded-2xl" />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="space-y-6 lg:col-span-2">
+            <Skeleton className="h-64 w-full rounded-2xl" />
+            <Skeleton className="h-56 w-full rounded-2xl" />
+          </div>
+          <Skeleton className="h-72 w-full rounded-2xl lg:col-span-1" />
+        </div>
+      </div>
     );
+  }
+
+  if (!state.query.data) {
+    return (
+      <div className="py-12">
+        <ErrorState title={t('loadError')} retryText={t('retry')} onRetry={() => void state.query.refetch()}>
+          <Button type="button" variant="outline" onClick={state.goBack}>
+            {t('back')}
+          </Button>
+        </ErrorState>
+      </div>
+    );
+  }
+
   const issue = state.query.data;
+
   return (
-    <div className="space-y-4">
-      <BackLink to={ROUTES.LANDLORD.ISSUES}>{t('back')}</BackLink>
-      <PageHeader
-        title={issue.title}
-        description={`${issue.buildingName} · ${issue.roomName}`}
-        actions={
-          <>
-            {issue.canUpdate && (
-              <Button variant="outline" onClick={() => state.setEditOpen(true)}>
-                {t('edit')}
-              </Button>
-            )}
-            {issue.canUpdate && issue.status === 'open' && (
-              <Button isLoading={state.isUpdating} onClick={() => state.advance('in_progress')}>
-                {t('start')}
-              </Button>
-            )}
-            {issue.canUpdate && issue.status === 'in_progress' && (
-              <Button isLoading={state.isUpdating} onClick={() => state.advance('resolved')}>
-                {t('resolve')}
-              </Button>
-            )}
-            {issue.canCancel && (
-              <Button variant="danger" onClick={() => state.setCancelOpen(true)}>
-                {t('cancelIssue')}
-              </Button>
-            )}
-          </>
-        }
+    <div className="space-y-6">
+      <IssueDetailHeader
+        issue={issue}
+        isUpdating={state.isUpdating}
+        onEdit={() => state.setEditOpen(true)}
+        onAdvance={state.advance}
+        onCancel={() => state.setCancelOpen(true)}
       />
-      <Card className="space-y-3">
-        <p>
-          <strong>{t('statusLabel')}:</strong> {t(`statuses.${issue.status}`)}
-        </p>
-        <p>
-          <strong>{t('category')}:</strong> {t(`categories.${issue.category}`)}
-        </p>
-        <p>
-          <strong>{t('urgency')}:</strong> {t(`urgencies.${issue.urgency}`)}
-        </p>
-        <p>
-          <strong>{t('createdAt')}:</strong>{' '}
-          {new Intl.DateTimeFormat(i18n.language.startsWith('en') ? 'en-US' : 'vi-VN', { dateStyle: 'medium' }).format(
-            new Date(issue.createdAt),
-          )}
-        </p>
-        {issue.description && <p className="whitespace-pre-wrap">{issue.description}</p>}
-        {issue.assignedTo && (
-          <p>
-            <strong>{t('assignedTo')}:</strong> {issue.assignedTo}
-          </p>
-        )}
-        {issue.repairCost !== null && (
-          <p className="tabular-nums">
-            <strong>{t('repairCost')}:</strong> {formatVnd(issue.repairCost)}
-          </p>
-        )}
-        {issue.resolutionNote && (
-          <p className="whitespace-pre-wrap">
-            <strong>{t('resolutionNote')}:</strong> {issue.resolutionNote}
-          </p>
-        )}
-      </Card>
-      <Card className="space-y-4">
-        <h2 className="font-semibold">{t('photos')}</h2>
-        {issue.issuePhotoMediaIds.length ? (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {issue.issuePhotoMediaIds.map((id) => (
-              <IssuePhoto key={id} id={id} />
-            ))}
-          </div>
-        ) : (
-          <p>{t('noPhotos')}</p>
-        )}
-        {issue.canUploadPhotos && (
-          <Input
-            type="file"
-            label={t('addPhoto')}
-            accept={getMediaAccept(MediaPurpose.ISSUE_PHOTO)}
-            disabled={state.upload.isUploading}
-            onChange={state.uploadFile}
+
+      {issue.status === 'resolved' && (
+        <AlertBanner variant="success" title={t('detail.resolvedBannerTitle')}>
+          {issue.closedAt
+            ? t('detail.resolvedBannerMessage', { time: formatDateTime(issue.closedAt) })
+            : t('detail.resolvedBannerFallback')}
+        </AlertBanner>
+      )}
+
+      {issue.status === 'cancelled' && (
+        <AlertBanner variant="warning" title={t('detail.cancelledBannerTitle')}>
+          {issue.closedAt
+            ? t('detail.cancelledBannerMessage', { time: formatDateTime(issue.closedAt) })
+            : t('detail.cancelledBannerFallback')}
+        </AlertBanner>
+      )}
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2">
+          <IssueOverviewCard issue={issue} />
+          <IssuePhotosCard
+            photoIds={issue.issuePhotoMediaIds}
+            canUpload={issue.canUploadPhotos}
+            isUploading={state.upload.isUploading}
+            uploadProgress={state.upload.progress}
+            onUploadFile={state.uploadFile}
+            onCancelUpload={state.upload.cancel}
           />
-        )}
-        {state.upload.isUploading && (
-          <div>
-            <p>{t('uploading', { progress: state.upload.progress })}</p>
-            <Button variant="outline" onClick={state.upload.cancel}>
-              {t('cancelUpload')}
-            </Button>
-          </div>
-        )}
-      </Card>
+        </div>
+
+        <div className="space-y-6 lg:col-span-1">
+          <IssueResolutionCard issue={issue} onEdit={() => state.setEditOpen(true)} />
+        </div>
+      </div>
+
       {state.editOpen && <IssueEditDialog issue={issue} onClose={() => state.setEditOpen(false)} />}
-      <Dialog
+
+      <IssueCancelDialog
         open={state.cancelOpen}
-        title={t('confirmCancel')}
+        issueTitle={issue.title}
+        isCancelling={state.isCancelling}
         onClose={() => state.setCancelOpen(false)}
-        closeOnEsc={!state.isCancelling}
-        closeOnOutsideClick={!state.isCancelling}
-        footer={
-          <>
-            <Button variant="outline" onClick={() => state.setCancelOpen(false)} disabled={state.isCancelling}>
-              {t('cancel')}
-            </Button>
-            <Button variant="danger" onClick={state.confirmCancel} isLoading={state.isCancelling}>
-              {t('confirm')}
-            </Button>
-          </>
-        }
+        onConfirm={state.confirmCancel}
       />
     </div>
   );

@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ColumnDef } from '@tanstack/react-table';
+import { Badge } from '@/components/ui/badge';
 import { formatDate } from '@/lib/utils/format';
+import { ISSUE_STATUS_BADGE_VARIANT, ISSUE_URGENCY_BADGE_VARIANT } from '../constants/issue.constants';
 import type { IssueListItem } from '../types/issue.dto';
 
 export const useIssueListColumns = (): ColumnDef<IssueListItem, unknown>[] => {
@@ -48,7 +50,11 @@ export const useIssueListColumns = (): ColumnDef<IssueListItem, unknown>[] => {
         minSize: 100,
         enableSorting: false,
         meta: { label: t('urgency') },
-        cell: ({ row }) => <span className="text-sm">{t(`urgencies.${row.original.urgency}`)}</span>,
+        cell: ({ row }) => (
+          <Badge variant={ISSUE_URGENCY_BADGE_VARIANT[row.original.urgency]}>
+            {t(`urgencies.${row.original.urgency}`)}
+          </Badge>
+        ),
       },
       {
         accessorKey: 'status',
@@ -57,7 +63,11 @@ export const useIssueListColumns = (): ColumnDef<IssueListItem, unknown>[] => {
         minSize: 100,
         enableSorting: false,
         meta: { label: t('statusLabel') },
-        cell: ({ row }) => <span className="text-sm font-medium">{t(`statuses.${row.original.status}`)}</span>,
+        cell: ({ row }) => (
+          <Badge variant={ISSUE_STATUS_BADGE_VARIANT[row.original.status]}>
+            {t(`statuses.${row.original.status}`)}
+          </Badge>
+        ),
       },
       {
         accessorKey: 'createdAt',
