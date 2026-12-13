@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar } from '@/components/ui/avatar';
+import { formatAreaLabel } from '@/features/administrative-units/utils/format-area-label';
 import { useGenderLabel } from '@/hooks/use-gender-label';
 import { formatVnd } from '@/lib/utils/format';
 import { LIFESTYLE_ITEMS } from '../../constants/roommate.constants';
@@ -43,7 +44,7 @@ export const RoommateCard = ({
   );
   const locationDisplay =
     profile.preferredArea ||
-    [profile.preferredDistrict, profile.preferredProvince].filter(Boolean).join(', ') ||
+    formatAreaLabel(profile.preferredDistrict, profile.preferredProvince) ||
     t('card.anyLocation');
   const age = profile.birthYear ? new Date().getFullYear() - profile.birthYear : null;
 

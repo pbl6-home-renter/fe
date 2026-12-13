@@ -105,26 +105,14 @@ const RoomFilterModalDialog = ({ open, onClose, filters, onApply, onReset }: Roo
     >
       <div className="space-y-6 py-2">
         {/* 1. Location Cascading Select */}
-        <div className="space-y-2">
-          <label className="text-xs font-bold text-rentify-text-primary uppercase tracking-wide">
-            {t('search.locationGroup')}
-          </label>
-          <ProvinceWardSelect
-            province={province}
-            ward={ward}
-            onChange={(vals) => {
-              setProvince(vals.province);
-              setWard(vals.ward);
-            }}
-            onProvinceChange={(p) => {
-              setProvince(p);
-              setWard('');
-            }}
-            onWardChange={setWard}
-            provincePlaceholder={t('search.selectProvincePlaceholder')}
-            wardPlaceholder={t('search.selectWardPlaceholder')}
-          />
-        </div>
+        <ProvinceWardSelect
+          province={province}
+          ward={ward}
+          onChange={(vals) => {
+            setProvince(vals.province);
+            setWard(vals.ward);
+          }}
+        />
 
         {/* 2. Price Range (Dual Slider + 4 Quick Chips) */}
         <div className="space-y-3 pt-1 border-t border-rentify-divider">

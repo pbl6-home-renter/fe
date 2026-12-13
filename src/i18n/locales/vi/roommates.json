@@ -14,7 +14,6 @@
   "filter": {
     "title": "Bộ lọc tìm kiếm",
     "reset": "Đặt lại",
-    "locationLabel": "Khu vực mong muốn",
     "applyAction": "Áp dụng bộ lọc"
   },
   "card": {
