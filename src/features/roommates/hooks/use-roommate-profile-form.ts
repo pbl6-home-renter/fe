@@ -1,21 +1,19 @@
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { getApiErrorCode } from '@/lib/api/errors';
 import { isValidGender } from '@/types/gender';
+import { ROOMMATE_PROFILE_API_ERROR_FIELD_MAP } from '../constants/roommate.constants';
 import { roommateProfileSchema, type RoommateProfileFormData } from '../forms/roommate-profile.schema';
 import { useMyRoommateProfileQuery } from './use-my-roommate-profile-query';
 import { useSaveRoommateProfileMutation } from './use-save-roommate-profile-mutation';
 
 export const useRoommateProfileForm = (onSuccessCallback?: () => void) => {
   const { data: profile, isLoading: isFetchingProfile } = useMyRoommateProfileQuery();
-  const saveMutation = useSaveRoommateProfileMutation({
-    onSuccess: () => {
-      onSuccessCallback?.();
-    },
-  });
 
   const form = useForm<RoommateProfileFormData>({
     resolver: zodResolver(roommateProfileSchema),
+    mode: 'onTouched',
     defaultValues: {
       isVisible: true,
       bio: '',
@@ -37,6 +35,19 @@ export const useRoommateProfileForm = (onSuccessCallback?: () => void) => {
         cooking: false,
         guestsAllowed: false,
       },
+    },
+  });
+
+  const saveMutation = useSaveRoommateProfileMutation({
+    onSuccess: () => {
+      onSuccessCallback?.();
+    },
+    onError: (error) => {
+      const code = getApiErrorCode(error);
+      const mapping = code ? ROOMMATE_PROFILE_API_ERROR_FIELD_MAP[code] : undefined;
+      if (mapping) {
+        form.setError(mapping.field, { type: 'manual', message: mapping.messageKey }, { shouldFocus: true });
+      }
     },
   });
 
