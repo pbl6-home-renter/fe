@@ -67,7 +67,7 @@ export const RoommateCard = ({
         {/* Candidate Profile Header */}
         <div className="flex items-start gap-3.5">
           <Avatar
-            name={profile.tenantName || 'Tenant'}
+            name={profile.tenantName || t('card.anonymousTenant')}
             src={profile.avatarUrl}
             size="lg"
             className="ring-2 ring-rentify-primary/20"

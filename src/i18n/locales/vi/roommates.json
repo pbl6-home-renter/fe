@@ -97,9 +97,25 @@
     "lifestyleTitle": "Thói quen sinh hoạt",
     "saveAction": "Lưu hồ sơ",
     "saving": "Đang lưu...",
-    "saveSuccess": "Đã lưu hồ sơ tìm bạn ở ghép thành công!",
-    "errors": {
-      "birthYearInvalid": "Năm sinh không hợp lệ"
-    }
+    "saveSuccess": "Đã lưu hồ sơ tìm bạn ở ghép thành công!"
+  },
+  "errors": {
+    "birthYearInvalid": "Năm sinh không hợp lệ",
+    "bioRequiredWhenVisible": "Vui lòng nhập giới thiệu bản thân khi công khai hồ sơ",
+    "bioTooLong": "Giới thiệu bản thân không được vượt quá 1000 ký tự",
+    "occupationTooLong": "Nghề nghiệp không được vượt quá 100 ký tự",
+    "budgetInvalid": "Ngân sách không hợp lệ",
+    "budgetMaxBelowMin": "Ngân sách tối đa không được nhỏ hơn ngân sách tối thiểu",
+    "budgetTooLarge": "Ngân sách vượt quá giới hạn cho phép",
+    "moveInDateInvalid": "Ngày dự kiến chuyển vào không hợp lệ"
+  },
+  "apiErrors": {
+    "ROOMMATE_BIO_REQUIRED": "Vui lòng nhập giới thiệu bản thân khi công khai hồ sơ",
+    "ROOMMATE_BIO_TOO_LONG": "Giới thiệu bản thân không được vượt quá 1000 ký tự",
+    "ROOMMATE_BIRTH_YEAR_INVALID": "Năm sinh không hợp lệ",
+    "ROOMMATE_BUDGET_INVALID": "Ngân sách không hợp lệ",
+    "ROOMMATE_BUDGET_RANGE_INVALID": "Ngân sách tối thiểu không được lớn hơn ngân sách tối đa",
+    "ROOMMATE_MOVE_IN_DATE_INVALID": "Ngày dự kiến chuyển vào không hợp lệ",
+    "ROOMMATE_OCCUPATION_TOO_LONG": "Nghề nghiệp không được vượt quá 100 ký tự"
   }
 }

@@ -48,7 +48,7 @@ export const RoommateDetailModal = ({
       onClose={onClose}
       title={
         <div className="flex items-center gap-3">
-          <Avatar name={profile.tenantName || 'Tenant'} src={profile.avatarUrl} size="md" />
+          <Avatar name={profile.tenantName || t('card.anonymousTenant')} src={profile.avatarUrl} size="md" />
           <div>
             <div className="text-base font-bold text-rentify-text-primary">
               {profile.tenantName || t('card.anonymousTenant')}

@@ -18,5 +18,21 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'crypto',
+          property: 'randomUUID',
+          message: 'Use createUuid() from "@/lib/utils/uuid" instead; crypto.randomUUID is undefined on plain HTTP.',
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/lib/utils/uuid.ts'],
+    rules: {
+      'no-restricted-properties': 'off',
+    },
   },
 ]);

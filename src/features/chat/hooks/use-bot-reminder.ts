@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useNotify } from '@/lib/notifications/use-notify';
+import { createUuid } from '@/lib/utils/uuid';
 import { useContractQuery } from '@/features/contracts/hooks/use-contract-query';
 import { ContractStatus } from '@/features/contracts/enums/contract-status.enum';
 import { useInvoicesQuery } from '@/features/invoices/hooks/use-invoices-query';
@@ -58,7 +59,7 @@ export const useBotReminder = (conversationId: string, contractId: string, open:
     if (!canSend || mutation.isPending) return;
     const fingerprint = `${conversationId}:${template}:${resourceId}`;
     if (!attempt.current || attempt.current.fingerprint !== fingerprint)
-      attempt.current = { fingerprint, id: crypto.randomUUID() };
+      attempt.current = { fingerprint, id: createUuid() };
     mutation.mutate({ resourceId, clientMessageId: attempt.current.id });
   };
   return {
