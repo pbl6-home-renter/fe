@@ -8,6 +8,7 @@ import { LandlordHomeBanner } from './landlord/landlord-home-banner';
 import { LandlordKpiGrid } from './landlord/landlord-kpi-grid';
 import { LandlordFocusTabs } from './landlord/landlord-focus-tabs';
 import { LandlordQuickActions } from './landlord/landlord-quick-actions';
+import { LandlordRevenueSection } from './landlord/landlord-revenue-section';
 
 export interface LandlordDashboardFullStateProps {
   buildings: BuildingMyListItemDto[];
@@ -30,6 +31,7 @@ export interface LandlordDashboardFullStateProps {
 }
 
 export const LandlordDashboardFullState = ({
+  buildings,
   metrics,
   recentInvoices = [],
   recentIssues = [],
@@ -54,7 +56,10 @@ export const LandlordDashboardFullState = ({
       {/* 2. Operational KPIs: Buildings, Occupancy, Active Contracts, Open Issues */}
       <LandlordKpiGrid metrics={metrics} />
 
-      {/* 3. Core Workspace: Left = Action Focus (Issues/Invoices), Right = Quick Tools */}
+      {/* 3. Revenue & Debt Statistics */}
+      <LandlordRevenueSection buildings={buildings} />
+
+      {/* 4. Core Workspace: Left = Action Focus (Issues/Invoices), Right = Quick Tools */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-8">
           <LandlordFocusTabs
