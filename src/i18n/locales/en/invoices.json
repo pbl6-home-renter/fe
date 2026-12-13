@@ -359,6 +359,7 @@
     "INVOICE_PAYMENT_CLOSING": "This invoice is currently closing payment processing; QR is temporarily unavailable.",
     "PAYMENT_ACCOUNT_NOT_CONFIGURED": "The landlord has not verified a SePay receiving account yet.",
     "INVOICE_NOT_PENDING": "This action is only allowed for pending invoices.",
+    "INVOICE_TOTAL_ZERO": "An invoice with a total of 0 VND cannot be issued. Check the rent and fees.",
     "TOTAL_NEGATIVE": "Invoice total cannot be negative. Check your discount items.",
     "IDEMPOTENCY_KEY_REUSED": "Idempotency key was reused for a different payload. Please retry.",
     "INVOICE_IDS_REQUIRED": "Select at least one invoice to issue.",

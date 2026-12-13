@@ -359,6 +359,7 @@
     "INVOICE_PAYMENT_CLOSING": "Hóa đơn đang trong quá trình đóng/hủy thanh toán, tạm thời không thể tạo mã QR.",
     "PAYMENT_ACCOUNT_NOT_CONFIGURED": "Chủ nhà chưa cấu hình tài khoản nhận tiền SePay hợp lệ.",
     "INVOICE_NOT_PENDING": "Chỉ có thể thực hiện trên hóa đơn đang chờ phát hành.",
+    "INVOICE_TOTAL_ZERO": "Không thể phát hành hóa đơn có tổng tiền 0 đ. Kiểm tra lại tiền thuê và các khoản phí.",
     "TOTAL_NEGATIVE": "Tổng hóa đơn không được âm. Kiểm tra lại các khoản giảm trừ.",
     "IDEMPOTENCY_KEY_REUSED": "Mã yêu cầu phát hành đã được dùng cho danh sách khác. Vui lòng thử lại.",
     "INVOICE_IDS_REQUIRED": "Chọn ít nhất một hóa đơn để phát hành.",
