@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Plus, AlertTriangle, DoorOpen } from 'lucide-react';
+import { Plus, DoorOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -45,10 +45,7 @@ export const BuildingRoomList = ({ buildingId, buildingName, buildingStatus }: B
       {/* Unapproved notice */}
       {!isBuildingApproved && (
         <AlertBanner variant="warning" title={t('unapprovedAlertTitle')}>
-          <div className="flex items-center gap-2 mt-1 text-xs">
-            <AlertTriangle className="w-4 h-4 text-rentify-warning shrink-0" />
-            <p>{t('unapprovedAlertDesc')}</p>
-          </div>
+          {t('unapprovedAlertDesc')}
         </AlertBanner>
       )}
 

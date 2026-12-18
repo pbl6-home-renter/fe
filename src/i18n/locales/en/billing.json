@@ -35,7 +35,7 @@
     "setupButton": "Set up rate policy",
     "roomInheritNotice": "This room inherits utility rates from the building. You can configure custom rates if this room has special pricing.",
     "missingRatesTitle": "No service rates configured",
-    "missingRatesDesc": "In accordance with system policy (P6-D72), invoices will be blocked if electricity or water rates are missing. Please set up rates before creating invoices."
+    "missingRatesDesc": "Set up electricity and water rates before issuing invoices."
   },
   "dialog": {
     "serviceIndex": "Service #{{index}}",

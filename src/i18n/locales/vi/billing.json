@@ -35,7 +35,7 @@
     "setupButton": "Thiết lập biểu giá",
     "roomInheritNotice": "Phòng này đang kế thừa biểu giá dịch vụ chung từ tòa nhà. Bạn có thể thiết lập biểu giá riêng nếu phòng có thỏa thuận giá khác.",
     "missingRatesTitle": "Chưa thiết lập biểu giá dịch vụ",
-    "missingRatesDesc": "Theo quy tắc hệ thống (P6-D72), hóa đơn sẽ bị chặn phát hành nếu thiếu đơn giá điện hoặc nước. Vui lòng thiết lập biểu giá trước khi tạo hóa đơn."
+    "missingRatesDesc": "Cần thiết lập đơn giá điện và nước trước khi phát hành hóa đơn."
   },
   "dialog": {
     "serviceIndex": "Dịch vụ #{{index}}",

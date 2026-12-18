@@ -96,13 +96,13 @@ export const LandlordKpiGrid = ({ metrics }: LandlordKpiGridProps) => {
             {openIssues}
           </span>
           <span
-            className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+            className={`whitespace-nowrap text-xs font-semibold px-2.5 py-0.5 rounded-full ${
               openIssues > 0
                 ? 'text-rentify-warning bg-rentify-warning/10'
                 : 'text-rentify-success bg-rentify-success/10'
             }`}
           >
-            {openIssues > 0 ? t('full.statusPendingTag') : t('full.statusActiveTag')}
+            {openIssues > 0 ? t('full.statusPendingTag') : t('full.issuesClearTag')}
           </span>
         </div>
       </Card>

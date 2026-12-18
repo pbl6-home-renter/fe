@@ -99,7 +99,7 @@ export const AdminTenancyStatsSection = ({
             <span className="text-2xl sm:text-3xl font-extrabold text-rentify-text-rentify-primary tracking-tight tabular-nums">
               {totalBuildings}
             </span>
-            <span className="text-xs font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
+            <span className="whitespace-nowrap text-xs font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
               {t('full.statusActiveTag')}
             </span>
           </div>

@@ -123,8 +123,8 @@ export const AdminUserStatsSection = ({
             <span className="text-2xl sm:text-3xl font-extrabold text-rentify-success tracking-tight tabular-nums">
               {byStatus.active}
             </span>
-            <span className="text-xs font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
-              {t('full.statusActiveTag')}
+            <span className="whitespace-nowrap text-xs font-semibold text-rentify-success bg-rentify-success/10 px-2 py-0.5 rounded-full">
+              {t('admin.activeUsersTag')}
             </span>
           </div>
         </Card>

@@ -142,8 +142,8 @@
   "floorDisplay": "Floor {{floor}}",
   "cancel": "Cancel",
   "activeIssuesTooltip": "{{count}} open issues",
-  "unapprovedAlertTitle": "Awaiting Property Approval",
-  "unapprovedAlertDesc": "This property is currently pending administrative review. You will be able to add and manage rooms once it is approved.",
+  "unapprovedAlertTitle": "Pending property approval",
+  "unapprovedAlertDesc": "You can add and manage rooms once this property is approved.",
   "list": {
     "title": "Room Directory",
     "subtitle": "Track occupancy rates, listing prices, and tenant details",

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { AlertCircle, Building2, Edit3, Plus, RotateCcw } from 'lucide-react';
+import { Building2, Edit3, Plus, RotateCcw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -98,10 +98,7 @@ export const RatePolicyCard = ({
           </AlertBanner>
         ) : (
           <AlertBanner variant="warning" title={t('ratePolicy.missingRatesTitle')}>
-            <div className="flex items-start gap-2 mt-1 text-xs">
-              <AlertCircle className="w-4 h-4 text-rentify-warning shrink-0 mt-0.5" />
-              <p>{t('ratePolicy.missingRatesDesc')}</p>
-            </div>
+            {t('ratePolicy.missingRatesDesc')}
           </AlertBanner>
         )
       ) : (

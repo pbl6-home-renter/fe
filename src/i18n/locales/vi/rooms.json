@@ -142,8 +142,8 @@
   "floorDisplay": "Tầng {{floor}}",
   "cancel": "Hủy bỏ",
   "activeIssuesTooltip": "{{count}} sự cố đang mở",
-  "unapprovedAlertTitle": "Cần chờ Admin duyệt tòa nhà",
-  "unapprovedAlertDesc": "Hồ sơ tòa nhà đang trong quá trình xét duyệt hoặc cần bổ sung. Bạn chỉ có thể tạo và quản lý phòng sau khi hồ sơ được phê duyệt.",
+  "unapprovedAlertTitle": "Chờ duyệt tòa nhà",
+  "unapprovedAlertDesc": "Bạn có thể thêm và quản lý phòng sau khi tòa nhà được phê duyệt.",
   "list": {
     "title": "Danh sách buồng phòng",
     "subtitle": "Theo dõi tình trạng lấp đầy, giá niêm yết và thông tin khách thuê",
