@@ -109,6 +109,9 @@
   },
   "navigation": {
     "home": "Home",
+    "dashboard": "Dashboard",
+    "operations": "Operations",
+    "buildingManagement": "Building Management",
     "explore": "Explore",
     "overview": "Overview",
     "tenantOverview": "Room Overview",

@@ -104,7 +104,7 @@ export const ContractListTable = (props: ContractListTableProps) => {
         <DataTableToolbar
           searchValue={props.searchValue}
           onSearchChange={props.onSearchChange}
-          searchPlaceholder={t('columns.code') + ', ' + t('columns.room') + '...'}
+          searchPlaceholder={t('columns.room') + ', ' + t('columns.tenant') + '...'}
           filters={
             <div className="flex flex-wrap items-center gap-2">
               <div className="w-48">

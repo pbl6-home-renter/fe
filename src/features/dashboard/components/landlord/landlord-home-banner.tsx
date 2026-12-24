@@ -27,7 +27,6 @@ export const LandlordHomeBanner = ({ userName, onOpenCreateModal, onViewAllBuild
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-rentify-on-primary">
             {t('full.dashboardTitle')}
           </h1>
-          <p className="text-xs sm:text-sm text-rentify-on-primary/80 pt-1 leading-relaxed">{t('full.heroSubtitle')}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">

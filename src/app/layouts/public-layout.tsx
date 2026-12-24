@@ -1,28 +1,21 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Globe, LogIn } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 import { RentifyLogo } from '@/components/ui/rentify-logo';
 import { Button } from '@/components/ui/button';
 import { AppFooter } from './components/app-footer';
 import { Role } from '@/types/role';
 import { ROUTES } from '@/config/routes.config';
-import { changeLanguage } from '@/i18n/i18n';
 
 export interface PublicLayoutProps {
   children?: ReactNode;
 }
 
 export const PublicLayout = ({ children }: PublicLayoutProps) => {
-  const { t, i18n } = useTranslation('common');
+  const { t } = useTranslation('common');
   const navigate = useNavigate();
   const location = useLocation();
-  const currentLanguage = i18n.language || 'vi';
-
-  const toggleLanguage = () => {
-    const nextLang = currentLanguage === 'vi' ? 'en' : 'vi';
-    void changeLanguage(nextLang);
-  };
 
   const isExploreActive = location.pathname === ROUTES.HOME || location.pathname === ROUTES.ROOMS_SEARCH;
   const isRoommatesActive = location.pathname === ROUTES.TENANT.ROOMMATES;
@@ -73,18 +66,6 @@ export const PublicLayout = ({ children }: PublicLayoutProps) => {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Language Switcher */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleLanguage}
-              className="h-9 px-2.5 text-xs font-semibold text-rentify-text-secondary hover:text-rentify-text-primary"
-              aria-label={t('switchLanguage')}
-            >
-              <Globe className="h-4 w-4 mr-1.5 text-rentify-outline" />
-              <span className="uppercase">{currentLanguage}</span>
-            </Button>
-
             {/* Login Button */}
             <Button
               variant="primary"

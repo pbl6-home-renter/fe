@@ -52,7 +52,6 @@ export const RoommatesPage = () => {
     <div className="space-y-6">
       <PageHeader
         title={t('page.title')}
-        description={t('page.subtitle')}
         actions={
           <div className="flex items-center gap-2">
             {isAuthenticated ? (

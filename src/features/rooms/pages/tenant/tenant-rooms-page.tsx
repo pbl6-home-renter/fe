@@ -40,7 +40,7 @@ export const TenantRoomsPage = () => {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('tenantRoom.title')} description={t('tenantRoom.subtitle')} />
+      <PageHeader title={t('tenantRoom.title')} />
 
       {isLoading ? (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2" role="status">

@@ -8,7 +8,7 @@ export const TenantContractListPage = () => {
   const { query, tableState, status, setStatus } = useTenantContractList();
   return (
     <div className="space-y-6">
-      <PageHeader title={t('tenant.title')} description={t('tenant.subtitle')} />
+      <PageHeader title={t('tenant.title')} />
       <TenantContractListTable
         contracts={query.data?.items ?? []}
         rowCount={query.data?.pagination.totalItems ?? 0}

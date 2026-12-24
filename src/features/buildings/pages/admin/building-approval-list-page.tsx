@@ -12,7 +12,6 @@ export const BuildingApprovalListPage = () => {
     <div className="space-y-6">
       <PageHeader
         title={t('admin.queueTitle')}
-        description={t('admin.queueSubtitle')}
         actions={<Badge variant="warning">{t('admin.totalPendingBadge', { count: totalItems })}</Badge>}
       />
 

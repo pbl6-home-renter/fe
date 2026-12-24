@@ -109,6 +109,9 @@
   },
   "navigation": {
     "home": "Trang chủ",
+    "dashboard": "Dashboard",
+    "operations": "Vận hành",
+    "buildingManagement": "Quản lý tòa nhà",
     "explore": "Khám phá",
     "overview": "Tổng quan",
     "tenantOverview": "Tổng quan phòng",

@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Building2, ChevronDown, Home, LogOut, Settings, Shield, User } from 'lucide-react';
+import { Building2, ChevronDown, Globe, Home, LogOut, Settings, Shield, User } from 'lucide-react';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { CurrentUserAvatar } from '@/features/users/components/current-user-avatar';
+import { changeLanguage } from '@/i18n/i18n';
 import { Badge } from '@/components/ui/badge';
 import {
   DropdownMenu,
@@ -22,12 +23,17 @@ export interface UserMenuDropdownProps {
 
 export const UserMenuDropdown = ({ onOpenLogoutModal }: UserMenuDropdownProps) => {
   const { user, role } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const isNavAllowed = useLockedNavFilter();
   const [isOpen, setIsOpen] = useState(false);
   const logoutRequested = useRef(false);
   const portalMeta = getPortalMetaByRole(role);
+  const currentLanguage = i18n.language || 'vi';
+
+  const handleToggleLanguage = () => {
+    void changeLanguage(currentLanguage === 'vi' ? 'en' : 'vi');
+  };
 
   const getRoleIcon = () => {
     if (role === 'admin') return <Shield className="h-3.5 w-3.5" />;
@@ -99,6 +105,21 @@ export const UserMenuDropdown = ({ onOpenLogoutModal }: UserMenuDropdownProps) =
             {t('settings')}
           </DropdownMenuItem>
         )}
+        <DropdownMenuItem
+          className="min-h-10 justify-between gap-2.5 rounded-xl px-3 text-xs font-medium text-rentify-text-secondary focus:text-rentify-text-primary"
+          onSelect={(event) => {
+            event.preventDefault();
+            handleToggleLanguage();
+          }}
+        >
+          <span className="flex items-center gap-2.5">
+            <Globe className="h-4 w-4 shrink-0 text-rentify-primary" aria-hidden="true" />
+            <span>{t('switchLanguage')}</span>
+          </span>
+          <span className="rounded-md bg-rentify-background px-1.5 py-0.5 text-xs font-semibold uppercase text-rentify-primary">
+            {currentLanguage}
+          </span>
+        </DropdownMenuItem>
 
         <DropdownMenuSeparator />
         <DropdownMenuItem

@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router-dom';
 import { ProtectedRoute } from '../protected-route';
 import { Role } from '@/types/role';
 import { ROUTES } from '@/config/routes.config';
+import { LandlordAnalyticsPage } from '@/features/dashboard/pages/landlord-analytics-page';
 import { BuildingListPage } from '@/features/buildings/pages/building-list-page';
 import { BuildingDetailPage } from '@/features/buildings/pages/building-detail-page';
 import { RoomListPage } from '@/features/rooms/pages/room-list-page';
@@ -11,6 +12,14 @@ import { TenantListPage } from '@/features/tenants/pages/tenant-list-page';
 import { TenantDetailPage } from '@/features/tenants/pages/tenant-detail-page';
 
 export const landlordRoutes: RouteObject[] = [
+  {
+    path: ROUTES.LANDLORD.ANALYTICS,
+    element: (
+      <ProtectedRoute allowedRoles={[Role.LANDLORD]}>
+        <LandlordAnalyticsPage />
+      </ProtectedRoute>
+    ),
+  },
   {
     path: ROUTES.LANDLORD.BUILDINGS,
     element: (

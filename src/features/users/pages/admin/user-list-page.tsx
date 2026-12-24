@@ -50,7 +50,6 @@ export const UserListPage = () => {
     <div className="space-y-6">
       <PageHeader
         title={t('list.title')}
-        description={t('list.subtitle')}
         actions={
           <Badge variant="primary" leadingIcon={<Users className="h-4 w-4" />}>
             {t('list.totalBadge', { count: totalItems })}

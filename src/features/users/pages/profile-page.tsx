@@ -17,10 +17,7 @@ export const ProfilePage = () => {
   if (query.isLoading) {
     return (
       <div className="space-y-6">
-        <div className="space-y-2">
-          <Skeleton className="h-8 w-48 rounded-xl" />
-          <Skeleton className="h-4 w-80 rounded-lg" />
-        </div>
+        <Skeleton className="h-8 w-48 rounded-xl" />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Skeleton className="h-80 w-full rounded-2xl lg:col-span-1" />
           <Skeleton className="h-96 w-full rounded-2xl lg:col-span-2" />
@@ -32,7 +29,7 @@ export const ProfilePage = () => {
   if (query.isError || !user) {
     return (
       <div className="space-y-6">
-        <PageHeader title={t('profile.title')} description={t('profile.subtitle')} />
+        <PageHeader title={t('profile.title')} />
         <ErrorState
           title={t('profile.error.title')}
           message={t('profile.error.description')}
@@ -45,7 +42,7 @@ export const ProfilePage = () => {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('profile.title')} description={t('profile.subtitle')} />
+      <PageHeader title={t('profile.title')} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-1">

@@ -21,7 +21,7 @@ export const TenantInvoiceListPage = () => {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('tenantList.title')} description={t('tenantList.subtitle')} />
+      <PageHeader title={t('tenantList.title')} />
 
       <TenantInvoiceListTable
         invoices={invoices}

@@ -108,7 +108,6 @@ export const AccountLockedPage = () => {
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-rentify-text-primary">
                   {t('locked.title')}
                 </h1>
-                <p className="text-sm text-rentify-text-secondary">{t('locked.subtitle')}</p>
               </div>
             </div>
 

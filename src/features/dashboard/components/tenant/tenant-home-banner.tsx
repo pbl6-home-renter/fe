@@ -45,19 +45,11 @@ export const TenantHomeBanner = ({
                 <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-rentify-on-primary">
                   {t('tenantHome.howAreYou')}
                 </h1>
-                <p className="text-xs sm:text-sm text-rentify-on-primary/80 pt-1 leading-relaxed">
-                  {t('tenantHome.loggedSubtitle')}
-                </p>
               </>
             ) : (
-              <>
-                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-rentify-on-primary">
-                  {t('tenantHome.guestTitle')}
-                </h1>
-                <p className="text-xs sm:text-sm text-rentify-on-primary/80 pt-1 leading-relaxed">
-                  {t('tenantHome.guestSubtitle')}
-                </p>
-              </>
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-rentify-on-primary">
+                {t('tenantHome.guestTitle')}
+              </h1>
             )}
           </div>
 

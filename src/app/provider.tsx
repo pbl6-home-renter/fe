@@ -8,6 +8,7 @@ import { queryClient } from '@/lib/query/query-client';
 import { i18n } from '@/i18n/i18n';
 import { useCurrentUserQuery } from '@/features/auth/hooks/use-current-user-query';
 import { SocketSessionProvider } from '@/features/realtime/components/socket-session-provider';
+import { useRoleFavicon } from '@/hooks/use-role-favicon';
 
 interface AppProviderProps {
   children: ReactNode;
@@ -17,6 +18,7 @@ const loadMotionFeatures = () => import('@/lib/motion-features').then((module) =
 
 const AuthSessionInitializer = ({ children }: { children: ReactNode }) => {
   useCurrentUserQuery();
+  useRoleFavicon();
   return <>{children}</>;
 };
 

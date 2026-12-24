@@ -17,26 +17,15 @@ export const useTenantInvoiceListColumns = (): ColumnDef<TenantInvoiceListItemDt
   return useMemo<ColumnDef<TenantInvoiceListItemDto, unknown>[]>(
     () => [
       {
-        accessorKey: 'code',
-        header: t('columns.code'),
-        size: 165,
-        minSize: 135,
-        enableSorting: false,
-        enableHiding: false,
-        meta: { label: t('columns.code'), pinnable: true },
-        cell: ({ row }) => (
-          <span className="font-mono text-sm font-semibold text-rentify-text-primary">{row.original.code}</span>
-        ),
-      },
-      {
         accessorKey: 'roomName',
         header: t('columns.room'),
-        size: 150,
-        minSize: 110,
+        size: 160,
+        minSize: 120,
         enableSorting: false,
-        meta: { label: t('columns.room') },
+        enableHiding: false,
+        meta: { label: t('columns.room'), pinnable: true, hideable: false },
         cell: ({ row }) => (
-          <span className="text-sm font-medium text-rentify-text-primary">{row.original.roomName}</span>
+          <span className="text-sm font-semibold text-rentify-text-primary">{row.original.roomName}</span>
         ),
       },
       {

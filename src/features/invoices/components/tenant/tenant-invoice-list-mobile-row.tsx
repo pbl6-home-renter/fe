@@ -15,12 +15,9 @@ export const TenantInvoiceListMobileRow = ({ invoice }: TenantInvoiceListMobileR
   return (
     <div className="space-y-2.5">
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="truncate font-mono text-sm font-bold text-rentify-text-primary">{invoice.code}</p>
-          <div className="mt-1 flex items-center gap-1 text-xs text-rentify-text-secondary">
-            <DoorOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">{invoice.roomName}</span>
-          </div>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <DoorOpen className="h-4 w-4 shrink-0 text-rentify-primary" aria-hidden="true" />
+          <p className="truncate text-sm font-bold text-rentify-text-primary">{invoice.roomName}</p>
         </div>
         <div className="flex flex-col items-end gap-1">
           <InvoiceStatusBadge status={invoice.invoiceStatus} />

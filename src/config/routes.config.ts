@@ -39,6 +39,7 @@ export const ROUTES = {
 
   LANDLORD: {
     DASHBOARD: '/dashboard',
+    ANALYTICS: '/analytics',
     BUILDINGS: '/buildings',
     BUILDING_DETAIL: (id: string) => `/buildings/${id}`,
     BUILDING_ROOMS: (buildingId: string) => `/buildings/${buildingId}/rooms`,

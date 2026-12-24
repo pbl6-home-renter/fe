@@ -21,7 +21,6 @@ export const TenantDashboardFullState = ({ contracts, activeCount }: TenantDashb
     <div className="space-y-6">
       <PageHeader
         title={t('tenant.dashboardTitle')}
-        description={t('tenant.dashboardSubtitle')}
         actions={
           <>
             <Button

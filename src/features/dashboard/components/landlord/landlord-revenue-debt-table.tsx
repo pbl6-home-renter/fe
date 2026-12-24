@@ -76,7 +76,6 @@ export const LandlordRevenueDebtTable = ({
                 <TableRow>
                   <TableHead>{t('revenue.colRoom')}</TableHead>
                   <TableHead>{t('revenue.colBuilding')}</TableHead>
-                  <TableHead>{t('revenue.colInvoiceCode')}</TableHead>
                   <TableHead className="text-right">{t('revenue.colTotalAmount')}</TableHead>
                   <TableHead className="text-right">{t('revenue.colCollectedAmount')}</TableHead>
                   <TableHead className="text-right">{t('revenue.colOutstandingAmount')}</TableHead>
@@ -94,7 +93,6 @@ export const LandlordRevenueDebtTable = ({
                   >
                     <TableCell className="font-semibold text-rentify-text-primary">{item.roomName}</TableCell>
                     <TableCell className="text-rentify-text-secondary">{item.buildingName}</TableCell>
-                    <TableCell className="font-mono text-xs text-rentify-text-secondary">{item.invoiceCode}</TableCell>
                     <TableCell className="text-right tabular-nums text-rentify-text-primary">
                       {formatVnd(item.totalAmount)}
                     </TableCell>
@@ -133,8 +131,7 @@ export const LandlordRevenueDebtTable = ({
                     {formatVnd(item.outstandingAmount)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-xs text-rentify-text-secondary pt-1 border-t border-rentify-divider/60 tabular-nums">
-                  <span>{item.invoiceCode}</span>
+                <div className="flex items-center justify-end text-xs text-rentify-text-secondary pt-1 border-t border-rentify-divider/60 tabular-nums">
                   <span>
                     {t('revenue.mobileCollectedRatio', {
                       collected: formatVnd(item.collectedAmount),
