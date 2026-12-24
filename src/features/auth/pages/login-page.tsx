@@ -21,7 +21,7 @@ export const LoginPage = () => {
           <img src={landlordLogo} alt="Rentify" className="w-full h-full object-contain" />
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-rentify-text-primary">{t('login')}</h1>
-        <p className="text-sm text-rentify-text-secondary mt-1.5 leading-relaxed">{t('loginSubtitle')}</p>
+        <p className="mt-1.5 max-w-full truncate text-sm text-rentify-text-secondary">{t('loginSubtitle')}</p>
       </div>
 
       {/* Login Form */}

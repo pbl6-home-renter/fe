@@ -24,6 +24,7 @@ const ROLE_LOCKED_PATHS: Partial<Record<Role, readonly string[]>> = {
   // The tenant dashboard is the public room explorer.
   [Role.TENANT]: [ROUTES.TENANT.DASHBOARD],
   [Role.LANDLORD]: [
+    ROUTES.LANDLORD.ANALYTICS,
     ROUTES.LANDLORD.BUILDINGS,
     ROUTES.LANDLORD.BUILDING_DETAIL(':id'),
     ROUTES.LANDLORD.BUILDING_ROOMS(':id'),

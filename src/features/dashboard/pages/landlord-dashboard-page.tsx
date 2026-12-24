@@ -104,7 +104,6 @@ export const LandlordDashboardPage = () => {
         <LandlordDashboardEmptyState onOpenCreateModal={handleOpenCreateModal} />
       ) : (
         <LandlordDashboardFullState
-          buildings={buildings}
           metrics={metrics}
           recentInvoices={recentInvoices}
           recentIssues={recentIssues}

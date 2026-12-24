@@ -16,7 +16,7 @@ export const RoommateProfilePage = () => {
         <BackLink to={ROUTES.TENANT.ROOMMATES}>{t('profile.backToRoommates')}</BackLink>
       </div>
 
-      <PageHeader title={t('profile.pageTitle')} description={t('profile.pageSubtitle')} />
+      <PageHeader title={t('profile.pageTitle')} />
 
       <RoommateProfileForm onSuccess={() => navigate(ROUTES.TENANT.ROOMMATES)} />
     </div>

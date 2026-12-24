@@ -1,11 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Menu, Bell, Globe, Search } from 'lucide-react';
+import { Menu, Bell, Search } from 'lucide-react';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { Role } from '@/types/role';
 import { ROUTES } from '@/config/routes.config';
-import { changeLanguage } from '@/i18n/i18n';
-import { Button } from '@/components/ui/button';
 import { IconButton } from '@/components/ui/icon-button';
 import { RentifyLogo } from '@/components/ui/rentify-logo';
 import { UserMenuDropdown } from './user-menu-dropdown';
@@ -23,20 +21,13 @@ export interface HeaderProps {
 
 export const Header = ({ sidebarOpen, onToggleSidebar, onOpenLogoutModal }: HeaderProps) => {
   const { role, isActiveUser } = useAuth();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const isTenant = role === Role.TENANT;
   const isLandlord = role === Role.LANDLORD;
   const hasUnreadNotifications = useUnreadNotificationsQuery().data ?? false;
   const unreadChat = useUnreadSummaryQuery(isActiveUser && (isTenant || isLandlord));
-
-  const currentLanguage = i18n.language || 'vi';
-
-  const toggleLanguage = () => {
-    const nextLang = currentLanguage === 'vi' ? 'en' : 'vi';
-    changeLanguage(nextLang);
-  };
 
   const unreadChatCount = unreadChat.data?.totalUnreadCount ?? 0;
 
@@ -93,12 +84,12 @@ export const Header = ({ sidebarOpen, onToggleSidebar, onOpenLogoutModal }: Head
 
         {/* Right side: Quick Search, Notifications, Language, User Dropdown */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* Quick Search (Tenant & Landlord only) */}
-          {(isTenant || isLandlord) && (
+          {/* Quick Search (Tenant only) */}
+          {isTenant && (
             <IconButton
               variant="ghost"
               size="md"
-              onClick={() => navigate(isLandlord ? ROUTES.LANDLORD.BUILDINGS : ROUTES.ROOMS_SEARCH)}
+              onClick={() => navigate(ROUTES.ROOMS_SEARCH)}
               aria-label={t('search')}
               className="hidden sm:inline-flex"
             >
@@ -118,20 +109,6 @@ export const Header = ({ sidebarOpen, onToggleSidebar, onOpenLogoutModal }: Head
               <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-rentify-error ring-2 ring-rentify-surface" />
             )}
           </IconButton>
-
-          {/* Language Switcher */}
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={toggleLanguage}
-            title={t('switchLanguage')}
-            aria-label={t('switchLanguage')}
-            className="min-h-10 px-3 text-xs font-semibold"
-          >
-            <Globe className="w-3.5 h-3.5 text-rentify-primary" />
-            <span className="uppercase">{currentLanguage}</span>
-          </Button>
 
           <div className="h-5 w-px bg-rentify-divider mx-0.5" />
 

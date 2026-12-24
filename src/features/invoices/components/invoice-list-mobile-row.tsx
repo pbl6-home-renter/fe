@@ -33,27 +33,26 @@ export const InvoiceListMobileRow = ({
               />
             </div>
           )}
-          <span className="truncate font-mono text-sm font-bold text-rentify-text-primary">{invoice.code}</span>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <DoorOpen className="h-4 w-4 shrink-0 text-rentify-primary" aria-hidden="true" />
+            <span className="truncate text-sm font-bold text-rentify-text-primary">{invoice.roomName}</span>
+          </div>
         </div>
         <InvoiceStatusBadge status={invoice.invoiceStatus} className="shrink-0" />
       </div>
 
-      <div className="grid grid-cols-2 gap-2 text-xs text-rentify-text-secondary">
-        <div className="flex items-center gap-1.5 truncate">
-          <DoorOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="truncate font-medium text-rentify-text-primary">{invoice.roomName}</span>
+      <div className="flex items-center justify-between gap-2 text-xs text-rentify-text-secondary">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <User className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{invoice.tenantName || '—'}</span>
         </div>
-        <div className="flex items-center justify-end gap-1.5 tabular-nums">
+        <div className="flex shrink-0 items-center gap-1.5 tabular-nums">
           <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{formatMonth(invoice.period)}</span>
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-rentify-divider pt-2">
-        <div className="flex min-w-0 items-center gap-1.5 text-xs text-rentify-text-secondary">
-          <User className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="truncate">{invoice.tenantName || '—'}</span>
-        </div>
+      <div className="flex items-center justify-end border-t border-rentify-divider pt-2">
         <span className="shrink-0 text-sm font-bold tabular-nums text-rentify-primary">
           {formatVnd(invoice.totalAmount)}
         </span>

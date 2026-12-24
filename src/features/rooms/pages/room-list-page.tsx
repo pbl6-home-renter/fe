@@ -37,7 +37,7 @@ export const RoomListPage = () => {
   if (isLoading) {
     return (
       <div className="space-y-6" role="status" aria-label={t('list.title')}>
-        {!pathBuildingId && <PageHeader title={t('list.title')} description={t('list.subtitle')} />}
+        {!pathBuildingId && <PageHeader title={t('list.title')} />}
         <Skeleton className="h-14 w-full rounded-2xl" />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }, (_, index) => (
@@ -51,7 +51,7 @@ export const RoomListPage = () => {
   if (isError && !buildingsData) {
     return (
       <div className="space-y-6">
-        {!pathBuildingId && <PageHeader title={t('list.title')} description={t('list.subtitle')} />}
+        {!pathBuildingId && <PageHeader title={t('list.title')} />}
         <ErrorState onRetry={() => void refetch()} />
       </div>
     );
@@ -60,7 +60,7 @@ export const RoomListPage = () => {
   if (buildings.length === 0) {
     return (
       <div className="space-y-6">
-        {!pathBuildingId && <PageHeader title={t('list.title')} description={t('list.subtitle')} />}
+        {!pathBuildingId && <PageHeader title={t('list.title')} />}
         <EmptyState icon={Building2} title={t('list.noBuildingsTitle')} description={t('list.noBuildingsDesc')}>
           <div className="mt-4">
             <Button type="button" variant="primary" onClick={() => navigate(ROUTES.LANDLORD.BUILDINGS)}>
@@ -75,7 +75,7 @@ export const RoomListPage = () => {
 
   return (
     <div className="space-y-6">
-      {!pathBuildingId && <PageHeader title={t('list.title')} description={t('list.subtitle')} />}
+      {!pathBuildingId && <PageHeader title={t('list.title')} />}
       {/* Building Switcher dropdown (if not in /buildings/:id/rooms) */}
       {!pathBuildingId && buildings.length > 1 && (
         <Card variant="flat" className="flex min-w-0 items-center gap-3 p-3.5">

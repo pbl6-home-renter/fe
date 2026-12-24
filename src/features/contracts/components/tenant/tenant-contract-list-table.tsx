@@ -42,28 +42,18 @@ export const TenantContractListTable = (props: TenantContractListTableProps) => 
   const columns = useMemo<ColumnDef<MyContractListItemDto, unknown>[]>(
     () => [
       {
-        accessorKey: 'contractCode',
-        header: t('columns.code'),
-        size: 170,
-        minSize: 130,
-        enableSorting: false,
-        enableHiding: false,
-        meta: { label: t('columns.code'), pinnable: true },
-        cell: ({ row }) => (
-          <span className="font-mono text-sm font-semibold text-rentify-text-primary">{row.original.contractCode}</span>
-        ),
-      },
-      {
         id: 'room',
         header: t('columns.room'),
-        size: 220,
-        minSize: 150,
+        size: 240,
+        minSize: 160,
         enableSorting: false,
-        meta: { label: t('columns.room') },
+        enableHiding: false,
+        meta: { label: t('columns.room'), pinnable: true, hideable: false },
         cell: ({ row }) => (
-          <span className="text-sm text-rentify-text-primary">
-            {row.original.buildingName} · {row.original.roomName}
-          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-rentify-text-primary">{row.original.roomName}</p>
+            <p className="truncate text-xs text-rentify-text-secondary">{row.original.buildingName}</p>
+          </div>
         ),
       },
       {
@@ -167,15 +157,15 @@ export const TenantContractListTable = (props: TenantContractListTableProps) => 
       renderMobileRow={(row) => (
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-2">
-            <p className="font-mono text-sm font-semibold text-rentify-text-primary">{row.original.contractCode}</p>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-rentify-text-primary">{row.original.roomName}</p>
+              <p className="truncate text-xs text-rentify-text-secondary">{row.original.buildingName}</p>
+            </div>
             <div className="flex flex-col items-end gap-1">
               <ContractStatusBadge status={row.original.status} />
               {row.original.landlordLocked && <LandlordLockedBadge />}
             </div>
           </div>
-          <p className="text-xs text-rentify-text-secondary">
-            {row.original.buildingName} · {row.original.roomName}
-          </p>
           <div className="flex items-center justify-between text-xs">
             <span className="tabular-nums text-rentify-text-secondary">
               {formatDate(row.original.startDate)} – {formatDate(row.original.endDate)}

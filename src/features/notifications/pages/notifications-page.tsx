@@ -1,4 +1,4 @@
-import { Bell, CheckCheck, Settings2 } from 'lucide-react';
+import { Bell, CheckCheck, ChevronRight, Settings2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardButton } from '@/components/ui/card';
@@ -20,7 +20,6 @@ export const NotificationsPage = () => {
     <div className="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col gap-5">
       <PageHeader
         title={t('title')}
-        description={t('description')}
         actions={
           <>
             <Button variant="outline" size="md" onClick={page.onOpenPreferences}>
@@ -73,33 +72,68 @@ export const NotificationsPage = () => {
           </Card>
         ) : (
           <div className="space-y-3">
-            {page.items.map((item) => (
-              <CardButton
-                key={item.id}
-                onClick={() => page.onOpenNotification(item)}
-                className={`flex gap-3 p-4 hover:bg-rentify-background ${item.readAt ? '' : 'border-rentify-primary/30 bg-rentify-primary-container/20'}`}
-              >
-                <span
-                  className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${item.readAt ? 'bg-rentify-neutral/40' : 'bg-rentify-primary'}`}
-                  aria-hidden="true"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                    <span className="font-semibold text-rentify-text-primary">
-                      {getNotificationContent(item, t).title}
+            {page.items.map((item) => {
+              const content = getNotificationContent(item, t);
+              const createdAt = new Date(item.createdAt);
+              const timeLabel = new Intl.DateTimeFormat(locale, {
+                hour: '2-digit',
+                minute: '2-digit',
+              }).format(createdAt);
+              const dateLabel = new Intl.DateTimeFormat(locale, {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+              }).format(createdAt);
+
+              return (
+                <CardButton
+                  key={item.id}
+                  onClick={() => page.onOpenNotification(item)}
+                  className={`group flex items-center gap-3.5 p-4 transition-all duration-150 ${
+                    item.readAt
+                      ? 'bg-rentify-surface hover:bg-rentify-background/80'
+                      : 'border-rentify-primary/25 bg-rentify-primary-container/15 hover:border-rentify-primary/40 hover:bg-rentify-primary-container/25'
+                  }`}
+                >
+                  <span
+                    className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                      item.readAt
+                        ? 'bg-rentify-background text-rentify-text-muted'
+                        : 'bg-rentify-primary-container text-rentify-primary'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <Bell className="h-4.5 w-4.5" />
+                    {!item.readAt && (
+                      <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-rentify-primary ring-2 ring-rentify-surface" />
+                    )}
+                  </span>
+
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-rentify-text-primary transition-colors group-hover:text-rentify-primary">
+                      {content.title}
                     </span>
-                    <time className="text-xs text-rentify-text-secondary" dateTime={item.createdAt}>
-                      {new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(
-                        new Date(item.createdAt),
-                      )}
+                    <span className="mt-0.5 block whitespace-pre-wrap text-sm leading-relaxed text-rentify-text-secondary">
+                      {content.body}
+                    </span>
+                  </span>
+
+                  <span className="flex shrink-0 items-center gap-3">
+                    <time
+                      className="flex flex-col items-end gap-2 text-right tabular-nums leading-none"
+                      dateTime={item.createdAt}
+                    >
+                      <span className="text-xs font-medium text-rentify-text-secondary">{timeLabel}</span>
+                      <span className="text-xs text-rentify-text-muted">{dateLabel}</span>
                     </time>
+                    <ChevronRight
+                      className="hidden h-4 w-4 text-rentify-text-muted/70 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rentify-primary sm:block"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <span className="mt-1 block whitespace-pre-wrap text-sm text-rentify-text-secondary">
-                    {getNotificationContent(item, t).body}
-                  </span>
-                </span>
-              </CardButton>
-            ))}
+                </CardButton>
+              );
+            })}
             {page.query.hasNextPage && (
               <div className="py-2 text-center">
                 <Button

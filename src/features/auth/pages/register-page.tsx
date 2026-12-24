@@ -24,10 +24,8 @@ export const RegisterPage = () => {
           <img src={isTenant ? tenantLogo : landlordLogo} alt="Rentify" className="w-full h-full object-contain" />
         </div>
 
-        <h1 className="text-2xl font-bold tracking-tight text-rentify-text-primary">
-          {isLandlord ? t('registerLandlordTitle') : t('registerTenantTitle')}
-        </h1>
-        <p className="text-sm text-rentify-text-secondary mt-1.5 leading-relaxed max-w-[360px]">
+        <h1 className="text-2xl font-bold tracking-tight text-rentify-text-primary">{t('register')}</h1>
+        <p className="mt-1.5 max-w-full truncate text-sm text-rentify-text-secondary">
           {isLandlord ? t('landlordSubtitle') : t('tenantSubtitle')}
         </p>
       </div>

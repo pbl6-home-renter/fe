@@ -1,4 +1,7 @@
 {
+  "analytics": {
+    "title": "Dashboard"
+  },
   "empty": {
     "welcomeTitle": "Welcome to Rentify!",
     "welcomeDesc": "Get started by adding your first building or property to manage your rentals and tenants efficiently.",

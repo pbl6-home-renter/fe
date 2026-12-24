@@ -18,7 +18,6 @@ export const BuildingListPage = () => {
     <div className="space-y-6">
       <PageHeader
         title={t('title')}
-        description={t('subtitle')}
         actions={
           <Button variant="primary" size="md" onClick={() => setIsCreateModalOpen(true)} className="gap-2 shadow-xs">
             <Plus className="h-4 w-4" />

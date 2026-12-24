@@ -16,7 +16,6 @@ export const ReportListPage = () => {
     <div className="space-y-6">
       <PageHeader
         title={t('reports.title')}
-        description={t('reports.subtitle')}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="primary" leadingIcon={<Flag className="h-4 w-4" aria-hidden="true" />}>

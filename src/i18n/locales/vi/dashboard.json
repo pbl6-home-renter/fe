@@ -1,4 +1,7 @@
 {
+  "analytics": {
+    "title": "Dashboard"
+  },
   "empty": {
     "welcomeTitle": "Chào mừng bạn đến với Rentify!",
     "welcomeDesc": "Bắt đầu bằng cách thêm Tòa nhà hoặc Khu trọ đầu tiên của bạn để quản lý bất động sản và khách thuê hiệu quả.",

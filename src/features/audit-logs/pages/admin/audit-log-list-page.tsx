@@ -17,7 +17,6 @@ export const AuditLogListPage = () => {
     <div className="space-y-6">
       <PageHeader
         title={t('list.title')}
-        description={t('list.subtitle')}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="primary" leadingIcon={<History className="h-4 w-4" aria-hidden="true" />}>

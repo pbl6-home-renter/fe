@@ -39,14 +39,17 @@ export interface NavMenuItem {
 export const LANDLORD_NAVIGATION: readonly NavMenuItem[] = [
   {
     id: 'landlord-overview',
-    titleKey: 'navigation.overview',
+    titleKey: 'navigation.home',
     path: ROUTES.LANDLORD.DASHBOARD,
-    icon: LayoutDashboard,
+    icon: Home,
     exact: true,
   },
-  { id: 'landlord-rooms', titleKey: 'navigation.rooms', path: ROUTES.LANDLORD.BUILDINGS, icon: Building2 },
-  { id: 'landlord-tenants', titleKey: 'navigation.tenants', path: ROUTES.LANDLORD.TENANTS, icon: Users },
-  { id: 'landlord-contracts', titleKey: 'navigation.contracts', path: ROUTES.LANDLORD.CONTRACTS, icon: FileText },
+  {
+    id: 'landlord-analytics',
+    titleKey: 'navigation.dashboard',
+    path: ROUTES.LANDLORD.ANALYTICS,
+    icon: BarChart3,
+  },
   {
     id: 'landlord-meter-readings',
     titleKey: 'navigation.meterReadings',
@@ -55,6 +58,14 @@ export const LANDLORD_NAVIGATION: readonly NavMenuItem[] = [
   },
   { id: 'landlord-invoices', titleKey: 'navigation.invoices', path: ROUTES.LANDLORD.INVOICES, icon: Receipt },
   { id: 'landlord-issues', titleKey: 'navigation.issues', path: ROUTES.LANDLORD.ISSUES, icon: AlertTriangle },
+  { id: 'landlord-contracts', titleKey: 'navigation.contracts', path: ROUTES.LANDLORD.CONTRACTS, icon: FileText },
+  { id: 'landlord-tenants', titleKey: 'navigation.tenants', path: ROUTES.LANDLORD.TENANTS, icon: Users },
+  {
+    id: 'landlord-rooms',
+    titleKey: 'navigation.buildingManagement',
+    path: ROUTES.LANDLORD.BUILDINGS,
+    icon: Building2,
+  },
   { id: 'landlord-chat', titleKey: 'navigation.chat', path: ROUTES.LANDLORD.CHAT, icon: MessageSquare },
   { id: 'landlord-settings', titleKey: 'navigation.settings', path: ROUTES.LANDLORD.SETTINGS, icon: Settings },
 ] as const;

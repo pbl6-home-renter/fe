@@ -12,7 +12,6 @@ export const IssueListPage = () => {
     <div className="space-y-6">
       <PageHeader
         title={t('title')}
-        description={t('subtitle')}
         actions={<Button onClick={() => page.setCreateOpen(true)}>{t('create')}</Button>}
       />
       <IssueListTable

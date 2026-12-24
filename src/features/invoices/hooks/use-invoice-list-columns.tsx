@@ -68,24 +68,14 @@ export const useInvoiceListColumns = (
 
     columns.push(
       {
-        accessorKey: 'code',
-        header: t('columns.code'),
-        enableSorting: false,
-        enableHiding: false,
-        size: 160,
-        meta: { label: t('columns.code'), pinnable: true, hideable: false },
-        cell: ({ row }) => (
-          <span className="font-mono text-sm font-semibold text-rentify-text-primary">{row.original.code}</span>
-        ),
-      },
-      {
         accessorKey: 'roomName',
         header: t('columns.room'),
         enableSorting: false,
-        size: 140,
-        meta: { label: t('columns.room') },
+        enableHiding: false,
+        size: 160,
+        meta: { label: t('columns.room'), pinnable: true, hideable: false },
         cell: ({ row }) => (
-          <span className="text-sm font-medium text-rentify-text-primary">{row.original.roomName}</span>
+          <span className="text-sm font-semibold text-rentify-text-primary">{row.original.roomName}</span>
         ),
       },
       {

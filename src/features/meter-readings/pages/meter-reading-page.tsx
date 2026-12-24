@@ -52,7 +52,7 @@ export const MeterReadingPage = () => {
   if (!isLoading && isError && buildings.length === 0) {
     return (
       <div className="space-y-6">
-        <PageHeader title={t('page.title')} description={t('page.subtitle')} />
+        <PageHeader title={t('page.title')} />
         <ErrorState onRetry={handleRefresh} />
       </div>
     );
@@ -61,7 +61,7 @@ export const MeterReadingPage = () => {
   if (!isLoading && !isError && buildings.length === 0) {
     return (
       <div className="space-y-6">
-        <PageHeader title={t('page.title')} description={t('page.subtitle')} />
+        <PageHeader title={t('page.title')} />
         <EmptyState icon={Gauge} title={t('warnings.noBuildingsTitle')} description={t('warnings.noBuildingsDesc')} />
       </div>
     );
@@ -72,7 +72,6 @@ export const MeterReadingPage = () => {
       {/* Header */}
       <PageHeader
         title={t('page.title')}
-        description={t('page.subtitle')}
         actions={
           <Button
             type="button"

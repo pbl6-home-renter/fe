@@ -16,7 +16,6 @@ export const AppealListPage = () => {
     <div className="space-y-6">
       <PageHeader
         title={t('appeals.title')}
-        description={t('appeals.subtitle')}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="primary" leadingIcon={<Scale className="h-4 w-4" aria-hidden="true" />}>

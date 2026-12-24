@@ -60,7 +60,6 @@ export const InvoiceListPage = () => {
     <div className="space-y-6">
       <PageHeader
         title={t('list.title')}
-        description={t('list.subtitle')}
         actions={
           !isLocked ? (
             <Button
