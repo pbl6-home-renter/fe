@@ -92,18 +92,10 @@
   },
   "profile": "Profile",
   "settings": "Account Settings",
-  "systemSecurity": "System Security",
-  "searchApartment": "Find Apartments",
-  "support": {
-    "title": "Support Team:",
-    "techTitle": "Technical Support:",
-    "phone": "1900 6868"
-  },
   "footer": {
     "propertyManagement": "Property & Building Management",
     "vietqrContract": "VietQR E-Contract",
     "copyright": "© {{year}} Rentify. This software is the property of Team 2.",
-    "platformDescription": "Apartment & Rental Contract Management Platform • Rentify",
     "termsPrivacy": "Terms & Privacy",
     "hotline": "Hotline: 0845 220 248"
   },
@@ -140,18 +132,25 @@
   },
   "errors": {
     "forbidden": {
-      "badge": "Response Code 403 • Access Denied",
-      "title": "Access Denied",
-      "description": "You do not have permission to access this page. Please contact an administrator or return to your main dashboard.",
-      "backHome": "Back to Dashboard",
-      "backPrev": "Back to Previous Page"
+      "code": "403",
+      "title": "Access denied",
+      "description": "Your account does not have permission to view this page.",
+      "backHome": "Back to home",
+      "backPrev": "Go back"
     },
     "notFound": {
-      "badge": "Response Code 404 • Not Found",
-      "title": "Page Not Found",
-      "description": "The requested URL does not exist or has been moved. Please check the address or return to the home page.",
-      "backHome": "Back to Dashboard",
-      "backPrev": "Back to Previous Page"
+      "code": "404",
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has been moved.",
+      "backHome": "Back to home",
+      "backPrev": "Go back"
+    },
+    "unexpected": {
+      "code": "500",
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred. Please reload the page.",
+      "reload": "Reload page",
+      "backHome": "Back to home"
     }
   },
   "routes": {

@@ -50,7 +50,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps = {}) => {
   return (
     <div
       className={cn(
-        'bg-rentify-background flex flex-col font-sans antialiased text-rentify-text-primary selection:bg-rentify-primary-container selection:text-rentify-surface',
+        'bg-rentify-background flex flex-col font-sans antialiased text-rentify-text-primary selection:bg-rentify-primary-container selection:text-rentify-on-primary-container',
         isChatRoute ? 'h-screen overflow-hidden' : 'min-h-screen',
       )}
     >

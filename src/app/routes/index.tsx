@@ -16,10 +16,12 @@ import { adminRoutes } from './roles/admin.routes';
 import { errorRoutes } from './roles/error.routes';
 import { NotificationsPage } from '@/features/notifications/pages/notifications-page';
 import { AccountLockedPage } from '@/features/moderation/pages/account-locked-page';
+import { RouteErrorPage } from '@/app/pages/route-error-page';
 
 export const routes: RouteObject[] = [
   {
     element: <AppRouterLayout />,
+    errorElement: <RouteErrorPage />,
     children: [
       ...authRoutes,
       {

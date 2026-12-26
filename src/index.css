@@ -156,6 +156,11 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background-color: var(--color-rentify-primary-container);
+  color: var(--color-rentify-on-primary-container);
+}
+
 /* Ensure Sonner toast notifications inherit Plus Jakarta Sans */
 [data-sonner-toaster] {
   font-family: var(--font-sans) !important;

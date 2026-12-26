@@ -21,7 +21,7 @@ export const PublicLayout = ({ children }: PublicLayoutProps) => {
   const isRoommatesActive = location.pathname === ROUTES.TENANT.ROOMMATES;
 
   return (
-    <div className="min-h-screen bg-rentify-background flex flex-col font-sans antialiased text-rentify-text-primary selection:bg-rentify-primary-container selection:text-rentify-surface">
+    <div className="min-h-screen bg-rentify-background flex flex-col font-sans antialiased text-rentify-text-primary selection:bg-rentify-primary-container selection:text-rentify-on-primary-container">
       {/* Public Topbar */}
       <header className="sticky top-0 z-40 h-16 w-full border-b border-rentify-divider bg-rentify-surface/95 backdrop-blur-md transition-colors shadow-xs">
         <div className="h-full w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">

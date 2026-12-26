@@ -92,18 +92,10 @@
   },
   "profile": "Hồ sơ cá nhân",
   "settings": "Cài đặt tài khoản",
-  "systemSecurity": "Bảo mật hệ thống",
-  "searchApartment": "Tìm kiếm căn hộ",
-  "support": {
-    "title": "Bộ phận hỗ trợ:",
-    "techTitle": "Bộ phận hỗ trợ kỹ thuật:",
-    "phone": "1900 6868"
-  },
   "footer": {
     "propertyManagement": "Quản lý căn hộ & tòa nhà",
     "vietqrContract": "Hợp đồng điện tử VietQR",
     "copyright": "© {{year}} Rentify. Phần mềm thuộc quyền sở hữu của nhóm 2.",
-    "platformDescription": "Hệ thống quản lý căn hộ & hợp đồng thuê • Rentify",
     "termsPrivacy": "Điều khoản & Chính sách",
     "hotline": "Hotline: 0845 220 248"
   },
@@ -140,18 +132,25 @@
   },
   "errors": {
     "forbidden": {
-      "badge": "Mã phản hồi 403 • Quyền truy cập",
-      "title": "Truy cập bị từ chối",
-      "description": "Bạn không có quyền truy cập trang này. Vui lòng liên hệ quản trị viên hoặc quay lại trang chính của bạn.",
-      "backHome": "Quay lại trang chính",
-      "backPrev": "Quay lại trang trước"
+      "code": "403",
+      "title": "Không có quyền truy cập",
+      "description": "Tài khoản của bạn không có quyền xem trang này.",
+      "backHome": "Về trang chủ",
+      "backPrev": "Quay lại"
     },
     "notFound": {
-      "badge": "Mã phản hồi 404 • Không tìm thấy",
-      "title": "Trang không tồn tại",
-      "description": "Đường dẫn bạn yêu cầu không tồn tại hoặc đã bị di dời. Vui lòng kiểm tra lại địa chỉ URL hoặc quay về trang chủ.",
-      "backHome": "Quay lại trang chính",
-      "backPrev": "Quay lại trang trước"
+      "code": "404",
+      "title": "Không tìm thấy trang",
+      "description": "Trang bạn tìm không tồn tại hoặc đã bị thay đổi đường dẫn.",
+      "backHome": "Về trang chủ",
+      "backPrev": "Quay lại"
+    },
+    "unexpected": {
+      "code": "500",
+      "title": "Đã xảy ra lỗi",
+      "description": "Hệ thống gặp sự cố ngoài ý muốn. Vui lòng tải lại trang.",
+      "reload": "Tải lại trang",
+      "backHome": "Về trang chủ"
     }
   },
   "routes": {
